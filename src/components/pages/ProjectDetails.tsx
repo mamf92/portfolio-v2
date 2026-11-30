@@ -78,15 +78,17 @@ export default function ProjectDetails() {
             </div>
 
             <div className="flex flex-col gap-3 pt-2">
-              <a
-                href={project.liveUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 font-semibold text-white transition-colors duration-300"
-              >
-                Visit website
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+              {project.liveUrl && (
+                <a
+                  href={project.liveUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 font-semibold text-white transition-colors duration-300"
+                >
+                  Visit website
+                  <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                </a>
+              )}
               <a
                 href={project.repoUrl}
                 target="_blank"

@@ -4,7 +4,7 @@ export type Project = {
   summary: string;
   description: string;
   techStack: string[];
-  liveUrl: string;
+  liveUrl?: string;
   repoUrl: string;
   imageUrl?: string;
   imageAlt?: string;
@@ -18,33 +18,94 @@ export const projects: Project[] = [
     id: 'boardgameclub',
     title: 'Stavanger Board Game Club',
     summary:
-      'A real-world client project — a community hub for a local board game club in Stavanger.',
+      'A real client project, and a brand new design for the local board game club in Stavanger.',
     description:
-      'Stavanger Brettspillklubb is a responsive web application developed for a real local board game club in Stavanger, Norway. Built as my Project Exam 2, the site acts as a central hub for event information, news updates, and club activities, with all content managed through Sanity CMS.',
+      'Stavanger Brettspillklubb started as my Project Exam 2 and has kept growing ever since. The new version gives the club a bold front page that always shows the next game night, a full calendar you can add straight to your own, a member portal with digital member cards, and pages for their Board Game Masters festival. Everything is still managed by the board through Sanity.',
     techStack: [
       'React',
       'TypeScript',
-      'Vite',
       'Tailwind CSS',
       'Sanity CMS',
       'Supabase',
+      'Playwright',
     ],
-    liveUrl: 'https://mamf92.github.io/sbsk-website/',
+    liveUrl: 'https://mamf92.github.io/sbsk-website/redesign/',
     repoUrl: 'https://github.com/mamf92/sbsk-website',
-    imageUrl: '/assets/images/sbsk-preview.webp',
-    imageAlt: 'Stavanger Board Game Club website preview.',
+    imageUrl: '/assets/images/sbsk-new-preview.webp',
+    imageAlt:
+      'The new Stavanger Brettspillklubb front page showing the next game night on Thursday at Byhaugkafeen.',
     features: [
-      'Events calendar — overview of club nights, tournaments, and gatherings',
-      'News section with the latest club updates and announcements',
-      'Member sign-in — edit profile and join events',
-      'Admin portal — manage the members list',
-      'CMS-driven content via Sanity, no developer involvement needed for updates',
-      'Fully responsive across mobile and desktop',
+      'Front page built around the next game night, with the following events listed underneath',
+      'Calendar with search, category filters, and an add to calendar button for Google, Apple, and Outlook',
+      'Event pages with sign-up, venue details, and sponsors',
+      'Member portal with invite-only sign-up, digital member cards, and QR check-in for the board',
+      'Two-factor sign-in for the board portal, and Row Level Security on every table in Supabase',
+      'Norwegian and English event pages, plus a dark mode',
+      'CMS-driven content via Sanity, so the board can update the site without a developer',
     ],
     context:
-      'The PE2 brief challenged students to work on a close to real-world assignment. I applied to build the actual website for Stavanger Brettspillklubb, a board game club in Stavanger. Design, user stories, and feature priorities were shaped through interviews and ongoing feedback with the club board, then mapped against the exam requirements. Sanity was chosen for content management and Supabase for backend data, with development split across three planned iterations: a static MVP, the member/admin flows, and a final testing and polish phase.',
+      'The PE2 brief challenged students to work on a close to real-world assignment, and I applied to build the actual website for the club. Design, user stories, and feature priorities were shaped through interviews and ongoing feedback with the club board. After the exam I kept going, and the site has since moved to a flat, hard-edged design language in the club colours, with Sanity for content and Supabase for members, events, and check-in.',
     reflection:
-      'This is an ongoing project — the site is not yet in full deployment. Still to be built is a board game overview with search, dedicated event pages with sign-up, a proper member portal, comprehensive form validation with React Hook Form and Zod, and more robust error handling throughout. The static content side (about page, contact form) also needs to be completed. Once these are in place the site will be ready for the club to go live with.',
+      'This is where I have experimented the most with working alongside AI agents. I write the issues and act as the product owner, the agents build and open pull requests, and nothing is merged before CI is green and I have reviewed it. The end-to-end tests run the app’s real GROQ queries against fixture content, which has caught bugs that unit tests never would. The redesign is live as a preview while the board gives feedback, and the plan is to make it the main site soon.',
+  },
+  {
+    id: 'nisseoppdrag',
+    title: 'Nisseoppdrag',
+    summary:
+      'A Christmas game for the workplace, with five small missions every week of advent.',
+    description:
+      'Nisseoppdrag (Nisse Missions) is a Christmas party game for workplaces. Every Monday in advent each player gets five small missions: social, kindness, learning, collaboration, and holiday fun. Complete them to open the week’s hatches, earn points and badges, and climb the leaderboard. Players join with a one-time email code and play under a nisse name of their own choosing.',
+    techStack: [
+      'React',
+      'TypeScript',
+      'TanStack Query',
+      'Tailwind CSS',
+      'Supabase',
+      'PWA',
+    ],
+    liveUrl: 'https://nisseoppdrag.no',
+    repoUrl: 'https://github.com/mamf92/nisseoppdrag',
+    imageUrl: '/assets/images/nisseoppdrag-preview.webp',
+    imageAlt:
+      'Nisseoppdrag weekly missions view with two opened hatches showing painted nisse portraits, and a list of this week’s missions.',
+    features: [
+      'Five weekly missions drawn from the workplace’s own catalogue, one per category',
+      'One skip and one reroll per week ("Rist sekken", shake the sack)',
+      'Points ledger, streak bonuses, fifteen painted badges, and a leaderboard',
+      'Two themes with their own story: the dark barn and the warm farmhouse',
+      'Admin office for the catalogue, season dates, invites, and roles',
+      'Installable app with push notifications when the new missions are ready',
+      'Every game action is validated in the database, not in the browser',
+    ],
+    context:
+      'A side project that is just as much an experiment: how far can AI take a project? Claude plans and writes the code, ChatGPT paints the illustrations from prompt packs, and Codex reviews the pull requests, while I make the calls and review the result. The work is split into small work packages, each delivered as one pull request with green CI.',
+    reflection:
+      'Privacy was the rule from day one. The only personal data is the email address needed for the login code, there are no trackers or third-party scripts, and season data is deleted 90 days after the season ends. Keeping the game logic in Postgres with Row Level Security made the frontend simpler and the rules impossible to cheat. Next up is seeing how it holds up when real colleagues play it this December.',
+  },
+  {
+    id: 'codetype',
+    title: 'CodeType',
+    summary:
+      'Typing practice that doubles as concept rehearsal, for developers.',
+    description:
+      'CodeType is a typing trainer for developers. Every lesson says one thing several ways, like the same hook at four call sites, so you train your fingers and learn when the idea applies at the same time. Each lesson ends with a capstone in a small fictional codebase, and the stats track every key you miss.',
+    techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest'],
+    repoUrl: 'https://github.com/mamf92/codetype',
+    imageUrl: '/assets/images/codetype-preview.webp',
+    imageAlt:
+      'CodeType drill screen in the amber phosphor theme after typing a useState example at 122 words per minute with 100 percent accuracy.',
+    features: [
+      'Lessons in TypeScript, React, and Tailwind, with several variants and a capstone each',
+      'Fresh "dispatch" tracks for new releases like React 19 and Tailwind v4',
+      'Per-key statistics and practice built around the keys you miss the most',
+      'Speed tests and a small typing game for warming up',
+      'Four retro screen themes, including high contrast versions',
+      'Works with Norwegian keyboards, where brackets live behind AltGr',
+    ],
+    context:
+      'I wanted a typing trainer that used the code I actually write at work. The typing engine is pure TypeScript with no framework, compiled into a stream of cells and run through a single reducer, which makes it easy to test. All progress lives in localStorage and every number is derived from the saved sessions, so nothing can drift out of sync.',
+    reflection:
+      'The hardest bugs were all about the caret: where it sits when a line wraps, and how browsers break lines around it. None of them showed up in tests, only by typing in a real browser, which was a good reminder to always try things by hand. The lesson content is open under CC-BY-SA, and the next step is adding more tracks.',
   },
   {
     id: 'scretcher',
@@ -68,7 +129,7 @@ export const projects: Project[] = [
     context:
       'Built to demonstrate a complete e-commerce flow with an emphasis on validation and client-side state management. Next.js handles routing and SSR; Zustand keeps cart state alive across page transitions without prop drilling. This was an optional collaborative project.',
     reflection:
-      'This project was a collaboration with another student, which both made it more engaging and challenging. New features were added more quickly, but decissions and the creative process also move slower. It was a valuable learning experience highlighting the importance of contributing to a team effort. The project also solidified my understanding of controlled forms and schema-first validation.',
+      'This project was a collaboration with another student, which both made it more engaging and challenging. New features were added more quickly, but decisions and the creative process also move slower. It was a valuable learning experience highlighting the importance of contributing to a team effort. The project also solidified my understanding of controlled forms and schema-first validation.',
   },
   {
     id: 'wexford-gallery',
@@ -90,9 +151,9 @@ export const projects: Project[] = [
       'Dashboard with your active bids and purchased items',
     ],
     context:
-      'Built for Noroff Semester Project 2. Constrained to vanilla TypeScript — no frameworks — and integrated with a Noroff REST API for all data, authentication, and bidding logic.',
+      'Built for Noroff Semester Project 2. Constrained to vanilla TypeScript with no frameworks, and integrated with a Noroff REST API for all data, authentication, and bidding logic.',
     reflection:
-      'The project gave me a solid introduction to working with REST APIs and handling authentication with JavaScript. Handling form validation and updating UI state without a framework was a challenge, but also gave me the chance to push through how complex JavaScript can become with only the basics in place. The form validation user feedback is one of the highligts, and I believe the design is clean and different.',
+      'The project gave me a solid introduction to working with REST APIs and handling authentication with JavaScript. Handling form validation and updating UI state without a framework was a challenge, but also gave me the chance to push through how complex JavaScript can become with only the basics in place. The form validation user feedback is one of the highlights, and I believe the design is clean and different.',
   },
 ];
 
