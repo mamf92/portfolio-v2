@@ -110,6 +110,28 @@ export default function Home() {
             >
               {experienceSection.title}
             </h2>
+            <ol className="flex flex-col gap-6" aria-label="Work experience">
+              {experienceSection.roles.map((role) => (
+                <li
+                  key={`${role.company}-${role.title}`}
+                  className="border-funpink flex flex-col gap-2 border-l-4 pl-4"
+                >
+                  <p className="text-grey text-xs font-semibold tracking-widest uppercase">
+                    {role.period}
+                  </p>
+                  <h3 className="text-xl leading-tight font-semibold text-black">
+                    {role.title}
+                    <span className="text-grey font-normal">
+                      {' '}
+                      at {role.company}
+                    </span>
+                  </h3>
+                  <p className="text-darkgrey text-base leading-7">
+                    {role.description}
+                  </p>
+                </li>
+              ))}
+            </ol>
             <div className="text-darkgrey flex flex-col gap-4">
               {experienceSection.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-7">
