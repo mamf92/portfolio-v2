@@ -83,10 +83,11 @@ test.describe('side navigation', () => {
 
 test.describe('footer', () => {
   const footerLinks = [
-    { name: 'Top of page', id: 'main-content' },
-    { name: 'Go to projects section.', id: 'projects' },
-    { name: 'Passion Project', id: 'passion-project' },
+    { name: 'Top of page', id: 'about' },
+    { name: 'Projects', id: 'projects' },
+    { name: 'Passion project', id: 'passion-project' },
     { name: 'Contact info', id: 'contact' },
+    { name: 'Experience', id: 'more-about' },
   ];
 
   for (const { name, id } of footerLinks) {
@@ -100,6 +101,15 @@ test.describe('footer', () => {
       await expect(page.locator(`#${id}`)).toBeInViewport();
     });
   }
+
+  test('links each featured project to its details page', async ({ page }) => {
+    const footer = page.getByRole('contentinfo');
+    for (const project of projects.slice(0, 3)) {
+      await expect(
+        footer.getByRole('link', { name: project.title, exact: true })
+      ).toHaveAttribute('href', `/projects/${project.id}`);
+    }
+  });
 });
 
 test('loads every image', async ({ page }) => {

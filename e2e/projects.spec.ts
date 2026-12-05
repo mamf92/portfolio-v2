@@ -19,7 +19,8 @@ for (const project of projects) {
       ).toBeVisible();
 
       await page.getByRole('link', { name: 'Back to projects' }).click();
-      await expect(page).toHaveURL('/');
+      await expect(page).toHaveURL('/#projects');
+      await expect(page.locator('section#projects')).toBeInViewport();
     });
 
     test('loads the details page from a direct link', async ({ page }) => {
@@ -28,6 +29,8 @@ for (const project of projects) {
       await expect(
         page.getByRole('heading', { level: 1, name: project.title })
       ).toBeVisible();
+      await expect(page).toHaveTitle(`${project.title} - Martin Fischer`);
+      expect(await page.evaluate(() => window.scrollY)).toBe(0);
       await expect(
         page.getByRole('link', { name: 'Read README' })
       ).toHaveAttribute('href', project.repoUrl);

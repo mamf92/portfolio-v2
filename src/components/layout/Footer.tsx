@@ -3,7 +3,6 @@ import { Link } from 'react-router';
 import { projects } from '../../data/projects.ts';
 
 const sectionLinks = [
-  { href: '/#projects', label: 'Projects' },
   { href: '/#passion-project', label: 'Passion project' },
   { href: '/#contact', label: 'Contact info' },
   { href: '/#more-about', label: 'Experience' },
