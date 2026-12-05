@@ -53,25 +53,25 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <h3 className="sr-only">Navigate to</h3>
           <a
-            href="index.html#main-content"
+            href="#main-content"
             className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Top of page
           </a>
           <a
-            href="index.html#projects"
+            href="#projects"
             className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Projects
           </a>
           <a
-            href="index.html#passion-project"
+            href="#passion-project"
             className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Passion Project
           </a>
           <a
-            href="index.html#contact"
+            href="#contact"
             className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Contact info
@@ -80,7 +80,7 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <h3 className="sr-only">Projects</h3>
           <a
-            href="index.html#projects"
+            href="#projects"
             className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
             aria-label="Go to projects section."
           >

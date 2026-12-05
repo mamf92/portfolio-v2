@@ -1,0 +1,58 @@
+import { describe, expect, it } from 'vitest';
+import { render, screen } from '@testing-library/react';
+import { MemoryRouter } from 'react-router';
+import App from './App.tsx';
+import { projects } from './data/projects.ts';
+import { experienceSection } from './data/featured.ts';
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>
+  );
+}
+
+describe('App routes', () => {
+  it('renders every section on the home page', () => {
+    renderAt('/');
+    for (const name of [
+      'Projects',
+      'Passion project',
+      'Get in touch',
+      experienceSection.title,
+    ]) {
+      expect(
+        screen.getByRole('heading', { level: 2, name })
+      ).toBeInTheDocument();
+    }
+  });
+
+  it('shows a card for every project on the home page', () => {
+    renderAt('/');
+    for (const project of projects) {
+      expect(
+        screen.getByRole('heading', { level: 3, name: project.title })
+      ).toBeInTheDocument();
+    }
+    expect(
+      screen.getAllByRole('link', { name: /project details/i })
+    ).toHaveLength(projects.length);
+  });
+
+  it('lists every role in the experience section', () => {
+    renderAt('/');
+    const list = screen.getByRole('list', { name: 'Work experience' });
+    expect(list.querySelectorAll('li')).toHaveLength(
+      experienceSection.roles.length
+    );
+  });
+
+  it('renders a project page from its URL', () => {
+    const [project] = projects;
+    renderAt(`/projects/${project.id}`);
+    expect(
+      screen.getByRole('heading', { level: 1, name: project.title })
+    ).toBeInTheDocument();
+  });
+});

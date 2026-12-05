@@ -28,11 +28,14 @@ export default function Header() {
       const el = document.getElementById(id);
       if (!el) return null;
 
+      // A section counts as current while it crosses the middle of the
+      // viewport. A plain 50% threshold never fires for sections taller than
+      // two screens, which happens on mobile.
       const observer = new IntersectionObserver(
         ([entry]) => {
           if (entry.isIntersecting) setActiveSection(href);
         },
-        { threshold: 0.5 }
+        { rootMargin: '-50% 0px -50% 0px' }
       );
 
       observer.observe(el);
