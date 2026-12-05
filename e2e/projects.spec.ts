@@ -110,3 +110,18 @@ test('an unknown post shows a not found page', async ({ page }) => {
     page.getByRole('heading', { level: 1, name: 'Not found' })
   ).toBeVisible();
 });
+
+test('pages opened from far down the home page start at the top', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await page
+    .getByRole('contentinfo')
+    .getByRole('link', { name: 'Writing' })
+    .click();
+  await expect(page).toHaveURL('/writing');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Writing' })
+  ).toBeVisible();
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});

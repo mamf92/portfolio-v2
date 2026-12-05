@@ -3,9 +3,14 @@ import { ArrowDown } from '../icons.tsx';
 type AboutCardProps = {
   heading: string;
   description: string;
+  now?: string;
 };
 
-export default function AboutCard({ heading, description }: AboutCardProps) {
+export default function AboutCard({
+  heading,
+  description,
+  now,
+}: AboutCardProps) {
   return (
     <div className="flex flex-col gap-12">
       <div className="flex flex-col gap-6 text-black">
@@ -19,6 +24,15 @@ export default function AboutCard({ heading, description }: AboutCardProps) {
           {description}
         </p>
       </div>
+
+      {now && (
+        <p className="text-darkgrey flex max-w-2xl items-start gap-3 text-sm leading-6">
+          <span className="bg-funpink shrink-0 rounded-full px-2.5 py-0.5 text-xs font-semibold tracking-widest text-white uppercase">
+            Now
+          </span>
+          {now}
+        </p>
+      )}
 
       <div className="flex flex-wrap gap-4">
         <a

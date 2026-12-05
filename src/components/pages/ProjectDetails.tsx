@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Check } from '../icons.tsx';
 import { getProjectById, projects } from '../../data/projects.ts';
@@ -7,11 +6,6 @@ import PageShell from '../layout/PageShell.tsx';
 export default function ProjectDetails() {
   const { id } = useParams<{ id: string }>();
   const project = getProjectById(id);
-
-  // Links to this page sit far down the home page, so start at the top.
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [id]);
 
   if (!project) {
     return (

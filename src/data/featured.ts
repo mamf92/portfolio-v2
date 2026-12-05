@@ -1,5 +1,7 @@
 export const about = {
   heading: 'Hi, I’m Martin Fischer',
+  /** A short "what I am up to" line under the intro. Keep it fresh. */
+  now: 'Getting ready for e-commerce at Plantasjen, and writing my first weekly UX post.',
   description:
     'I’m a frontend developer at DNB, and in January I start as a fullstack developer at Plantasjen, working on their e-commerce. I came to code from the classroom, so I care a lot about clear interfaces that work for everyone.',
 };
@@ -53,6 +55,38 @@ export const experienceSection = {
   paragraphs: [
     'After years as a teacher I followed my long-standing interest in technology and studied frontend development at Noroff. Teaching gave me strong communication skills and a user-focused mindset, and I bring both to every team I join. I like clean, accessible code that is easy to maintain, and I am always learning something new.',
     'On the side I keep building my own projects. Lately that also means exploring how far AI agents can take a project when I act as the product owner: writing the issues, making the calls, and reviewing every pull request before it lands.',
+  ],
+  skills: [
+    {
+      group: 'Frontend',
+      items: [
+        'React',
+        'TypeScript',
+        'Next.js',
+        'Tailwind CSS',
+        'TanStack Query',
+        'Accessibility',
+      ],
+    },
+    {
+      group: 'Backend and data',
+      items: [
+        'Supabase and Postgres',
+        'Row Level Security',
+        'Sanity CMS',
+        'REST APIs',
+      ],
+    },
+    {
+      group: 'Testing and tooling',
+      items: [
+        'Vitest',
+        'Playwright',
+        'GitHub Actions',
+        'Vite',
+        'Working with AI agents',
+      ],
+    },
   ],
   githubUrl: 'https://github.com/mamf92',
   cvUrl: '/assets/cv/martin-fischer-cv.pdf',

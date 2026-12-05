@@ -1,26 +1,21 @@
-# 🧑‍💻 Martin Fischer – Front-End Developer Portfolio
+# Martin Fischer, frontend developer portfolio
 
 ![Portfolio Banner](https://github.com/mamf92/portfolio-v2/blob/main/public/assets/images/portfolio-banner.png?raw=true)
 
-This is my second-year **Portfolio 2 Course Assignment** as part of the Front-End Development programme at Noroff. It's a single-page application portfolio site showcasing three of my graded projects from the second year:
+My portfolio at [mamf.no](https://mamf.no/). It shows my experience at DNB and Plantasjen, a featured project (Stavanger Board Game Club), my other projects, and two sections I update along the way: **Writing**, where I explore UX topics like A/B testing, retention and checkout speed, and the **UI lab**, with small experiments in 3D, animation and effects.
 
-- [Project Exam 2 - Stavanger Board Game Club](https://mamf92.github.io/sbsk-website)
-- [JavaScript Frameworks – Scretcher Online Shop](https://genuine-sundae-0c12fa.netlify.app/)
-- [Semester Project 2 - The Wexford Gallery Auction House](https://mamf92.github.io/wexfordgallery/)
-
-The purpose of this project is to self-assess, reflect on what I've learned so far, and demonstrate how my skills have developed throughout the two years at Noroff.
+It started as my Portfolio 2 course assignment at Noroff and has grown since.
 
 ---
 
-## 📋 Description
+## ✍️ Writing and UI lab
 
-The goal was to build a clean, responsive, and accessible portfolio site using **React**, **TypeScript**, **Tailwind CSS**, and **Vite**. The site includes teaser cards for three major assignments with links to the README, the deployed demo, and a details page about the project. Furthermore each project has been enhanced focusing especially on performance and accessibility.
+Posts and experiments are Markdown files:
 
-Lastly, I wrote a reflection report discussing:
+- `src/content/writing/*.md` is served at `/writing/<file name>`
+- `src/content/lab/*.md` is served at `/lab/<file name>`
 
-- Improvements I have made on the projects
-- What I would improve further
-- What I have learned from each project
+Copy the `_template.md` in each folder to start. Each file has a short front matter block (`title`, `date`, `summary`, `tags`, and `demoUrl` and `repoUrl` for lab entries). Files with `draft: true` show while running `npm run dev`, but never on the live site.
 
 ---
 
@@ -40,10 +35,10 @@ Lastly, I wrote a reflection report discussing:
 
 **Tooling:**
 
-- [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/) — linting and formatting
-- [Husky](https://typicode.github.io/husky/) — pre-commit hooks via lint-staged
-- [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) — unit tests
-- [Playwright](https://playwright.dev/) — end-to-end tests
+- [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/): linting and formatting
+- [Husky](https://typicode.github.io/husky/): pre-commit hooks via lint-staged
+- [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/): unit tests
+- [Playwright](https://playwright.dev/): end-to-end tests
 
 ---
 
@@ -117,7 +112,7 @@ CI runs lint, unit tests, the type check and build, and the Playwright tests on 
 
 ### Code Quality
 
-This project enforces code quality automatically on every commit via [Husky](https://typicode.github.io/husky/) pre-commit hooks. Staged files are run through ESLint and Prettier before the commit goes through — no manual formatting step needed.
+This project enforces code quality automatically on every commit via [Husky](https://typicode.github.io/husky/) pre-commit hooks. Staged files are run through ESLint and Prettier before the commit goes through, so there is no manual formatting step.
 
 To run them manually:
 
@@ -130,27 +125,20 @@ npx prettier --write .  # Prettier
 
 ## 🧠 Projects
 
-### Stavanger Board Game Club
+The projects on the site live in `src/data/projects.ts`, and the featured one is set by `featuredProjectId` in `src/data/featured.ts`.
 
-Project Exam 2 – A club website built with React, TypeScript, Tailwind CSS, Sanity, and Supabase.
-👉 [Live demo](https://mamf92.github.io/sbsk-website)
-
-### Scretcher Online Shop
-
-JavaScript Frameworks – An online shop built with Next.js, Tailwind CSS, React Hook Form, Zod, and Zustand.
-👉 [Live demo](https://skretcher.netlify.app/)
-
-### The Wexford Gallery Auction House
-
-Semester Project 2 – A vanilla JS project with TypeScript and Tailwind CSS, showcasing API integration and user-friendly design.
-👉 [Live demo](https://mamf92.github.io/wexfordgallery/)
+- [Stavanger Board Game Club](https://mamf92.github.io/sbsk-website/redesign/): a real club website with Sanity and Supabase
+- [Nisseoppdrag](https://nisseoppdrag.no): a Christmas game for the workplace
+- [CodeType](https://codetypingpractice.netlify.app): typing practice for developers
+- [Scretcher Online Shop](https://skretcher.netlify.app/): Noroff JavaScript Frameworks
+- [The Wexford Gallery](https://mamf92.github.io/wexfordgallery/): Noroff Semester Project 2
 
 ---
 
 ## 👤 Contact
 
-- [LinkedIn – Martin Fischer](https://www.linkedin.com/in/mamf92/)
-- [GitHub – @mamf92](https://github.com/mamf92)
+- [LinkedIn: Martin Fischer](https://www.linkedin.com/in/mamf92/)
+- [GitHub: @mamf92](https://github.com/mamf92)
 
 ---
 
