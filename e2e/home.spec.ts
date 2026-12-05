@@ -4,10 +4,10 @@ import { experienceSection } from '../src/data/featured.ts';
 
 const sections = [
   { label: 'About me', id: 'about' },
-  { label: 'My projects', id: 'projects' },
-  { label: 'Passion project', id: 'passion-project' },
+  { label: 'Experience', id: 'experience' },
+  { label: 'Featured project', id: 'featured' },
+  { label: 'More projects', id: 'projects' },
   { label: 'Contact me', id: 'contact' },
-  { label: 'Experience and skills', id: 'more-about' },
 ];
 
 test.beforeEach(async ({ page }) => {
@@ -23,7 +23,12 @@ test('renders every section', async ({ page }) => {
   for (const { id } of sections) {
     await expect(page.locator(`section#${id}`)).toBeAttached();
   }
-  for (const name of ['Projects', 'Passion project', 'Get in touch']) {
+  for (const name of [
+    'Experience',
+    'Featured project',
+    'More projects',
+    'Get in touch',
+  ]) {
     await expect(page.getByRole('heading', { level: 2, name })).toBeAttached();
   }
 });
@@ -72,11 +77,11 @@ test.describe('side navigation', () => {
   test('highlights the section in view when scrolling by hand', async ({
     page,
   }) => {
-    await page.locator('#passion-project').scrollIntoViewIfNeeded();
+    await page.locator('#featured').scrollIntoViewIfNeeded();
     await expect(
       page
         .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', { name: 'Passion project' })
+        .getByRole('link', { name: 'Featured project' })
     ).toHaveAttribute('aria-current', 'page');
   });
 });
@@ -85,9 +90,9 @@ test.describe('footer', () => {
   const footerLinks = [
     { name: 'Top of page', id: 'about' },
     { name: 'Projects', id: 'projects' },
-    { name: 'Passion project', id: 'passion-project' },
+    { name: 'Experience', id: 'experience' },
+    { name: 'Featured project', id: 'featured' },
     { name: 'Contact info', id: 'contact' },
-    { name: 'Experience', id: 'more-about' },
   ];
 
   for (const { name, id } of footerLinks) {

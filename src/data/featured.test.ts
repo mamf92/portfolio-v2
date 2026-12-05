@@ -4,13 +4,13 @@ import {
   about,
   contactProfile,
   experienceSection,
-  passionProject,
+  featuredProjectId,
 } from './featured.ts';
+import { getProjectById } from './projects.ts';
 import {
   DASH_PATTERN,
   collectStrings,
   existsInPublic,
-  isHttpsUrl,
 } from '../test/helpers.ts';
 
 describe('about', () => {
@@ -20,20 +20,9 @@ describe('about', () => {
   });
 });
 
-describe('passion project', () => {
-  it('links to a live site and a GitHub repo over https', () => {
-    expect(isHttpsUrl(passionProject.liveUrl)).toBe(true);
-    expect(isHttpsUrl(passionProject.repoUrl)).toBe(true);
-    expect(new URL(passionProject.repoUrl).hostname).toBe('github.com');
-  });
-
-  it('points at an image in public/ with alt text', () => {
-    expect(existsInPublic(passionProject.imageUrl)).toBe(true);
-    expect(passionProject.imageAlt.trim()).not.toBe('');
-  });
-
-  it('lists a tech stack', () => {
-    expect(passionProject.techStack.length).toBeGreaterThan(0);
+describe('featured project', () => {
+  it('points at one of the projects', () => {
+    expect(getProjectById(featuredProjectId)).toBeDefined();
   });
 });
 
@@ -84,7 +73,6 @@ describe('copy', () => {
   it('keeps em dashes out of the featured copy', () => {
     const withDashes = collectStrings({
       about,
-      passionProject,
       contactProfile,
       experienceSection,
     }).filter((text) => DASH_PATTERN.test(text));

@@ -3,7 +3,7 @@ import { useLocation } from 'react-router';
 import { ArrowDown, ArrowRight } from '../icons.tsx';
 import AboutCard from '../cards/AboutCard.tsx';
 import ContactCard from '../cards/ContactCard.tsx';
-import PassionProjectCard from '../cards/PassionProjectCard.tsx';
+import FeaturedProjectCard from '../cards/FeaturedProjectCard.tsx';
 import ProjectCard from '../cards/ProjectCard.tsx';
 import Footer from '../layout/Footer.tsx';
 import Header from '../layout/Header.tsx';
@@ -11,9 +11,18 @@ import {
   about,
   contactProfile,
   experienceSection,
-  passionProject,
+  featuredProjectId,
 } from '../../data/featured.ts';
-import { projects } from '../../data/projects.ts';
+import { getProjectById, projects } from '../../data/projects.ts';
+
+const featuredProject = getProjectById(featuredProjectId);
+const otherProjects = projects.filter(
+  (project) => project.id !== featuredProjectId
+);
+
+const sectionClass =
+  'mx-auto flex w-full max-w-5xl scroll-mt-8 flex-col px-4 py-16 md:py-24 2xl:max-w-7xl min-[1920px]:max-w-[90rem]';
+const headingClass = 'mb-8 text-3xl font-bold text-black sm:text-4xl';
 
 export default function Home() {
   const { hash } = useLocation();
@@ -26,102 +35,27 @@ export default function Home() {
   }, [hash]);
 
   return (
-    <div className="min-h-screen w-[calc(100vw-4rem)] sm:w-[calc(100vw-6rem)] md:w-[90vw]">
+    <div className="min-h-screen w-full pr-16 sm:pr-20 2xl:pr-48">
       <title>Portfolio - Martin Fischer</title>
       <Header />
-      <main id="main-content" className="flex flex-col gap-16 pt-8 pb-8">
+      <main id="main-content" className="flex flex-col pb-8">
         <section
           id="about"
-          className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4 py-8"
+          className={`${sectionClass} min-h-[85svh] justify-center`}
           aria-labelledby="about-heading"
         >
           <AboutCard heading={about.heading} description={about.description} />
         </section>
 
         <section
-          id="projects"
-          className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4"
-          aria-labelledby="projects-heading"
+          id="experience"
+          className={sectionClass}
+          aria-labelledby="experience-heading"
         >
-          <div className="mb-8 flex flex-col gap-3 self-start">
-            <h2
-              id="projects-heading"
-              className="text-3xl font-bold text-black sm:text-4xl"
-            >
-              Projects
-            </h2>
-          </div>
-
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {projects.map((project, index) => (
-              <ProjectCard
-                key={project.id}
-                project={project}
-                index={index + 1}
-              />
-            ))}
-          </div>
-        </section>
-
-        <section
-          id="passion-project"
-          className="mx-auto flex min-h-screen w-full max-w-5xl flex-col items-center justify-center px-4"
-          aria-labelledby="passion-project-heading"
-        >
-          <div className="mb-8 flex flex-col gap-3 self-start">
-            <h2
-              id="passion-project-heading"
-              className="text-3xl font-bold text-black sm:text-4xl"
-            >
-              Passion project
-            </h2>
-          </div>
-
-          <PassionProjectCard
-            title={passionProject.title}
-            description={passionProject.description}
-            techStack={passionProject.techStack}
-            liveUrl={passionProject.liveUrl}
-            repoUrl={passionProject.repoUrl}
-            imageUrl={passionProject.imageUrl}
-            imageAlt={passionProject.imageAlt}
-          />
-        </section>
-
-        <section
-          id="contact"
-          className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4"
-          aria-labelledby="contact-heading"
-        >
-          <div className="mb-8 flex flex-col gap-3">
-            <h2 id="contact-heading" className="text-3xl font-bold text-black">
-              Get in touch
-            </h2>
-          </div>
-
-          <ContactCard
-            heading={contactProfile.heading}
-            description={contactProfile.description}
-            imageUrl={contactProfile.imageUrl}
-            imageAlt={contactProfile.imageAlt}
-            linkedinUrl={contactProfile.linkedinUrl}
-            githubUrl={contactProfile.githubUrl}
-            email={contactProfile.email}
-          />
-        </section>
-
-        <section
-          id="more-about"
-          className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center px-4"
-          aria-labelledby="more-about-heading"
-        >
+          <h2 id="experience-heading" className={headingClass}>
+            {experienceSection.title}
+          </h2>
           <div className="flex flex-col gap-6">
-            <h2
-              id="more-about-heading"
-              className="text-3xl font-bold text-black"
-            >
-              {experienceSection.title}
-            </h2>
             <ol className="flex flex-col gap-6" aria-label="Work experience">
               {experienceSection.roles.map((role) => (
                 <li
@@ -138,13 +72,13 @@ export default function Home() {
                       at {role.company}
                     </span>
                   </h3>
-                  <p className="text-darkgrey text-base leading-7">
+                  <p className="text-darkgrey max-w-3xl text-base leading-7">
                     {role.description}
                   </p>
                 </li>
               ))}
             </ol>
-            <div className="text-darkgrey flex flex-col gap-4">
+            <div className="text-darkgrey flex max-w-3xl flex-col gap-4">
               {experienceSection.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-7">
                   {paragraph}
@@ -172,6 +106,57 @@ export default function Home() {
               </a>
             </div>
           </div>
+        </section>
+
+        {featuredProject && (
+          <section
+            id="featured"
+            className={sectionClass}
+            aria-labelledby="featured-heading"
+          >
+            <h2 id="featured-heading" className={headingClass}>
+              Featured project
+            </h2>
+            <FeaturedProjectCard project={featuredProject} />
+          </section>
+        )}
+
+        <section
+          id="projects"
+          className={sectionClass}
+          aria-labelledby="projects-heading"
+        >
+          <h2 id="projects-heading" className={headingClass}>
+            More projects
+          </h2>
+          <div className="grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+            {otherProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index + 1}
+              />
+            ))}
+          </div>
+        </section>
+
+        <section
+          id="contact"
+          className={sectionClass}
+          aria-labelledby="contact-heading"
+        >
+          <h2 id="contact-heading" className={headingClass}>
+            Get in touch
+          </h2>
+          <ContactCard
+            heading={contactProfile.heading}
+            description={contactProfile.description}
+            imageUrl={contactProfile.imageUrl}
+            imageAlt={contactProfile.imageAlt}
+            linkedinUrl={contactProfile.linkedinUrl}
+            githubUrl={contactProfile.githubUrl}
+            email={contactProfile.email}
+          />
         </section>
       </main>
       <Footer />

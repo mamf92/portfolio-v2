@@ -17,8 +17,8 @@ describe('App routes', () => {
   it('renders every section on the home page', () => {
     renderAt('/');
     for (const name of [
-      'Projects',
-      'Passion project',
+      'Featured project',
+      'More projects',
       'Get in touch',
       experienceSection.title,
     ]) {

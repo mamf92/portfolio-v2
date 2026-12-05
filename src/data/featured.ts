@@ -4,17 +4,8 @@ export const about = {
     'I’m a frontend developer based in Norway but open to explore the world. I started at DNB as a summer intern, stayed on as a junior frontend developer, and in January I start as a junior fullstack developer at Plantasjen, working on their e-commerce. I have studied at Noroff and worked hard on my own projects to transition from a background in teaching to the exciting world of development. I bring strong communication skills, a user-focused mindset, and a passion for clean, accessible code.',
 };
 
-export const passionProject = {
-  title: 'ESC Party',
-  description:
-    'A TypeScript + React quiz platform centered on Eurovision, featuring multiplayer and single-player modes. Built with Firebase/Firestore to enable real-time interactivity and designed for iterative development with evolving features. Future development will add in-progress components such as custom quiz creation, live scoring, and artist discovery.',
-  techStack: ['React', 'TypeScript', 'Firebase', 'Tailwind CSS'],
-  liveUrl: 'https://mamf92.github.io/escparty/',
-  repoUrl: 'https://github.com/mamf92/escparty',
-  imageUrl: '/assets/images/escparty.webp',
-  imageAlt:
-    'ESC Party app interface displaying quiz options and navigation controls.',
-};
+/** The project shown big under Experience. The rest go in the grid below. */
+export const featuredProjectId = 'boardgameclub';
 
 export const contactProfile = {
   heading: 'A coffee with opportunities?',
