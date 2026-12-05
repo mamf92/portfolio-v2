@@ -61,4 +61,29 @@ describe('ProjectDetails', () => {
       '/'
     );
   });
+
+  it('links to the next project, wrapping around at the end', () => {
+    renderAt(`/projects/${projects[0].id}`);
+    expect(
+      screen.getByRole('link', { name: new RegExp(`next project`, 'i') })
+    ).toHaveAttribute('href', `/projects/${projects[1].id}`);
+  });
+
+  it('wraps from the last project back to the first', () => {
+    renderAt(`/projects/${projects[projects.length - 1].id}`);
+    expect(screen.getByRole('link', { name: /next project/i })).toHaveAttribute(
+      'href',
+      `/projects/${projects[0].id}`
+    );
+  });
+
+  it('has the side navigation and a skip link', () => {
+    renderAt(`/projects/${projects[0].id}`);
+    expect(
+      screen.getByRole('navigation', { name: 'Main navigation' })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: 'Skip to content' })
+    ).toHaveAttribute('href', '#main-content');
+  });
 });

@@ -66,3 +66,24 @@ test('shows a not found page for an unknown project', async ({ page }) => {
   await expect(page).toHaveURL('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 });
+
+test('the side navigation on a project page goes back to that section', async ({
+  page,
+}) => {
+  await page.goto(`/projects/${projects[0].id}`);
+  await page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link', { name: 'Contact me' })
+    .click();
+
+  await expect(page).toHaveURL('/#contact');
+  await expect(page.locator('section#contact')).toBeInViewport();
+});
+
+test('the skip link moves focus past the navigation', async ({ page }) => {
+  await page.goto('/');
+  await page.keyboard.press('Tab');
+  const skip = page.getByRole('link', { name: 'Skip to content' });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+});

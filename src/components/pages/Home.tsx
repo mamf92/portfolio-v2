@@ -5,8 +5,7 @@ import AboutCard from '../cards/AboutCard.tsx';
 import ContactCard from '../cards/ContactCard.tsx';
 import FeaturedProjectCard from '../cards/FeaturedProjectCard.tsx';
 import ProjectCard from '../cards/ProjectCard.tsx';
-import Footer from '../layout/Footer.tsx';
-import Header from '../layout/Header.tsx';
+import PageShell from '../layout/PageShell.tsx';
 import {
   about,
   contactProfile,
@@ -35,9 +34,7 @@ export default function Home() {
   }, [hash]);
 
   return (
-    <div className="min-h-screen w-full pr-16 sm:pr-20 2xl:pr-48">
-      <title>Portfolio - Martin Fischer</title>
-      <Header />
+    <PageShell title="Portfolio - Martin Fischer">
       <main id="main-content" className="flex flex-col pb-8">
         <section
           id="about"
@@ -159,7 +156,6 @@ export default function Home() {
           />
         </section>
       </main>
-      <Footer />
-    </div>
+    </PageShell>
   );
 }
