@@ -1,0 +1,65 @@
+import { test, expect } from './fixtures.ts';
+import { projects } from '../src/data/projects.ts';
+
+for (const project of projects) {
+  test.describe(project.title, () => {
+    test('opens the details page from its card and goes back', async ({
+      page,
+    }) => {
+      await page.goto('/');
+      const card = page.getByRole('article').filter({
+        has: page.getByRole('heading', { level: 3, name: project.title }),
+      });
+
+      await card.getByRole('link', { name: 'Project details' }).click();
+
+      await expect(page).toHaveURL(`/projects/${project.id}`);
+      await expect(
+        page.getByRole('heading', { level: 1, name: project.title })
+      ).toBeVisible();
+
+      await page.getByRole('link', { name: 'Back to projects' }).click();
+      await expect(page).toHaveURL('/');
+    });
+
+    test('loads the details page from a direct link', async ({ page }) => {
+      await page.goto(`/projects/${project.id}`);
+
+      await expect(
+        page.getByRole('heading', { level: 1, name: project.title })
+      ).toBeVisible();
+      await expect(
+        page.getByRole('link', { name: 'Read README' })
+      ).toHaveAttribute('href', project.repoUrl);
+
+      const live = page.getByRole('link', { name: 'Visit website' });
+      if (project.liveUrl) {
+        await expect(live).toHaveAttribute('href', project.liveUrl);
+      } else {
+        await expect(live).toHaveCount(0);
+      }
+
+      if (project.imageUrl) {
+        const image = page.getByRole('img', {
+          name: project.imageAlt ?? project.title,
+        });
+        await expect(image).toBeVisible();
+        expect(
+          await image.evaluate((el: HTMLImageElement) => el.naturalWidth)
+        ).toBeGreaterThan(0);
+      }
+    });
+  });
+}
+
+test('shows a not found page for an unknown project', async ({ page }) => {
+  await page.goto('/projects/does-not-exist');
+
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Project not found' })
+  ).toBeVisible();
+
+  await page.getByRole('link', { name: 'Back home' }).click();
+  await expect(page).toHaveURL('/');
+  await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+});

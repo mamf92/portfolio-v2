@@ -42,6 +42,8 @@ Lastly, I wrote a reflection report discussing:
 
 - [ESLint](https://eslint.org/) + [Prettier](https://prettier.io/) — linting and formatting
 - [Husky](https://typicode.github.io/husky/) — pre-commit hooks via lint-staged
+- [Vitest](https://vitest.dev/) + [Testing Library](https://testing-library.com/) — unit tests
+- [Playwright](https://playwright.dev/) — end-to-end tests
 
 ---
 
@@ -85,12 +87,31 @@ The app will be available at `http://localhost:5173`.
 
 ### Scripts
 
-| Command           | Description                          |
-| ----------------- | ------------------------------------ |
-| `npm run dev`     | Start the local development server   |
-| `npm run build`   | Type-check and build for production  |
-| `npm run preview` | Preview the production build locally |
-| `npm run lint`    | Run ESLint across the project        |
+| Command               | Description                          |
+| --------------------- | ------------------------------------ |
+| `npm run dev`         | Start the local development server   |
+| `npm run build`       | Type-check and build for production  |
+| `npm run preview`     | Preview the production build locally |
+| `npm run lint`        | Run ESLint across the project        |
+| `npm test`            | Run the Vitest unit tests once       |
+| `npm run test:watch`  | Run the unit tests in watch mode     |
+| `npm run test:e2e`    | Build, then run the Playwright tests |
+| `npm run test:e2e:ui` | Open the Playwright UI               |
+
+---
+
+### Testing
+
+**Unit tests ([Vitest](https://vitest.dev/) + Testing Library)** live next to the code as `*.test.ts(x)`:
+
+- `src/data/*.test.ts` check the content: unique, URL-safe project ids, valid https links, that every image and the CV exist in `public/`, alt text, and no em dashes in the copy.
+- Component tests cover the project cards, the project details page (including "not found"), the side navigation, and the routes.
+
+**End-to-end tests ([Playwright](https://playwright.dev/))** live in `e2e/` and run against the production build (`vite preview`) on a desktop and a mobile viewport. They cover every section and project card, the side navigation and its highlight, the footer links, every project details page from a card and from a direct link, the not found page, images, the CV download, external links, and sideways scrolling. Requests to other sites are blocked, and any console error fails the test.
+
+The first time, install the browser with `npx playwright install chromium`.
+
+CI runs lint, unit tests, the type check and build, and the Playwright tests on every pull request, and the deploy to GitHub Pages only runs when they pass.
 
 ---
 
