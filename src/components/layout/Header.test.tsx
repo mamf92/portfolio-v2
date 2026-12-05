@@ -2,8 +2,9 @@ import { describe, expect, it } from 'vitest';
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import Header from './Header.tsx';
+import { liveSections } from '../../data/content.ts';
 
-const expectedLinks = [
+const allLinks = [
   ['About me', '#about'],
   ['Experience', '#experience'],
   ['Featured project', '#featured'],
@@ -12,6 +13,12 @@ const expectedLinks = [
   ['UI lab', '#lab'],
   ['Contact me', '#contact'],
 ] as const;
+
+const expectedLinks = allLinks.filter(
+  ([, href]) =>
+    (href !== '#writing' || liveSections.writing) &&
+    (href !== '#lab' || liveSections.lab)
+);
 
 describe('Header', () => {
   it('lists every section in the main navigation', () => {

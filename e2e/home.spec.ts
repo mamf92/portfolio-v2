@@ -7,8 +7,6 @@ const sections = [
   { label: 'Experience', id: 'experience' },
   { label: 'Featured project', id: 'featured' },
   { label: 'More projects', id: 'projects' },
-  { label: 'Writing', id: 'writing' },
-  { label: 'UI lab', id: 'lab' },
   { label: 'Contact me', id: 'contact' },
 ];
 
@@ -180,7 +178,7 @@ test('every nav link fits on a landscape phone', async ({ page }) => {
   const links = page
     .getByRole('navigation', { name: 'Main navigation' })
     .getByRole('link');
-  await expect(links).toHaveCount(7);
+  await expect(links).toHaveCount(sections.length);
   for (const link of await links.all()) {
     await expect(link).toBeInViewport({ ratio: 1 });
   }

@@ -1,6 +1,11 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { loadEntries, parseEntry, parseFrontmatter } from './content.ts';
+import {
+  hasPublished,
+  loadEntries,
+  parseEntry,
+  parseFrontmatter,
+} from './content.ts';
 import { contentSections } from './sections.ts';
 import { DASH_PATTERN, collectStrings } from '../test/helpers.ts';
 
@@ -90,5 +95,27 @@ describe('content files', () => {
       ...collectStrings(contentSections),
     ];
     expect(texts.filter((text) => DASH_PATTERN.test(text))).toEqual([]);
+  });
+});
+
+describe('hasPublished', () => {
+  it('is false while a section only has drafts', () => {
+    const files = {
+      'draft.md': post('title: Draft\ndate: 2026-12-24\ndraft: true'),
+    };
+    expect(
+      hasPublished(loadEntries('writing', files, { includeDrafts: true }))
+    ).toBe(false);
+    expect(hasPublished([])).toBe(false);
+  });
+
+  it('is true once one entry is published', () => {
+    const files = {
+      'draft.md': post('title: Draft\ndate: 2026-12-24\ndraft: true'),
+      'live.md': post('title: Live\ndate: 2026-12-20'),
+    };
+    expect(
+      hasPublished(loadEntries('writing', files, { includeDrafts: true }))
+    ).toBe(true);
   });
 });

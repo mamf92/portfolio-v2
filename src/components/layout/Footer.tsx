@@ -1,14 +1,21 @@
 import { FaGithub, FaLinkedin, Mail } from '../icons.tsx';
 import { Link } from 'react-router';
 import { projects } from '../../data/projects.ts';
+import { liveSections } from '../../data/content.ts';
 
-const sectionLinks = [
+const allSectionLinks = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#featured', label: 'Featured project' },
   { href: '/writing', label: 'Writing' },
   { href: '/lab', label: 'UI lab' },
   { href: '/#contact', label: 'Contact info' },
 ];
+
+const sectionLinks = allSectionLinks.filter(
+  ({ href }) =>
+    (href !== '/writing' || liveSections.writing) &&
+    (href !== '/lab' || liveSections.lab)
+);
 
 const footerLinkClass =
   'text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white';

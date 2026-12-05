@@ -7,7 +7,7 @@ import FeaturedProjectCard from '../cards/FeaturedProjectCard.tsx';
 import ProjectCard from '../cards/ProjectCard.tsx';
 import PageShell from '../layout/PageShell.tsx';
 import ContentTeaser from '../content/ContentTeaser.tsx';
-import { experiments, posts } from '../../data/content.ts';
+import { experiments, liveSections, posts } from '../../data/content.ts';
 import {
   about,
   contactProfile,
@@ -159,19 +159,23 @@ export default function Home() {
           </div>
         </section>
 
-        <ContentTeaser
-          kind="writing"
-          entries={posts}
-          className={sectionClass}
-          headingClass={headingClass}
-        />
+        {liveSections.writing && (
+          <ContentTeaser
+            kind="writing"
+            entries={posts}
+            className={sectionClass}
+            headingClass={headingClass}
+          />
+        )}
 
-        <ContentTeaser
-          kind="lab"
-          entries={experiments}
-          className={sectionClass}
-          headingClass={headingClass}
-        />
+        {liveSections.lab && (
+          <ContentTeaser
+            kind="lab"
+            entries={experiments}
+            className={sectionClass}
+            headingClass={headingClass}
+          />
+        )}
 
         <section
           id="contact"
