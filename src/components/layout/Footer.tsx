@@ -48,7 +48,7 @@ export default function Footer() {
               <FaGithub className="h-8 w-8" aria-hidden="true" />
             </a>
             <a
-              href="mailto:mamfischer92@gmail.com"
+              href="mailto:mamfischer@proton.me"
               aria-label="Send me an email."
               className="hover:text-funpink text-white transition-colors"
             >

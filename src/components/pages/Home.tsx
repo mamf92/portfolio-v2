@@ -117,7 +117,7 @@ export default function Home() {
               <a
                 href={experienceSection.cvUrl}
                 className="bg-funpink hover:bg-pinkdark inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
-                download
+                download="Martin_Fischer_CV.pdf"
                 aria-label="Download my CV in PDF format"
               >
                 Download CV

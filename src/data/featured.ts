@@ -17,7 +17,7 @@ export const contactProfile = {
   imageAlt: 'Martin Fischer smiling with a neutral background.',
   linkedinUrl: 'https://www.linkedin.com/in/mamf92/',
   githubUrl: 'https://github.com/mamf92',
-  email: 'mamfischer92@gmail.com',
+  email: 'mamfischer@proton.me',
 };
 
 export type Role = {
@@ -89,5 +89,5 @@ export const experienceSection = {
     },
   ],
   githubUrl: 'https://github.com/mamf92',
-  cvUrl: '/assets/cv/martin-fischer-cv.pdf',
+  cvUrl: '/assets/cv/Martin_Fischer_CV.pdf',
 };
