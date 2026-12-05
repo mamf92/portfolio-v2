@@ -19,16 +19,12 @@ export default function Footer() {
             className="h-12 w-12 rounded-full object-contain"
           />
           <div>
-            <p className="font-heading text-lg font-semibold text-white">
-              Martin Fischer
-            </p>
-            <p className="font-body text-sm text-white/60">
-              Frontend Developer
-            </p>
+            <p className="text-lg font-semibold text-white">Martin Fischer</p>
+            <p className="text-sm text-white/60">Frontend Developer</p>
           </div>
         </div>
         <div className="flex flex-col gap-2">
-          <h3 className="font-heading text-lg font-semibold text-white md:text-xl">
+          <h3 className="text-lg font-semibold text-white md:text-xl">
             Get in touch
           </h3>
           <div className="flex flex-nowrap justify-around pt-2 sm:justify-start sm:gap-8">
@@ -62,7 +58,7 @@ export default function Footer() {
           <h3 className="sr-only">Navigate to</h3>
           <a
             href="/#about"
-            className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+            className="text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Top of page
           </a>
@@ -70,7 +66,7 @@ export default function Footer() {
             <a
               key={href}
               href={href}
-              className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+              className="text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
             >
               {label}
             </a>
@@ -80,7 +76,7 @@ export default function Footer() {
           <h3 className="sr-only">Projects</h3>
           <a
             href="/#projects"
-            className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+            className="text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Projects
           </a>
@@ -88,7 +84,7 @@ export default function Footer() {
             <Link
               key={project.id}
               to={`/projects/${project.id}`}
-              className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+              className="text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
             >
               {project.title}
             </Link>
@@ -96,7 +92,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="rounded-b-md border-t border-white bg-black px-5 py-6 sm:col-span-2">
-        <p className="font-body text-center text-xs text-white sm:text-sm">
+        <p className="text-center text-xs text-white sm:text-sm">
           © 2026 Martin Fischer. All rights reserved.
         </p>
       </div>

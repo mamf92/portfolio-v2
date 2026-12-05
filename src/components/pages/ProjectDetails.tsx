@@ -23,7 +23,7 @@ export default function ProjectDetails() {
         </p>
         <Link
           to="/"
-          className="bg-funpink hover:bg-funpurple inline-flex w-fit items-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
+          className="bg-funpink hover:bg-pinkdark inline-flex w-fit items-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           Back home
@@ -91,7 +91,7 @@ export default function ProjectDetails() {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 font-semibold text-white transition-colors duration-300"
+                  className="bg-funpink hover:bg-pinkdark inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 font-semibold text-white transition-colors duration-300"
                 >
                   Visit website
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />

@@ -11,6 +11,8 @@ export type Project = {
   features?: string[];
   context?: string;
   reflection?: string;
+  /** A graded Noroff assignment, shown with a small label. */
+  school?: boolean;
 };
 
 export const projects: Project[] = [
@@ -116,6 +118,7 @@ export const projects: Project[] = [
     description:
       'An e-commerce web page where users can browse a selection of the latest product listings, sort, filter, add them to a cart, and complete a basic checkout process. Created with Next.js, Tailwind CSS, and other tools like React Hook Form, Zod, and Zustand',
     techStack: ['Next.js', 'Tailwind CSS', 'React Hook Form', 'Zod', 'Zustand'],
+    school: true,
     liveUrl: 'https://skretcher.netlify.app/',
     repoUrl: 'https://github.com/mamf92/scretcher',
     imageUrl: '/assets/images/scretcher-preview.webp',
@@ -140,6 +143,7 @@ export const projects: Project[] = [
     description:
       'The Wexford Gallery is a fictive auction web page where users can browse a selection of the latest product listings. Users can register and create their own profile, they can add their own listings, or bid on items. Get the full overview with a list of your listings, your bids, and purchased items. Looking for anything specific? Make a search!',
     techStack: ['TypeScript', 'Tailwind CSS', 'REST API'],
+    school: true,
     liveUrl: 'https://mamf92.github.io/wexfordgallery/',
     repoUrl: 'https://github.com/mamf92/wexfordgallery',
     imageUrl: '/assets/images/wexford-preview.webp',

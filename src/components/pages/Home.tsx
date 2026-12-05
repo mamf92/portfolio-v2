@@ -90,14 +90,14 @@ export default function Home() {
                 href={experienceSection.githubUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
+                className="inline-flex items-center justify-center gap-2 rounded-md border border-black px-5 py-3 font-semibold text-black transition-colors duration-300 hover:bg-black hover:text-white"
               >
                 Check my GitHub
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
               </a>
               <a
                 href={experienceSection.cvUrl}
-                className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
+                className="bg-funpink hover:bg-pinkdark inline-flex items-center justify-center gap-2 rounded-md px-5 py-3 font-semibold text-white transition-colors duration-300"
                 download
                 aria-label="Download my CV in PDF format"
               >
