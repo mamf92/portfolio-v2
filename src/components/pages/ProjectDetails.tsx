@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, Check } from '../icons.tsx';
 import { getProjectById } from '../../data/projects.ts';
@@ -6,9 +7,15 @@ export default function ProjectDetails() {
   const { id } = useParams<{ id: string }>();
   const project = getProjectById(id);
 
+  // Links to this page sit far down the home page, so start at the top.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [id]);
+
   if (!project) {
     return (
       <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col justify-center gap-6 px-4 py-16">
+        <title>Project not found - Martin Fischer</title>
         <h1 className="text-3xl font-bold text-black">Project not found</h1>
         <p className="text-darkgrey max-w-2xl text-base leading-7">
           The project id in the URL does not match one of the portfolio cards.
@@ -27,8 +34,9 @@ export default function ProjectDetails() {
 
   return (
     <main className="mx-auto flex min-h-screen w-full max-w-5xl flex-col gap-8 px-4 py-10">
+      <title>{`${project.title} - Martin Fischer`}</title>
       <Link
-        to="/"
+        to="/#projects"
         className="text-darkgrey hover:text-funpink transition-color inline-flex w-fit items-center gap-2 text-sm font-semibold transition-transform duration-300 hover:scale-110"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />

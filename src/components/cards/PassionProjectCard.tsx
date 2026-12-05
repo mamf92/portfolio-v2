@@ -59,7 +59,7 @@ export default function PassionProjectCard({
             rel="noreferrer"
             className="bg-funpink hover:bg-funpurple inline-flex items-center justify-center gap-2 rounded-md px-4 py-3 text-sm font-semibold text-white transition-colors duration-300"
           >
-            Visit ESC Party
+            Visit {title}
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </a>
           <a
