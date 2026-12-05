@@ -1,7 +1,7 @@
 export const about = {
   heading: 'Hi, I’m Martin Fischer',
   description:
-    'I’m a frontend developer based in Norway but open to explore the world. I started at DNB as a summer intern, stayed on as a junior frontend developer, and in January I start as a junior fullstack developer at Plantasjen, working on their e-commerce. I have studied at Noroff and worked hard on my own projects to transition from a background in teaching to the exciting world of development. I bring strong communication skills, a user-focused mindset, and a passion for clean, accessible code.',
+    'I’m a frontend developer at DNB, and in January I start as a fullstack developer at Plantasjen, working on their e-commerce. I came to code from the classroom, so I care a lot about clear interfaces that work for everyone.',
 };
 
 /** The project shown big under Experience. The rest go in the grid below. */
@@ -51,8 +51,7 @@ export const experienceSection = {
     },
   ] satisfies Role[],
   paragraphs: [
-    'After years in the classroom, I decided to pursue my long-standing interest in technology. Today, I enjoy building responsive, inclusive, and maintainable web interfaces and I am constantly learning to improve my skills and broaden my toolset.',
-    'With my background in education, I bring strong communication skills and a user-focused mindset to my work. I have a passion for contributing to my work environment which I know has value in any team. Being structured and organized, I strive to write clean, accessible code that is easy to maintain and scale. I am always eager to learn new technologies and improve my skills, and I am excited about the opportunity to work with a team that shares my passion for creating great user experiences.',
+    'After years as a teacher I followed my long-standing interest in technology and studied frontend development at Noroff. Teaching gave me strong communication skills and a user-focused mindset, and I bring both to every team I join. I like clean, accessible code that is easy to maintain, and I am always learning something new.',
     'On the side I keep building my own projects. Lately that also means exploring how far AI agents can take a project when I act as the product owner: writing the issues, making the calls, and reviewing every pull request before it lands.',
   ],
   githubUrl: 'https://github.com/mamf92',

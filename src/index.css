@@ -10,6 +10,7 @@
   --color-funred: #d91a60;
   --color-funpink: #e7006b;
   --color-pink: #e7006b;
+  --color-pinkdark: #b8005a;
   --color-funpurple: #b532d9;
   --color-funyellow: #ffbd00;
   --color-funteal: #49f2e1;
@@ -17,5 +18,19 @@
   --color-black-transparent: #0d0d0ddd;
 
   --font-heading: 'Lexend Deca', 'Arial Narrow Bold', sans-serif;
-  --font-body: 'Quicksand', 'Gill Sans', sans-serif;
+}
+
+@layer base {
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    letter-spacing: -0.01em;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-funpink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
 }

@@ -19,14 +19,17 @@ export default function ContactCard({
   githubUrl,
   email,
 }: ContactCardProps) {
+  const linkClass =
+    'hover:text-funpink inline-flex items-center gap-3 font-semibold text-black transition-colors duration-300';
+
   return (
-    <article className="flex flex-col items-center gap-6 bg-white md:flex-row md:items-stretch">
-      <div className="flex h-130 w-full items-center justify-center md:w-1/2">
+    <article className="grid items-center gap-8 bg-white md:grid-cols-2 lg:gap-16">
+      <div className="aspect-square w-full max-w-md overflow-hidden rounded-lg md:max-w-none">
         {imageUrl ? (
           <img
             src={imageUrl}
             alt={imageAlt ?? heading}
-            className="h-full w-full rounded-lg object-cover"
+            className="h-full w-full object-cover"
           />
         ) : (
           <div className="text-grey flex h-full w-full items-center justify-center rounded-lg border border-black text-sm font-semibold tracking-widest uppercase">
@@ -35,39 +38,36 @@ export default function ContactCard({
         )}
       </div>
 
-      <div className="flex w-full flex-col gap-6 md:h-full md:w-1/2 md:self-center">
-        <address className="flex justify-center gap-4 not-italic">
+      <div className="flex flex-col gap-6">
+        <div className="flex flex-col gap-4 text-black">
+          <h3 className="text-2xl font-semibold md:text-3xl">{heading}</h3>
+          <p className="text-darkgrey text-base leading-7">{description}</p>
+        </div>
+
+        <address className="flex flex-col gap-4 not-italic">
+          <a href={`mailto:${email}`} className={linkClass}>
+            <Mail className="text-funpink h-6 w-6" aria-hidden="true" />
+            <span className="break-all">{email}</span>
+          </a>
           <a
             href={linkedinUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-funpink hover:text-funpurple transition-colors duration-300"
-            aria-label="Go to my LinkedIn"
+            className={linkClass}
           >
-            <FaLinkedin className="h-8 w-8" aria-hidden="true" />
+            <FaLinkedin className="text-funpink h-6 w-6" aria-hidden="true" />
+            LinkedIn
           </a>
           <a
             href={githubUrl}
             target="_blank"
             rel="noreferrer"
-            className="text-funpink hover:text-funpurple transition-colors duration-300"
-            aria-label="Go to my GitHub"
+            className={linkClass}
           >
-            <FaGithub className="h-8 w-8" aria-hidden="true" />
-          </a>
-          <a
-            href={`mailto:${email}`}
-            className="text-funpink hover:text-funpurple transition-colors duration-300"
-            aria-label="Email me"
-          >
-            <Mail className="h-8 w-8" aria-hidden="true" />
+            <FaGithub className="text-funpink h-6 w-6" aria-hidden="true" />
+            GitHub
           </a>
         </address>
-
-        <div className="flex flex-col gap-4 px-0 text-black md:px-4">
-          <h3 className="text-xl font-semibold md:text-2xl">{heading}</h3>
-          <p className="text-darkgrey text-sm leading-6">{description}</p>
-        </div>
       </div>
     </article>
   );

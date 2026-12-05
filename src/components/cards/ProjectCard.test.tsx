@@ -30,9 +30,24 @@ describe('ProjectCard', () => {
     expect(
       screen.getByRole('heading', { name: 'Test Project' })
     ).toBeInTheDocument();
-    expect(screen.getByText(baseProject.description)).toBeInTheDocument();
+    expect(screen.getByText(baseProject.summary)).toBeInTheDocument();
     expect(screen.getByText('React')).toBeInTheDocument();
     expect(screen.getByText('TypeScript')).toBeInTheDocument();
+  });
+
+  it('shows at most four tags and counts the rest', () => {
+    renderCard({
+      ...baseProject,
+      techStack: ['A', 'B', 'C', 'D', 'E', 'F'],
+    });
+    expect(screen.getByText('D')).toBeInTheDocument();
+    expect(screen.queryByText('E')).not.toBeInTheDocument();
+    expect(screen.getByText('+2 more')).toBeInTheDocument();
+  });
+
+  it('labels school projects', () => {
+    renderCard({ ...baseProject, school: true });
+    expect(screen.getByText('Noroff school project')).toBeInTheDocument();
   });
 
   it('shows the image with its alt text', () => {
