@@ -90,6 +90,7 @@ export const projects: Project[] = [
     description:
       'CodeType is a typing trainer for developers. Every lesson says one thing several ways, like the same hook at four call sites, so you train your fingers and learn when the idea applies at the same time. Each lesson ends with a capstone in a small fictional codebase, and the stats track every key you miss.',
     techStack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vitest'],
+    liveUrl: 'https://codetypingpractice.netlify.app',
     repoUrl: 'https://github.com/mamf92/codetype',
     imageUrl: '/assets/images/codetype-preview.webp',
     imageAlt:
