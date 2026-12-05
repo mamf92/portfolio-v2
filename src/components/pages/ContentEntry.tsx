@@ -1,5 +1,4 @@
 import { Link, useParams } from 'react-router';
-import { useEffect } from 'react';
 import { ArrowLeft, ArrowRight } from '../icons.tsx';
 import PageShell from '../layout/PageShell.tsx';
 import { formatDate, getEntry, type ContentKind } from '../../data/content.ts';
@@ -9,10 +8,6 @@ export default function ContentEntry({ kind }: { kind: ContentKind }) {
   const { slug } = useParams<{ slug: string }>();
   const entry = getEntry(kind, slug);
   const section = contentSections[kind];
-
-  useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [slug]);
 
   if (!entry) {
     return (

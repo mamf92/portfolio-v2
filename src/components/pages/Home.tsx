@@ -43,7 +43,11 @@ export default function Home() {
           className={`${sectionClass} min-h-[85svh] justify-center`}
           aria-labelledby="about-heading"
         >
-          <AboutCard heading={about.heading} description={about.description} />
+          <AboutCard
+            heading={about.heading}
+            description={about.description}
+            now={about.now}
+          />
         </section>
 
         <section
@@ -77,6 +81,22 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <div className="grid gap-6 sm:grid-cols-3">
+              {experienceSection.skills.map(({ group, items }) => (
+                <div key={group} className="flex flex-col gap-3">
+                  <h3 className="text-grey text-xs font-semibold tracking-widest uppercase">
+                    {group}
+                  </h3>
+                  <ul className="flex flex-col gap-1">
+                    {items.map((item) => (
+                      <li key={item} className="text-base text-black">
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
             <div className="text-darkgrey flex max-w-3xl flex-col gap-4">
               {experienceSection.paragraphs.map((paragraph) => (
                 <p key={paragraph} className="text-base leading-7">

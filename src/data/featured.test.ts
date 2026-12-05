@@ -63,6 +63,14 @@ describe('experience section', () => {
     expect(new Set(keys).size).toBe(keys.length);
   });
 
+  it('groups the skills, with none left empty', () => {
+    expect(experienceSection.skills.length).toBeGreaterThan(0);
+    for (const { group, items } of experienceSection.skills) {
+      expect(group.trim()).not.toBe('');
+      expect(items.length).toBeGreaterThan(0);
+    }
+  });
+
   it('points the CV download at a PDF in public/', () => {
     expect(experienceSection.cvUrl).toMatch(/\.pdf$/);
     expect(existsInPublic(experienceSection.cvUrl)).toBe(true);

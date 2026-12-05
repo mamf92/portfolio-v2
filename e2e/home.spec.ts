@@ -165,3 +165,23 @@ test('does not scroll sideways', async ({ page }) => {
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test('the social preview image exists', async ({ page, request }) => {
+  const image = await page
+    .locator('meta[property="og:image"]')
+    .getAttribute('content');
+  const response = await request.get(new URL(image!).pathname);
+  expect(response.ok()).toBe(true);
+  expect(response.headers()['content-type']).toContain('image/png');
+});
+
+test('every nav link fits on a landscape phone', async ({ page }) => {
+  await page.setViewportSize({ width: 851, height: 393 });
+  const links = page
+    .getByRole('navigation', { name: 'Main navigation' })
+    .getByRole('link');
+  await expect(links).toHaveCount(7);
+  for (const link of await links.all()) {
+    await expect(link).toBeInViewport({ ratio: 1 });
+  }
+});

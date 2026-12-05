@@ -99,8 +99,22 @@ export default function Footer() {
         </div>
       </div>
       <div className="rounded-b-md border-t border-white bg-black px-5 py-6 sm:col-span-2">
-        <p className="text-center text-xs text-white sm:text-sm">
-          © 2026 Martin Fischer. All rights reserved.
+        <p className="text-center text-xs leading-6 text-white/70 sm:text-sm">
+          I built this site with React, TypeScript, Tailwind CSS and Vite. It is
+          tested with Vitest and Playwright on every pull request, and the code
+          is{' '}
+          <a
+            href="https://github.com/mamf92/portfolio-v2"
+            target="_blank"
+            rel="noreferrer"
+            className="hover:text-funpink text-white underline underline-offset-4"
+          >
+            on GitHub
+          </a>
+          .
+        </p>
+        <p className="mt-2 text-center text-xs text-white sm:text-sm">
+          © {new Date().getFullYear()} Martin Fischer. All rights reserved.
         </p>
       </div>
     </footer>

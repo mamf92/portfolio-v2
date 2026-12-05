@@ -48,7 +48,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed top-0 right-0 z-40 flex h-screen w-16 flex-col items-center border-l border-black bg-white px-2 py-6 shadow-[0_0_24px_rgba(0,0,0,0.08)] sm:w-20 2xl:w-48">
+    <header className="fixed top-0 right-0 z-40 flex h-dvh w-16 flex-col items-center overflow-y-auto border-l border-black bg-white px-2 py-6 shadow-[0_0_24px_rgba(0,0,0,0.08)] sm:w-20 2xl:w-48 [@media(max-height:520px)]:py-3">
       <a
         href={onHome ? '#' : '/'}
         className="flex w-full items-center justify-center"
@@ -57,12 +57,12 @@ export default function Header() {
         <img
           src="/logo/mf-logo.webp"
           alt="MF logo"
-          className="h-10 w-10 object-contain transition-transform duration-300 hover:scale-110 sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16"
+          className="h-10 w-10 object-contain transition-transform duration-300 hover:scale-110 sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16 [@media(max-height:520px)]:h-10 [@media(max-height:520px)]:w-10"
         />
       </a>
 
       <nav
-        className="mt-8 flex flex-1 flex-col items-center justify-center gap-4"
+        className="mt-8 flex flex-1 flex-col items-center justify-center gap-4 [@media(max-height:520px)]:mt-3 [@media(max-height:520px)]:gap-1"
         aria-label="Main navigation"
       >
         {navigationItems.map(({ href, label, icon: Icon }) => {
