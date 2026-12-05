@@ -7,6 +7,7 @@ export {
   CodeXml,
   Heart,
   Mail,
+  Star,
   UserRound,
 } from 'lucide-react';
 

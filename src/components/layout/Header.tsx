@@ -2,21 +2,17 @@ import { useEffect, useState } from 'react';
 import {
   BriefcaseBusiness,
   CodeXml,
-  Heart,
   Mail,
+  Star,
   UserRound,
 } from '../icons.tsx';
 
 const navigationItems = [
   { href: '#about', label: 'About me', icon: UserRound },
-  { href: '#projects', label: 'My projects', icon: CodeXml },
-  { href: '#passion-project', label: 'Passion project', icon: Heart },
+  { href: '#experience', label: 'Experience', icon: BriefcaseBusiness },
+  { href: '#featured', label: 'Featured project', icon: Star },
+  { href: '#projects', label: 'More projects', icon: CodeXml },
   { href: '#contact', label: 'Contact me', icon: Mail },
-  {
-    href: '#more-about',
-    label: 'Experience and skills',
-    icon: BriefcaseBusiness,
-  },
 ];
 
 export default function Header() {
@@ -46,7 +42,7 @@ export default function Header() {
   }, []);
 
   return (
-    <header className="fixed top-0 right-0 z-40 flex h-screen w-16 flex-col items-center border-l border-black bg-white px-2 py-6 shadow-[0_0_24px_rgba(0,0,0,0.08)] sm:w-20 md:w-[10vw]">
+    <header className="fixed top-0 right-0 z-40 flex h-screen w-16 flex-col items-center border-l border-black bg-white px-2 py-6 shadow-[0_0_24px_rgba(0,0,0,0.08)] sm:w-20 2xl:w-48">
       <a
         href="#"
         className="flex w-full items-center justify-center"
@@ -73,17 +69,19 @@ export default function Header() {
               onClick={() => setActiveSection(href)}
               aria-label={label}
               aria-current={isActive ? 'page' : undefined}
-              className={`group hover:text-funpink flex flex-col items-center justify-center gap-1 transition-colors duration-300 ${
+              className={`group hover:text-funpink flex items-center justify-center gap-3 transition-colors duration-300 2xl:w-36 2xl:justify-start ${
                 isActive ? 'text-funpink' : 'text-black'
               }`}
             >
               <Icon
-                className={`h-8 w-8 transition-transform duration-300 hover:scale-110 ${
+                className={`h-8 w-8 shrink-0 transition-transform duration-300 hover:scale-110 ${
                   isActive ? 'stroke-[2.25]' : 'stroke-[1.75]'
                 }`}
                 aria-hidden="true"
               />
-              <span className="sr-only">{label}</span>
+              <span className="sr-only text-sm font-semibold 2xl:not-sr-only">
+                {label}
+              </span>
             </a>
           );
         })}

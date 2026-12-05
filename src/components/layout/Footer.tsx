@@ -3,14 +3,14 @@ import { Link } from 'react-router';
 import { projects } from '../../data/projects.ts';
 
 const sectionLinks = [
-  { href: '/#passion-project', label: 'Passion project' },
+  { href: '/#experience', label: 'Experience' },
+  { href: '/#featured', label: 'Featured project' },
   { href: '/#contact', label: 'Contact info' },
-  { href: '/#more-about', label: 'Experience' },
 ];
 
 export default function Footer() {
   return (
-    <footer className="mx-auto flex w-full max-w-5xl flex-col self-center bg-white px-2 py-4 sm:grid sm:grid-cols-2">
+    <footer className="mx-auto flex w-full max-w-5xl flex-col self-center bg-white px-2 py-4 min-[1920px]:max-w-[90rem] sm:grid sm:grid-cols-2 2xl:max-w-7xl">
       <div className="rounded-t-md bg-black px-6 pt-10 pb-5 sm:col-start-1 sm:rounded-tl-md sm:rounded-tr-none sm:px-8 md:px-10 lg:pl-16">
         <div className="mb-6 flex items-center gap-3">
           <img

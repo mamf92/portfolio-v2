@@ -5,10 +5,10 @@ import Header from './Header.tsx';
 
 const expectedLinks = [
   ['About me', '#about'],
-  ['My projects', '#projects'],
-  ['Passion project', '#passion-project'],
+  ['Experience', '#experience'],
+  ['Featured project', '#featured'],
+  ['More projects', '#projects'],
   ['Contact me', '#contact'],
-  ['Experience and skills', '#more-about'],
 ] as const;
 
 describe('Header', () => {
