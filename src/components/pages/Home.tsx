@@ -3,6 +3,7 @@ import { useLocation } from 'react-router';
 import { ArrowDown, ArrowRight } from '../icons.tsx';
 import AboutCard from '../cards/AboutCard.tsx';
 import ContactCard from '../cards/ContactCard.tsx';
+import ExperienceTimeline from '../cards/ExperienceTimeline.tsx';
 import FeaturedProjectCard from '../cards/FeaturedProjectCard.tsx';
 import ProjectCard from '../cards/ProjectCard.tsx';
 import PageShell from '../layout/PageShell.tsx';
@@ -58,38 +59,18 @@ export default function Home() {
           <h2 id="experience-heading" className={headingClass}>
             {experienceSection.title}
           </h2>
-          <div className="flex flex-col gap-6">
-            <ol className="flex flex-col gap-6" aria-label="Work experience">
-              {experienceSection.roles.map((role) => (
-                <li
-                  key={`${role.company}-${role.title}`}
-                  className="border-funpink flex flex-col gap-2 border-l-4 pl-4"
-                >
-                  <p className="text-grey text-xs font-semibold tracking-widest uppercase">
-                    {role.period}
-                  </p>
-                  <h3 className="text-xl leading-tight font-semibold text-black">
-                    {role.title}
-                    <span className="text-grey font-normal">
-                      {' '}
-                      at {role.company}
-                    </span>
-                  </h3>
-                  <p className="text-darkgrey max-w-3xl text-base leading-7">
-                    {role.description}
-                  </p>
-                </li>
-              ))}
-            </ol>
-            <div className="grid gap-6 sm:grid-cols-3">
+          <div className="flex flex-col gap-12">
+            <ExperienceTimeline stops={experienceSection.timeline} />
+            <div className="grid gap-6 sm:grid-cols-3 sm:gap-10">
               {experienceSection.skills.map(({ group, items }) => (
                 <div key={group} className="flex flex-col gap-3">
-                  <h3 className="text-grey text-xs font-semibold tracking-widest uppercase">
-                    {group}
-                  </h3>
-                  <ul className="flex flex-col gap-1">
+                  <h3 className="text-grey text-sm font-semibold">{group}</h3>
+                  <ul className="flex flex-wrap gap-2">
                     {items.map((item) => (
-                      <li key={item} className="text-base text-black">
+                      <li
+                        key={item}
+                        className="rounded-full border border-[#cfcfcf] px-3 py-1 text-sm whitespace-nowrap text-black"
+                      >
                         {item}
                       </li>
                     ))}
@@ -97,14 +78,7 @@ export default function Home() {
                 </div>
               ))}
             </div>
-            <div className="text-darkgrey flex max-w-3xl flex-col gap-4">
-              {experienceSection.paragraphs.map((paragraph) => (
-                <p key={paragraph} className="text-base leading-7">
-                  {paragraph}
-                </p>
-              ))}
-            </div>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:gap-4">
               <a
                 href={experienceSection.githubUrl}
                 target="_blank"

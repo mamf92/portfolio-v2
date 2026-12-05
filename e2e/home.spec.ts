@@ -44,10 +44,10 @@ test('shows a card for every project', async ({ page }) => {
   );
 });
 
-test('lists every role in the experience section', async ({ page }) => {
+test('shows every stop on the experience timeline', async ({ page }) => {
   await expect(
-    page.getByRole('list', { name: 'Work experience' }).getByRole('listitem')
-  ).toHaveCount(experienceSection.roles.length);
+    page.getByRole('list', { name: 'My path so far' }).getByRole('listitem')
+  ).toHaveCount(experienceSection.timeline.length);
 });
 
 test.describe('side navigation', () => {
