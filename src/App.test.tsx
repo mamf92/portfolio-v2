@@ -42,11 +42,11 @@ describe('App routes', () => {
     ).toHaveLength(projects.length);
   });
 
-  it('lists every role in the experience section', () => {
+  it('shows every stop on the experience timeline', () => {
     renderAt('/');
-    const list = screen.getByRole('list', { name: 'Work experience' });
+    const list = screen.getByRole('list', { name: 'My path so far' });
     expect(list.querySelectorAll('li')).toHaveLength(
-      experienceSection.roles.length
+      experienceSection.timeline.length
     );
   });
 

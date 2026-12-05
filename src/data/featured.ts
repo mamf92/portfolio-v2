@@ -20,42 +20,58 @@ export const contactProfile = {
   email: 'mamfischer@proton.me',
 };
 
-export type Role = {
-  company: string;
+/**
+ * One stop on the Experience timeline. `past` is greyed out, `done` and
+ * `current` are pink, and `next` is drawn dashed as something upcoming.
+ * Notes on `past` stops are hidden on small screens to keep it short.
+ */
+export type TimelineStop = {
   title: string;
+  /** Where it was. Leave out when it adds nothing for a reader. */
+  place?: string;
   period: string;
-  description: string;
+  note: string;
+  status: 'past' | 'done' | 'current' | 'next';
 };
 
 export const experienceSection = {
   title: 'Experience',
-  roles: [
+  timeline: [
     {
-      company: 'Plantasjen',
-      title: 'Junior Fullstack Developer',
-      period: 'From January 2027',
-      description:
-        'Joining Plantasjen to work on their e-commerce, on both the frontend and the backend. I am really looking forward to working closer to the whole customer journey, from browsing the products to a fast and smooth checkout.',
+      title: 'Teacher',
+      period: '2021 to 2024',
+      note: 'Where I learned to explain things simply and keep the user in mind',
+      status: 'past',
     },
     {
-      company: 'DNB',
-      title: 'Junior Frontend Developer',
-      period: 'September 2026 to now',
-      description:
-        'After the summer I stayed on as a junior frontend developer and kept building on the company credit hub. Working in a big organisation with a strong team around me has been a great place to grow.',
+      title: 'Frontend studies',
+      place: 'Noroff',
+      period: '2024 to 2026',
+      note: 'Real projects, from idea to finished product',
+      status: 'past',
     },
     {
-      company: 'DNB',
-      title: 'Summer Intern, Frontend',
+      title: 'Summer Intern',
+      place: 'DNB',
       period: 'June to August 2026',
-      description:
-        'Developed a company credit hub solution as a summer intern. The experience showed me how my skills had set me up for a smooth onboarding process, and I learnt a lot in a short time.',
+      note: 'Joined the business credit team',
+      status: 'done',
     },
-  ] satisfies Role[],
-  paragraphs: [
-    'After years as a teacher I followed my long-standing interest in technology and studied frontend development at Noroff. Teaching gave me strong communication skills and a user-focused mindset, and I bring both to every team I join. I like clean, accessible code that is easy to maintain, and I am always learning something new.',
-    'On the side I keep building my own projects. Lately that also means exploring how far AI agents can take a project when I act as the product owner: writing the issues, making the calls, and reviewing every pull request before it lands.',
-  ],
+    {
+      title: 'Junior Frontend Developer',
+      place: 'DNB',
+      period: 'September 2026 to now',
+      note: 'Building the credit hub businesses use for their loans',
+      status: 'current',
+    },
+    {
+      title: 'Junior Fullstack Developer',
+      place: 'Plantasjen',
+      period: 'From January 2027',
+      note: 'E-commerce, from browsing to a fast checkout',
+      status: 'next',
+    },
+  ] satisfies TimelineStop[],
   skills: [
     {
       group: 'Frontend',
@@ -70,22 +86,11 @@ export const experienceSection = {
     },
     {
       group: 'Backend and data',
-      items: [
-        'Supabase and Postgres',
-        'Row Level Security',
-        'Sanity CMS',
-        'REST APIs',
-      ],
+      items: ['Supabase and Postgres', 'Sanity CMS', 'REST APIs'],
     },
     {
       group: 'Testing and tooling',
-      items: [
-        'Vitest',
-        'Playwright',
-        'GitHub Actions',
-        'Vite',
-        'Working with AI agents',
-      ],
+      items: ['Vitest', 'Playwright', 'GitHub Actions'],
     },
   ],
   githubUrl: 'https://github.com/mamf92',

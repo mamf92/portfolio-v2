@@ -45,22 +45,28 @@ describe('contact profile', () => {
 });
 
 describe('experience section', () => {
-  it('lists roles with every field filled in', () => {
-    expect(experienceSection.roles.length).toBeGreaterThan(0);
-    for (const role of experienceSection.roles) {
-      expect(role.company.trim()).not.toBe('');
-      expect(role.title.trim()).not.toBe('');
-      expect(role.period.trim()).not.toBe('');
-      expect(role.description.trim()).not.toBe('');
+  it('fills in every timeline stop', () => {
+    expect(experienceSection.timeline.length).toBeGreaterThan(0);
+    for (const stop of experienceSection.timeline) {
+      expect(stop.title.trim()).not.toBe('');
+      expect(stop.period.trim()).not.toBe('');
+      expect(stop.note.trim()).not.toBe('');
     }
   });
 
-  it('gives each role a unique company and title pair', () => {
-    // Home.tsx uses `${company}-${title}` as the React key.
-    const keys = experienceSection.roles.map(
-      (role) => `${role.company}-${role.title}`
+  it('gives each stop a unique period and title pair', () => {
+    // Home.tsx uses `${period}-${title}` as the React key.
+    const keys = experienceSection.timeline.map(
+      (stop) => `${stop.period}-${stop.title}`
     );
     expect(new Set(keys).size).toBe(keys.length);
+  });
+
+  it('marks exactly one stop as the current one', () => {
+    const current = experienceSection.timeline.filter(
+      (stop) => stop.status === 'current'
+    );
+    expect(current).toHaveLength(1);
   });
 
   it('groups the skills, with none left empty', () => {
