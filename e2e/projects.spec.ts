@@ -88,40 +88,43 @@ test('the skip link moves focus past the navigation', async ({ page }) => {
   await expect(skip).toBeInViewport();
 });
 
-for (const { path, heading } of [
-  { path: '/writing', heading: 'Writing' },
-  { path: '/lab', heading: 'UI lab' },
+// Writing and UI lab stay hidden until their first entry is published
+// (`liveSections` in src/data/content.ts). Only the templates exist so far.
+for (const { path, label } of [
+  { path: '/writing', label: 'Writing' },
+  { path: '/lab', label: 'UI lab' },
 ]) {
-  test(`${path} lists published entries and never the templates`, async ({
-    page,
-  }) => {
-    await page.goto(path);
+  test(`${label} is hidden until something is published`, async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator(`section${path.replace('/', '#')}`)).toHaveCount(
+      0
+    );
     await expect(
-      page.getByRole('heading', { level: 1, name: heading })
-    ).toBeVisible();
-    await expect(page.getByText('Draft', { exact: false })).toHaveCount(0);
-    await expect(page.getByRole('link', { name: /template/i })).toHaveCount(0);
+      page
+        .getByRole('navigation', { name: 'Main navigation' })
+        .getByRole('link', { name: label })
+    ).toHaveCount(0);
+    await expect(
+      page.getByRole('contentinfo').getByRole('link', { name: label })
+    ).toHaveCount(0);
+
+    await page.goto(path);
+    await expect(page).toHaveURL('/');
   });
 }
-
-test('an unknown post shows a not found page', async ({ page }) => {
-  await page.goto('/writing/_template');
-  await expect(
-    page.getByRole('heading', { level: 1, name: 'Not found' })
-  ).toBeVisible();
-});
 
 test('pages opened from far down the home page start at the top', async ({
   page,
 }) => {
   await page.goto('/');
+  const [project] = projects;
   await page
     .getByRole('contentinfo')
-    .getByRole('link', { name: 'Writing' })
+    .getByRole('link', { name: project.title })
     .click();
-  await expect(page).toHaveURL('/writing');
+  await expect(page).toHaveURL(`/projects/${project.id}`);
   await expect(
-    page.getByRole('heading', { level: 1, name: 'Writing' })
+    page.getByRole('heading', { level: 1, name: project.title })
   ).toBeVisible();
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });

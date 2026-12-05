@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router';
 import App from './App.tsx';
 import { projects } from './data/projects.ts';
 import { experienceSection } from './data/featured.ts';
+import { liveSections } from './data/content.ts';
+import { contentSections } from './data/sections.ts';
 
 function renderAt(path: string) {
   return render(
@@ -55,4 +57,24 @@ describe('App routes', () => {
       screen.getByRole('heading', { level: 1, name: project.title })
     ).toBeInTheDocument();
   });
+
+  for (const kind of ['writing', 'lab'] as const) {
+    const { title, path } = contentSections[kind];
+    it(`shows ${title} only once something is published`, () => {
+      renderAt('/');
+      expect(
+        screen.queryByRole('heading', { level: 2, name: title }) !== null
+      ).toBe(liveSections[kind]);
+    });
+
+    it.runIf(!liveSections[kind])(
+      `sends ${path} back home while ${title} is hidden`,
+      () => {
+        renderAt(path);
+        expect(
+          screen.getByRole('heading', { level: 2, name: 'Get in touch' })
+        ).toBeInTheDocument();
+      }
+    );
+  }
 });

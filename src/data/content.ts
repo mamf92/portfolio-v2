@@ -110,6 +110,24 @@ export const experiments = loadEntries(
   { includeDrafts }
 );
 
+/** True once at least one entry is published, not just drafts. */
+export function hasPublished(entries: Entry[]) {
+  return entries.some((entry) => !entry.draft);
+}
+
+// Set VITE_SHOW_ALL_SECTIONS=true to preview the sections before the first
+// entry is published.
+const showAllSections = import.meta.env.VITE_SHOW_ALL_SECTIONS === 'true';
+
+/**
+ * Writing and UI lab stay hidden (home section, nav, footer and routes) until
+ * their first entry without `draft: true` lands.
+ */
+export const liveSections: Record<ContentKind, boolean> = {
+  writing: showAllSections || hasPublished(posts),
+  lab: showAllSections || hasPublished(experiments),
+};
+
 export function getEntry(kind: ContentKind, slug: string | undefined) {
   return (kind === 'writing' ? posts : experiments).find(
     (entry) => entry.slug === slug

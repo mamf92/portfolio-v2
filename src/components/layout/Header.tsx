@@ -8,8 +8,9 @@ import {
   Star,
   UserRound,
 } from '../icons.tsx';
+import { liveSections } from '../../data/content.ts';
 
-const navigationItems = [
+const allNavigationItems = [
   { href: '#about', label: 'About me', icon: UserRound },
   { href: '#experience', label: 'Experience', icon: BriefcaseBusiness },
   { href: '#featured', label: 'Featured project', icon: Star },
@@ -18,6 +19,12 @@ const navigationItems = [
   { href: '#lab', label: 'UI lab', icon: FlaskConical },
   { href: '#contact', label: 'Contact me', icon: Mail },
 ];
+
+const navigationItems = allNavigationItems.filter(
+  ({ href }) =>
+    (href !== '#writing' || liveSections.writing) &&
+    (href !== '#lab' || liveSections.lab)
+);
 
 export default function Header() {
   const [activeSection, setActiveSection] = useState('#about');
