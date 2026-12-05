@@ -17,6 +17,8 @@ const navigationItems = [
 
 export default function Header() {
   const [activeSection, setActiveSection] = useState('#about');
+  // Off the home page, the section links need to go back to it first.
+  const onHome = window.location.pathname === '/';
 
   useEffect(() => {
     const observers = navigationItems.map(({ href }) => {
@@ -44,7 +46,7 @@ export default function Header() {
   return (
     <header className="fixed top-0 right-0 z-40 flex h-screen w-16 flex-col items-center border-l border-black bg-white px-2 py-6 shadow-[0_0_24px_rgba(0,0,0,0.08)] sm:w-20 2xl:w-48">
       <a
-        href="#"
+        href={onHome ? '#' : '/'}
         className="flex w-full items-center justify-center"
         aria-label="Go to the top of the page."
       >
@@ -60,12 +62,12 @@ export default function Header() {
         aria-label="Main navigation"
       >
         {navigationItems.map(({ href, label, icon: Icon }) => {
-          const isActive = href === activeSection;
+          const isActive = onHome && href === activeSection;
 
           return (
             <a
               key={href}
-              href={href}
+              href={onHome ? href : `/${href}`}
               onClick={() => setActiveSection(href)}
               aria-label={label}
               aria-current={isActive ? 'page' : undefined}
