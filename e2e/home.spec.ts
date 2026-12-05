@@ -7,6 +7,8 @@ const sections = [
   { label: 'Experience', id: 'experience' },
   { label: 'Featured project', id: 'featured' },
   { label: 'More projects', id: 'projects' },
+  { label: 'Writing', id: 'writing' },
+  { label: 'UI lab', id: 'lab' },
   { label: 'Contact me', id: 'contact' },
 ];
 

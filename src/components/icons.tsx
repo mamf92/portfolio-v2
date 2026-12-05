@@ -6,7 +6,9 @@ export {
   Check,
   CodeXml,
   Heart,
+  FlaskConical,
   Mail,
+  PenLine,
   Star,
   UserRound,
 } from 'lucide-react';

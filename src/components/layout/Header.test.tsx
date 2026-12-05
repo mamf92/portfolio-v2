@@ -8,6 +8,8 @@ const expectedLinks = [
   ['Experience', '#experience'],
   ['Featured project', '#featured'],
   ['More projects', '#projects'],
+  ['Writing', '#writing'],
+  ['UI lab', '#lab'],
   ['Contact me', '#contact'],
 ] as const;
 
