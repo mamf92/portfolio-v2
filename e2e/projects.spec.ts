@@ -87,3 +87,26 @@ test('the skip link moves focus past the navigation', async ({ page }) => {
   await expect(skip).toBeFocused();
   await expect(skip).toBeInViewport();
 });
+
+for (const { path, heading } of [
+  { path: '/writing', heading: 'Writing' },
+  { path: '/lab', heading: 'UI lab' },
+]) {
+  test(`${path} lists published entries and never the templates`, async ({
+    page,
+  }) => {
+    await page.goto(path);
+    await expect(
+      page.getByRole('heading', { level: 1, name: heading })
+    ).toBeVisible();
+    await expect(page.getByText('Draft', { exact: false })).toHaveCount(0);
+    await expect(page.getByRole('link', { name: /template/i })).toHaveCount(0);
+  });
+}
+
+test('an unknown post shows a not found page', async ({ page }) => {
+  await page.goto('/writing/_template');
+  await expect(
+    page.getByRole('heading', { level: 1, name: 'Not found' })
+  ).toBeVisible();
+});

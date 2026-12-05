@@ -2,7 +2,9 @@ import { useEffect, useState } from 'react';
 import {
   BriefcaseBusiness,
   CodeXml,
+  FlaskConical,
   Mail,
+  PenLine,
   Star,
   UserRound,
 } from '../icons.tsx';
@@ -12,6 +14,8 @@ const navigationItems = [
   { href: '#experience', label: 'Experience', icon: BriefcaseBusiness },
   { href: '#featured', label: 'Featured project', icon: Star },
   { href: '#projects', label: 'More projects', icon: CodeXml },
+  { href: '#writing', label: 'Writing', icon: PenLine },
+  { href: '#lab', label: 'UI lab', icon: FlaskConical },
   { href: '#contact', label: 'Contact me', icon: Mail },
 ];
 

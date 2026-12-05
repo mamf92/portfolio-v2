@@ -5,8 +5,13 @@ import { projects } from '../../data/projects.ts';
 const sectionLinks = [
   { href: '/#experience', label: 'Experience' },
   { href: '/#featured', label: 'Featured project' },
+  { href: '/writing', label: 'Writing' },
+  { href: '/lab', label: 'UI lab' },
   { href: '/#contact', label: 'Contact info' },
 ];
+
+const footerLinkClass =
+  'text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white';
 
 export default function Footer() {
   return (
@@ -62,15 +67,17 @@ export default function Footer() {
           >
             Top of page
           </a>
-          {sectionLinks.map(({ href, label }) => (
-            <a
-              key={href}
-              href={href}
-              className="text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-            >
-              {label}
-            </a>
-          ))}
+          {sectionLinks.map(({ href, label }) =>
+            href.startsWith('/#') ? (
+              <a key={href} href={href} className={footerLinkClass}>
+                {label}
+              </a>
+            ) : (
+              <Link key={href} to={href} className={footerLinkClass}>
+                {label}
+              </Link>
+            )
+          )}
         </div>
         <div className="flex flex-col gap-2">
           <h3 className="sr-only">Projects</h3>
