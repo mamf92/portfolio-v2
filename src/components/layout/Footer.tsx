@@ -1,4 +1,13 @@
 import { FaGithub, FaLinkedin, Mail } from '../icons.tsx';
+import { Link } from 'react-router';
+import { projects } from '../../data/projects.ts';
+
+const sectionLinks = [
+  { href: '/#projects', label: 'Projects' },
+  { href: '/#passion-project', label: 'Passion project' },
+  { href: '/#contact', label: 'Contact info' },
+  { href: '/#more-about', label: 'Experience' },
+];
 
 export default function Footer() {
   return (
@@ -53,60 +62,38 @@ export default function Footer() {
         <div className="flex flex-col gap-2">
           <h3 className="sr-only">Navigate to</h3>
           <a
-            href="index.html#main-content"
+            href="/#about"
             className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
           >
             Top of page
           </a>
-          <a
-            href="index.html#projects"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-          >
-            Projects
-          </a>
-          <a
-            href="index.html#passion-project"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-          >
-            Passion Project
-          </a>
-          <a
-            href="index.html#contact"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-          >
-            Contact info
-          </a>
+          {sectionLinks.map(({ href, label }) => (
+            <a
+              key={href}
+              href={href}
+              className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+            >
+              {label}
+            </a>
+          ))}
         </div>
         <div className="flex flex-col gap-2">
           <h3 className="sr-only">Projects</h3>
           <a
-            href="index.html#projects"
+            href="/#projects"
             className="font-body text-sm font-semibold text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-            aria-label="Go to projects section."
           >
             Projects
           </a>
-          <a
-            href="https://mamf92.github.io/escnews-v1/"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-            aria-label="Visit ESC News website."
-          >
-            ESC News v1
-          </a>
-          <a
-            href="https://mamf92.github.io/escparty/"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-            aria-label="Visit ESC Party website."
-          >
-            ESC Party
-          </a>
-          <a
-            href="https://mamf92.github.io/semester-project-1/"
-            className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
-            aria-label="Go to Community Science Museum website."
-          >
-            Community Museum
-          </a>
+          {projects.slice(0, 3).map((project) => (
+            <Link
+              key={project.id}
+              to={`/projects/${project.id}`}
+              className="font-body text-sm text-white no-underline transition-colors duration-300 hover:underline hover:decoration-white"
+            >
+              {project.title}
+            </Link>
+          ))}
         </div>
       </div>
       <div className="rounded-b-md border-t border-white bg-black px-5 py-6 sm:col-span-2">

@@ -1,3 +1,5 @@
+import { useEffect } from 'react';
+import { useLocation } from 'react-router';
 import { ArrowDown, ArrowRight } from '../icons.tsx';
 import AboutCard from '../cards/AboutCard.tsx';
 import ContactCard from '../cards/ContactCard.tsx';
@@ -14,8 +16,18 @@ import {
 import { projects } from '../../data/projects.ts';
 
 export default function Home() {
+  const { hash } = useLocation();
+
+  // Coming back from a project page to /#projects should land on that
+  // section, not the top of the page.
+  useEffect(() => {
+    if (!hash) return;
+    document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash]);
+
   return (
     <div className="min-h-screen w-[calc(100vw-4rem)] sm:w-[calc(100vw-6rem)] md:w-[90vw]">
+      <title>Portfolio - Martin Fischer</title>
       <Header />
       <main id="main-content" className="flex flex-col gap-16 pt-8 pb-8">
         <section
