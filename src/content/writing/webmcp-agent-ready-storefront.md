@@ -21,7 +21,7 @@ WebMCP is a connection between an AI agent in the browser and the page that is c
 
 Without these tools, the agent has to interpret the page, locate the right button and click it, much like a person would. With a tool, it can call the function behind the button directly.
 
-The name is easily confused with MCP, the Model Context Protocol, which solves a related problem in a different place. Kulikowski (2026) compares the two like this:
+The name is easily confused with MCP, the Model Context Protocol, which solves a related problem in a different place. [Kulikowski (2026)](https://youtu.be/HdCc-KezQPk) compares the two like this:
 
 |                | WebMCP                                             | MCP                                        |
 | -------------- | -------------------------------------------------- | ------------------------------------------ |
@@ -32,7 +32,7 @@ The name is easily confused with MCP, the Model Context Protocol, which solves a
 | Discovery      | The page registers the tools when you visit        | Each agent has its own way of registering  |
 | Use case       | Use a live website                                 | Do things through an API in the background |
 
-_Note._ Adapted from Kulikowski (2026).
+_Note._ Adapted from [Kulikowski (2026)](https://youtu.be/HdCc-KezQPk).
 
 The main difference is that WebMCP belongs to a page the user is visiting, while MCP runs independently of any page. It is still an additional interface, however, and somebody has to build and maintain it.
 
@@ -40,7 +40,7 @@ The main difference is that WebMCP belongs to a page the user is visiting, while
 
 ### The declarative API
 
-The declarative API suits simpler pages. You add a few attributes to a form that already exists, which describe its purpose and its fields to the agent (Klepper & Beaufort, 2026a).
+The declarative API suits simpler pages. You add a few attributes to a form that already exists, which describe its purpose and its fields to the agent ([Klepper & Beaufort, 2026a](https://developer.chrome.com/docs/ai/webmcp/declarative-api)).
 
 ```html
 <form
@@ -62,7 +62,7 @@ The `toolautosubmit` attribute allows the agent to submit the form on its own. T
 
 ### The imperative API
 
-The imperative API is a better fit for more complex storefronts. Here you define the tools in JavaScript and connect them to functions you already have, such as searching, updating the cart or checking stock (Klepper & Beaufort, 2026b). A tool for checking stock could look like this:
+The imperative API is a better fit for more complex storefronts. Here you define the tools in JavaScript and connect them to functions you already have, such as searching, updating the cart or checking stock ([Klepper & Beaufort, 2026b](https://developer.chrome.com/docs/ai/webmcp/imperative-api)). A tool for checking stock could look like this:
 
 ```js
 await document.modelContext.registerTool({
@@ -81,7 +81,7 @@ await document.modelContext.registerTool({
 });
 ```
 
-For React there is a hook called `useWebMCP`, which handles registration, cleanup, feature detection and formatting of the result (GoogleChromeLabs, n.d.).
+For React there is a hook called `useWebMCP`, which handles registration, cleanup, feature detection and formatting of the result ([GoogleChromeLabs, n.d.](https://github.com/GoogleChromeLabs/use-webmcp-tool)).
 
 During my studies I built [a small online store](/projects/scretcher) together with another student, where the cart was managed with Zustand. A cart tool for a similar store could be written like this:
 
@@ -124,14 +124,14 @@ The complete flow could look like this:
 <ol>
 <li><span class="post-flow-who">Customer</span><strong>Says what they want</strong><span>"Plants for a dark hallway, under 800 kr. I have a cat."</span></li>
 <li><span class="post-flow-who">Agent</span><strong>Looks through the catalogue</strong><span>Uses the tools for search, product info and stock</span></li>
-<li><span class="post-flow-who">Agent</span><strong>Fills a cart and shows it</strong><span>Every plant comes with two other options</span></li>
+<li><span class="post-flow-who">Agent</span><strong>Fills a cart and shows it</strong><span>Every plant comes with an alternative and a matching pot</span></li>
 <li class="post-flow-decision"><span class="post-flow-who">Customer</span><strong>Checks the cart</strong><span class="post-flow-branches"><span class="post-flow-branch">Change something: back to step 2</span><span class="post-flow-branch">Looks good: go ahead</span></span></li>
 <li class="post-flow-risky"><span class="post-flow-who">Agent</span><strong>Completes the purchase</strong><span>Only after the customer has said yes</span></li>
 </ol>
 <figcaption>The customer can send the agent back as many times as they want.</figcaption>
 </figure>
 
-The third step is the one I find most promising. If a shopping list contains five plants, I would like to see two alternatives for each of them. That way the agent does the time-consuming part, while the customer still makes the decisions.
+The third step is the one I find most promising. If a shopping list contains five plants, I would like to see one alternative for each of them, and perhaps a pot that would go well with it. The customer gets a real choice, and the store gets a natural opportunity for upselling. The agent does the time-consuming part, while the customer still makes the decisions.
 
 ## The agent should not be trusted blindly
 
@@ -139,17 +139,17 @@ An agent has the same access as the user, and it can misbehave. It can also read
 
 Tools should also be idempotent, meaning that calling them twice gives the same result as calling them once. If an agent repeats a tool that adds a plant to the cart, the customer ends up with two plants. If the tool sets the quantity to one instead, repeating it changes nothing. This becomes even more important once a payment is involved.
 
-Another concern is prompt injection. Product reviews are written by strangers, and a review could contain hidden instructions aimed at the agent. WebMCP offers a hint called `untrustedContentHint` for tools that return this kind of content, and another called `consequentialHint` for actions with significant consequences, so that the agent or the browser can require confirmation from the user (Klepper & Beaufort, 2026b). Since these are only hints, I would still build a separate confirmation step into the checkout.
+Another concern is prompt injection. Product reviews are written by strangers, and a review could contain hidden instructions aimed at the agent. WebMCP offers a hint called `untrustedContentHint` for tools that return this kind of content, and another called `consequentialHint` for actions with significant consequences, so that the agent or the browser can require confirmation from the user ([Klepper & Beaufort, 2026b](https://developer.chrome.com/docs/ai/webmcp/imperative-api)). Since these are only hints, I would still build a separate confirmation step into the checkout.
 
 ## Where does the customer meet the agent?
 
-An agent could live in the browser, in an extension, or in a chat somewhere else entirely, and this affects how much of the website the customer ever sees. Kulikowski and Yosef (2026) discuss this further in "The nearly headless web", where the central question is "Where is the human looking?". It deserves more space than I can give it here, and it is something I will explore later on.
+An agent could live in the browser, in an extension, or in a chat somewhere else entirely, and this affects how much of the website the customer ever sees. [Kulikowski and Yosef (2026)](https://www.kulikowski.me/blog/the-nearly-headless-web) discuss this further in "The nearly headless web", where the central question is "Where is the human looking?". It deserves more space than I can give it here, and it is something I will explore later on.
 
 ## Does it improve performance?
 
-According to the Chrome documentation, WebMCP "can significantly improve the performance and reliability of agent actuation" (Klepper et al., 2026, para. 1). In other words, agents should complete tasks on a page faster and with fewer mistakes. The documentation does not include any measurements, but others have tried to put numbers on it.
+According to the Chrome documentation, WebMCP "can significantly improve the performance and reliability of agent actuation" ([Klepper et al., 2026, para. 1](https://developer.chrome.com/docs/ai/webmcp)). In other words, agents should complete tasks on a page faster and with fewer mistakes. The documentation does not include any measurements, but others have tried to put numbers on it.
 
-WindTunnel is a benchmark that lets agents solve the same 49 tasks with different ways of using a website. In its results from October, the typical WebMCP setup was 3.4 times faster and 9 times cheaper than the typical alternative (Nekuda, 2026). The difference in token use is also considerable:
+WindTunnel is a benchmark that lets agents solve the same 49 tasks with different ways of using a website. In its results from October, the typical WebMCP setup was 3.4 times faster and 9 times cheaper than the typical alternative ([Nekuda, 2026](https://github.com/nekuda-ai/WindTunnel)). The difference in token use is also considerable:
 
 | Approach                         | Tokens per attempt | Tasks solved |
 | -------------------------------- | ------------------ | ------------ |
@@ -157,9 +157,9 @@ WindTunnel is a benchmark that lets agents solve the same 49 tasks with differen
 | Browser automation code          | 10,503 to 10,982   | 49           |
 | Reading screenshots and clicking | 20,560 to 47,141   | 41 to 47     |
 
-_Note._ Median tokens per attempt, shown as the range across the tested setups. Tasks solved are out of 49. One further setup, which read the structure of the page, is left out. Data from Nekuda (2026).
+_Note._ Median tokens per attempt, shown as the range across the tested setups. Tasks solved are out of 49. One further setup, which read the structure of the page, is left out. Data from [Nekuda (2026)](https://github.com/nekuda-ai/WindTunnel).
 
-These numbers should be read with some caution. Nekuda has a commercial interest in WebMCP succeeding (Capital & Compute, 2026), and the benchmark compares complete setups, so the interface is not the only thing that differs. Even so, the gap is large enough to take seriously.
+These numbers should be read with some caution. Nekuda has a commercial interest in WebMCP succeeding ([Capital & Compute, 2026](https://capitalandcompute.net/blog/webmcp-token-savings/)), and the benchmark compares complete setups, so the interface is not the only thing that differs. Even so, the gap is large enough to take seriously.
 
 The effect on the backend of an online store is less clear. I would imagine that an agent which goes straight to a search tool loads fewer pages, images and scripts than one that has to click its way there. The search itself still reaches the same database, so the gain depends on how many unnecessary requests disappear along the way.
 
@@ -174,7 +174,7 @@ Agents do not always behave the same way twice, so a single test that passes or 
 
 ## A moving target
 
-WebMCP can be tested in Chrome today, either behind a flag or through an origin trial that began with Chrome 149 (Klepper et al., 2026). The API is still changing, which I noticed when preparing this post. My notes referred to `navigator.modelContext`, but this was removed in Chrome 152 and replaced by `document.modelContext` (Beaufort, 2026). If you try the examples above and they no longer work, the list of updates is a good place to look.
+WebMCP can be tested in Chrome today, either behind a flag or through an origin trial that began with Chrome 149 ([Klepper et al., 2026](https://developer.chrome.com/docs/ai/webmcp)). The API is still changing, which I noticed when preparing this post. My notes referred to `navigator.modelContext`, but this was removed in Chrome 152 and replaced by `document.modelContext` ([Beaufort, 2026](https://developer.chrome.com/docs/ai/webmcp/updates)). If you try the examples above and they no longer work, the list of updates is a good place to look.
 
 ## Is this the future?
 
