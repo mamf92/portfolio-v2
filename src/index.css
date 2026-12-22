@@ -113,6 +113,21 @@
   white-space: nowrap;
 }
 
+/* Lets three columns fit on a phone without scrolling sideways. */
+@media (max-width: 640px) {
+  .post-body table {
+    font-size: 0.75em;
+  }
+
+  .post-body tbody td:first-child {
+    white-space: normal;
+  }
+
+  .post-body :is(th, td) {
+    padding-inline: 0.4em;
+  }
+}
+
 /* A boxed summary: <aside class="post-callout"> */
 .post-body .post-callout {
   margin-block: 2em;
