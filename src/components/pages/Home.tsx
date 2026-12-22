@@ -8,6 +8,7 @@ import FeaturedProjectCard from '../cards/FeaturedProjectCard.tsx';
 import ProjectCard from '../cards/ProjectCard.tsx';
 import PageShell from '../layout/PageShell.tsx';
 import ContentTeaser from '../content/ContentTeaser.tsx';
+import ReadingList from '../content/ReadingList.tsx';
 import { experiments, liveSections, posts } from '../../data/content.ts';
 import {
   about,
@@ -141,6 +142,8 @@ export default function Home() {
             headingClass={headingClass}
           />
         )}
+
+        <ReadingList className={sectionClass} headingClass={headingClass} />
 
         {liveSections.lab && (
           <ContentTeaser

@@ -1,6 +1,7 @@
 import { test, expect } from './fixtures.ts';
 import { projects } from '../src/data/projects.ts';
 import { experienceSection } from '../src/data/featured.ts';
+import { readingList } from '../src/data/reading.ts';
 
 const sections = [
   { label: 'About me', id: 'about' },
@@ -181,5 +182,19 @@ test('every nav link fits on a landscape phone', async ({ page }) => {
   await expect(links).toHaveCount(sections.length);
   for (const link of await links.all()) {
     await expect(link).toBeInViewport({ ratio: 1 });
+  }
+});
+
+test('lists what I am reading, opening each link in a new tab', async ({
+  page,
+}) => {
+  const section = page.locator('section#reading');
+  await expect(
+    section.getByRole('heading', { level: 2, name: "What I'm reading" })
+  ).toBeVisible();
+  for (const item of readingList) {
+    const link = section.getByRole('link', { name: new RegExp(item.title) });
+    await expect(link).toHaveAttribute('href', item.url);
+    await expect(link).toHaveAttribute('target', '_blank');
   }
 });
