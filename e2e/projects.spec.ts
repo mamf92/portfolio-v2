@@ -88,30 +88,38 @@ test('the skip link moves focus past the navigation', async ({ page }) => {
   await expect(skip).toBeInViewport();
 });
 
-// Writing and UI lab stay hidden until their first entry is published
-// (`liveSections` in src/data/content.ts). Only the templates exist so far.
-for (const { path, label } of [
-  { path: '/writing', label: 'Writing' },
-  { path: '/lab', label: 'UI lab' },
-]) {
-  test(`${label} is hidden until something is published`, async ({ page }) => {
-    await page.goto('/');
-    await expect(page.locator(`section${path.replace('/', '#')}`)).toHaveCount(
-      0
-    );
-    await expect(
-      page
-        .getByRole('navigation', { name: 'Main navigation' })
-        .getByRole('link', { name: label })
-    ).toHaveCount(0);
-    await expect(
-      page.getByRole('contentinfo').getByRole('link', { name: label })
-    ).toHaveCount(0);
+// UI lab stays hidden until its first entry is published (`liveSections` in
+// src/data/content.ts). Only the template exists so far.
+test('UI lab is hidden until something is published', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('section#lab')).toHaveCount(0);
+  await expect(
+    page
+      .getByRole('navigation', { name: 'Main navigation' })
+      .getByRole('link', { name: 'UI lab' })
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole('contentinfo').getByRole('link', { name: 'UI lab' })
+  ).toHaveCount(0);
 
-    await page.goto(path);
-    await expect(page).toHaveURL('/');
-  });
-}
+  await page.goto('/lab');
+  await expect(page).toHaveURL('/');
+});
+
+test('the first post is listed and opens from the Writing page', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.locator('section#writing')).toHaveCount(1);
+
+  await page.goto('/writing');
+  await page.getByRole('link', { name: /Is WebMCP the new SEO/ }).click();
+  await expect(page).toHaveURL('/writing/webmcp-agent-ready-storefront');
+  await expect(
+    page.getByRole('heading', { level: 1, name: /Is WebMCP the new SEO/ })
+  ).toBeVisible();
+  await expect(page.locator('.post-flow li')).toHaveCount(5);
+});
 
 test('pages opened from far down the home page start at the top', async ({
   page,

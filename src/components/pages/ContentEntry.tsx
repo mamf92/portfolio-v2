@@ -47,7 +47,7 @@ export default function ContentEntry({ kind }: { kind: ContentKind }) {
         </Link>
 
         <article className="flex flex-col gap-8">
-          <header className="flex flex-col gap-4">
+          <header className="flex flex-col gap-4 border-b border-black pb-8">
             <p className="text-grey text-xs font-semibold tracking-widest uppercase">
               <time dateTime={entry.date}>{formatDate(entry.date)}</time>
               {kind === 'writing' && ` · ${entry.readingMinutes} min read`}
@@ -56,6 +56,18 @@ export default function ContentEntry({ kind }: { kind: ContentKind }) {
               {entry.title}
             </h1>
             <p className="text-darkgrey text-lg leading-8">{entry.summary}</p>
+            {entry.tags.length > 0 && (
+              <ul className="flex flex-wrap gap-2" aria-label="Tags">
+                {entry.tags.map((tag) => (
+                  <li
+                    key={tag}
+                    className="rounded-full border border-black px-3 py-1 text-xs font-semibold tracking-widest text-black uppercase"
+                  >
+                    {tag}
+                  </li>
+                ))}
+              </ul>
+            )}
             {(entry.demoUrl || entry.repoUrl) && (
               <div className="flex flex-wrap gap-3">
                 {entry.demoUrl && (
@@ -85,7 +97,7 @@ export default function ContentEntry({ kind }: { kind: ContentKind }) {
           </header>
 
           <div
-            className="prose prose-lg prose-a:text-funpink prose-headings:font-bold prose-code:before:content-none prose-code:after:content-none max-w-none"
+            className="post-body prose prose-lg prose-a:text-funpink prose-headings:font-bold prose-code:before:content-none prose-code:after:content-none max-w-none"
             // The HTML comes from Markdown files in this repo, written by me.
             dangerouslySetInnerHTML={{ __html: entry.html }}
           />
