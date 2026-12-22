@@ -1,27 +1,27 @@
 ---
 title: Is WebMCP the new SEO?
 date: 2026-12-22
-summary: I did a quick dive into WebMCP, a new way for websites to give AI agents tools they can use. This is how I understand it, how I would try it in a plant shop, and why I am not sure it will last.
+summary: WebMCP lets a website give AI agents their own tools to work with. I look at how it works, how it could be used in a plant shop, and whether the gains in performance and token use make it worth the extra work.
 tags: [WebMCP, AI agents, E-commerce, UX]
 ---
 
-My idea started with a question: how can a website be search engine optimized in a world of AI? Or maybe I should call it AI search optimized.
+My exploration started with a question: how can a website be search engine optimized in a world of AI? Perhaps the better term is AI search optimized, since an increasing share of the visitors might be agents working on behalf of a person.
 
-That is how I ended up reading about WebMCP. I used to be a teacher, so I will try to explain it as simply as I can. I am still learning this myself, and some of it will probably be outdated soon.
+That question led me to WebMCP, a proposed web standard that lets a website offer tools directly to an AI agent. As a former teacher I like to begin with the basics, so I will first explain what it is, then look at how it could be used in an online store, and finally discuss whether it is worth the effort.
 
-## Fix the page first
+## The user experience comes first
 
-If the user experience on your page is already lacking, adding WebMCP might not make sense. An agent does not help much if the search is bad or the checkout is broken. If your page is still under development, I would keep this as a side project. Try it out and have some fun with it, but get the main functionality in place first.
+If the user experience of a page is already lacking, adding WebMCP makes little sense. An agent-friendly layer will not repair a poor search or a confusing checkout. For a page that is still under development, I would treat it as a side project: something to explore and learn from, while the main functionality takes priority.
 
-WebMCP is also a work in progress, even for the people developing it. What I describe here might not be how it works in three months.
+It is also worth remembering that WebMCP is a work in progress, even for the people developing it. What I describe here may not be the version you meet in three months.
 
 ## What is WebMCP?
 
-WebMCP is a connection between an AI agent in the browser and the page you have open. The page gives the agent a set of tools, and the agent can use them to complete tasks. A tool can be "search for a product" or "change the amount in the cart".
+WebMCP is a connection between an AI agent in the browser and the page that is currently open. The page provides a set of tools, each with a name and a description, and the agent can call them to complete tasks such as searching for a product or changing the quantity in a cart.
 
-Without tools, the agent has to look at the page, find the right button and click it, a bit like you and I do. With a tool it can call the function behind the button directly.
+Without these tools, the agent has to interpret the page, locate the right button and click it, much like a person would. With a tool, it can call the function behind the button directly.
 
-You may have heard about MCP already. The names are easy to mix up, so I found this comparison from the Google I/O demo useful:
+The name is easily confused with MCP, the Model Context Protocol, which solves a related problem in a different place. Kulikowski (2026) compares the two like this:
 
 |                | WebMCP                                             | MCP                                        |
 | -------------- | -------------------------------------------------- | ------------------------------------------ |
@@ -32,13 +32,15 @@ You may have heard about MCP already. The names are easy to mix up, so I found t
 | Discovery      | The page registers the tools when you visit        | Each agent has its own way of registering  |
 | Use case       | Use a live website                                 | Do things through an API in the background |
 
-It is still an extra interface that you have to build and look after.
+_Note._ Adapted from Kulikowski (2026).
 
-## Two ways to add it
+The main difference is that WebMCP belongs to a page the user is visiting, while MCP runs independently of any page. It is still an additional interface, however, and somebody has to build and maintain it.
 
-### The simple one: describe your forms
+## Two ways to implement it
 
-The first way is called the declarative API. You add some extra attributes to a form you already have, so the agent understands faster what the form is for.
+### The declarative API
+
+The declarative API suits simpler pages. You add a few attributes to a form that already exists, which describe its purpose and its fields to the agent (Klepper & Beaufort, 2026a).
 
 ```html
 <form
@@ -56,13 +58,11 @@ The first way is called the declarative API. You add some extra attributes to a 
 </form>
 ```
 
-With `toolautosubmit` the agent can also submit the form by itself. That is fine for a search, but I would not put it on a payment form.
+The `toolautosubmit` attribute allows the agent to submit the form on its own. That seems reasonable for a search, but I would leave it out of any form that involves a payment.
 
-### The flexible one: make your own tools
+### The imperative API
 
-The second way is the imperative API, and it fits better when the shop is more complex. Here you write the tools in JavaScript and give them functions you already have, like search, add to cart, remove from cart or check stock.
-
-This is a tool that checks if a product is in stock:
+The imperative API is a better fit for more complex storefronts. Here you define the tools in JavaScript and connect them to functions you already have, such as searching, updating the cart or checking stock (Klepper & Beaufort, 2026b). A tool for checking stock could look like this:
 
 ```js
 await document.modelContext.registerTool({
@@ -81,9 +81,9 @@ await document.modelContext.registerTool({
 });
 ```
 
-If you use React, there is a hook called `useWebMCP` in the package [use-webmcp-tool](https://github.com/GoogleChromeLabs/use-webmcp-tool). It registers the tool, cleans up after itself, checks if the browser supports WebMCP and formats the result.
+For React there is a hook called `useWebMCP`, which handles registration, cleanup, feature detection and formatting of the result (GoogleChromeLabs, n.d.).
 
-During my studies I made [a small online store](/projects/scretcher) together with another student, with the cart in Zustand. A cart tool for a store like that could look something like this:
+During my studies I built [a small online store](/projects/scretcher) together with another student, where the cart was managed with Zustand. A cart tool for a similar store could be written like this:
 
 ```tsx
 useWebMCP({
@@ -106,19 +106,19 @@ useWebMCP({
 });
 ```
 
-The agent uses the same cart, the same backend and the same database as everyone else. It only skips the button.
+The agent then relies on the same cart, the same backend and the same database as every other customer. The only thing it bypasses is the interface.
 
-## How I would try it in a plant shop
+## How it could work in a plant shop
 
-I would not build everything at once. I think I would do it in three waves.
+If I were to introduce this in a plant shop, I would do it in three waves, where the risk increases with each one.
 
-The easiest place to start is product discovery. The agent can search and sort by price, light, pot size, how easy the plant is to take care of, and if it is safe for pets. It could also check the stock in one specific store. You could use this for planning and exploring, and the agent does not change anything.
+The natural starting point is product discovery. The agent could search and sort by price, lighting conditions, pot size, ease of care and whether a plant is safe for pets, or check the stock in a specific store. This would be useful for planning and exploring, and since the tools only read information, little can go wrong.
 
-The next wave could be a real shopping assistant. You give it a budget, tell it where your garden is and what you want, and let it roam the page and fill a cart for you.
+The second wave could be a more fully fledged shopping assistant. You provide a budget, the location of your garden and any other criteria you want met, and the agent puts together a shopping cart that fits.
 
-In the last wave the agent could also complete the purchase. The risk is a lot higher here, so I would only offer it to people who want to try it.
+In the final wave, the agent could also complete the purchase. The risk is considerably higher here, so I would offer it only to customers who actively choose to try it.
 
-This is how I picture the whole thing:
+The complete flow could look like this:
 
 <figure class="post-flow">
 <ol>
@@ -131,51 +131,84 @@ This is how I picture the whole thing:
 <figcaption>The customer can send the agent back as many times as they want.</figcaption>
 </figure>
 
-Step 3 is the one I like the most. If there are five plants on the shopping list, I would like to see two other options for each of them. Then I can swap the ones I don't like, and I still feel like I am the one shopping.
+The third step is the one I find most promising. If a shopping list contains five plants, I would like to see two alternatives for each of them. That way the agent does the time-consuming part, while the customer still makes the decisions.
 
-## Don't trust the agent too much
+## The agent should not be trusted blindly
 
-The agent gets the same access as the user, and it can misbehave. It can still read the page and do things you did not make a tool for. So treat what it sends you like you treat input from any other user, and check it on the server.
+An agent has the same access as the user, and it can misbehave. It can also read the page and act outside the tools you have provided. Its input should therefore be validated on the server, just like input from any other visitor.
 
-It can also call the same tool twice. If the tool is "add one to cart", you suddenly have two plants. If the tool is "set the amount to one", you still have one, no matter how many times it runs. The word for this is idempotency, and it matters even more when you get to the payment.
+Tools should also be idempotent, meaning that calling them twice gives the same result as calling them once. If an agent repeats a tool that adds a plant to the cart, the customer ends up with two plants. If the tool sets the quantity to one instead, repeating it changes nothing. This becomes even more important once a payment is involved.
 
-Then there is prompt injection. Product reviews are written by strangers, and someone could write a review with hidden instructions for the agent. WebMCP has a hint you can put on a tool, `untrustedContentHint`, to say that the content should not be trusted. There is also `consequentialHint` for tools with big consequences, like a purchase, so the browser or the agent can ask the user first. They are only hints though, so I would build my own confirmation step too.
+Another concern is prompt injection. Product reviews are written by strangers, and a review could contain hidden instructions aimed at the agent. WebMCP offers a hint called `untrustedContentHint` for tools that return this kind of content, and another called `consequentialHint` for actions with significant consequences, so that the agent or the browser can require confirmation from the user (Klepper & Beaufort, 2026b). Since these are only hints, I would still build a separate confirmation step into the checkout.
 
-## Where does the agent come from?
+## Where does the customer meet the agent?
 
-I am still a bit unsure about this one. As I understand it, the agent can be built into the browser or come from a browser extension, and it works in the tab you have open. If you are logged in, it is working as you. A store could maybe also make its own assistant. I need to explore this more.
+An agent could live in the browser, in an extension, or in a chat somewhere else entirely, and this affects how much of the website the customer ever sees. Kulikowski and Yosef (2026) discuss this further in "The nearly headless web", where the central question is "Where is the human looking?". It deserves more space than I can give it here, and it is something I will explore later on.
 
-## Does it help?
+## Does it improve performance?
 
-I don't know yet. I would imagine that fewer pages to render and fewer clicks means less work for the browser, and maybe fewer calls to the backend. That could be important if more and more of the traffic comes from AI agents. But a search is still a search for the database, so I would want to test it before I believe it.
+According to the Chrome documentation, WebMCP "can significantly improve the performance and reliability of agent actuation" (Klepper et al., 2026, para. 1). In other words, agents should complete tasks on a page faster and with fewer mistakes. The documentation does not include any measurements, but others have tried to put numbers on it.
 
-I would give an agent the same task with and without the tools, and look at:
+WindTunnel is a benchmark that lets agents solve the same 49 tasks with different ways of using a website. In its results from October, the typical WebMCP setup was 3.4 times faster and 9 times cheaper than the typical alternative (Nekuda, 2026). The difference in token use is also considerable:
 
-- if it completed the task
+| Approach                         | Tokens per attempt | Tasks solved |
+| -------------------------------- | ------------------ | ------------ |
+| WebMCP                           | 2,502 to 9,793     | 48 to 49     |
+| Browser automation code          | 10,503 to 10,982   | 49           |
+| Reading screenshots and clicking | 20,560 to 47,141   | 41 to 47     |
+
+_Note._ Median tokens per attempt, shown as the range across the tested setups. Tasks solved are out of 49. One further setup, which read the structure of the page, is left out. Data from Nekuda (2026).
+
+These numbers should be read with some caution. Nekuda has a commercial interest in WebMCP succeeding (Capital & Compute, 2026), and the benchmark compares complete setups, so the interface is not the only thing that differs. Even so, the gap is large enough to take seriously.
+
+The effect on the backend of an online store is less clear. I would imagine that an agent which goes straight to a search tool loads fewer pages, images and scripts than one that has to click its way there. The search itself still reaches the same database, so the gain depends on how many unnecessary requests disappear along the way.
+
+To find out, I would give an agent the same task with and without the tools, and compare:
+
+- whether the task was completed
 - how long it took
-- how many actions it needed
-- how many calls the backend got
+- how many actions and tokens it required
+- how many requests reached the backend
 
-Chrome's dev tools can show you which tools were loaded and how they were used. The hard part is that an agent might not do the same thing twice, so a normal test that passes or fails is not enough. You probably have to run the task many times and score the results. This is called evals, and it is something I want to learn more about.
+Agents do not always behave the same way twice, so a single test that passes or fails is not sufficient. The task has to be repeated many times and the results scored, which is usually referred to as evals.
 
-## It changes fast
+## A moving target
 
-You can test WebMCP in Chrome today, either behind a flag or through an origin trial, which lets you try it on a real website for a limited time.
+WebMCP can be tested in Chrome today, either behind a flag or through an origin trial that began with Chrome 149 (Klepper et al., 2026). The API is still changing, which I noticed when preparing this post. My notes referred to `navigator.modelContext`, but this was removed in Chrome 152 and replaced by `document.modelContext` (Beaufort, 2026). If you try the examples above and they no longer work, the list of updates is a good place to look.
 
-I got a good reminder of how new it is while writing this. I had written `navigator.modelContext` in my notes, but that was removed in Chrome 152. Now it is `document.modelContext`. If you try the code in this post and it does not work, check the [list of updates](https://developer.chrome.com/docs/ai/webmcp/updates) first.
+## Is this the future?
 
-## So, is this the future?
+I think shopping agents might be. Whether WebMCP will be the technology behind them is harder to say. AI models are becoming better at using ordinary websites, and it is possible that they will eventually manage well without a separate set of tools.
 
-I think shopping agents might be. I am less sure about WebMCP. The AI models are getting better at using normal websites, and maybe they soon don't need any extra help from developers. In two months they might have found a faster and more reliable way to use a store.
+Being able to use a website is not the same as using it efficiently, though. An agent that has to interpret a whole page for every step spends tokens each time, and somebody pays for them. As agents take over more everyday tasks, I believe there will come a point where every stone is turned to limit token use. If a store can also spare its backend from unnecessary requests, both sides have a reason to pursue this.
 
-I still think it is worth trying. If you want to start somewhere, take one search form, add the attributes and see what an agent does with it. And if the user experience is not there yet, start with that.
+For me, that is enough to keep exploring WebMCP, even if the final version turns out to look quite different. If you want to try it yourself, a search form is a good place to begin: add the attributes, let an agent use it, and compare the result with and without them.
 
-## Read more
+## References
 
-- [WebMCP in the Chrome docs](https://developer.chrome.com/docs/ai/webmcp)
-- [Kasper Kulikowski's demo from Google I/O](https://youtu.be/HdCc-KezQPk?si=_ODBBqkTBVa5lCGz)
+<div class="post-references">
 
-I also want to explore these two:
+Beaufort, F. (2026, December 14). _WebMCP API updates_. Chrome for Developers. <https://developer.chrome.com/docs/ai/webmcp/updates>
+
+Capital & Compute. (2026, September 26). _WebMCP token savings: Which numbers are real_. <https://capitalandcompute.net/blog/webmcp-token-savings/>
+
+GoogleChromeLabs. (n.d.). _use-webmcp-tool_ [Computer software]. GitHub. <https://github.com/GoogleChromeLabs/use-webmcp-tool>
+
+Klepper, A., & Beaufort, F. (2026a, September 25). _Declarative API_. Chrome for Developers. <https://developer.chrome.com/docs/ai/webmcp/declarative-api>
+
+Klepper, A., & Beaufort, F. (2026b, November 26). _Imperative API_. Chrome for Developers. <https://developer.chrome.com/docs/ai/webmcp/imperative-api>
+
+Klepper, A., Beaufort, F., & Kulikowski, K. (2026, October 7). _WebMCP_. Chrome for Developers. <https://developer.chrome.com/docs/ai/webmcp>
+
+Kulikowski, K. (2026). [Presentation of WebMCP at Google I/O] [Video]. YouTube. <https://youtu.be/HdCc-KezQPk>
+
+Kulikowski, K., & Yosef, L. (2026, December 17). _The nearly headless web_. <https://www.kulikowski.me/blog/the-nearly-headless-web>
+
+Nekuda. (2026, October 18). _WindTunnel: A WebMCP benchmark_ (Version 1.4) [Data set]. GitHub. <https://github.com/nekuda-ai/WindTunnel>
+
+</div>
+
+## To explore further
 
 - [webmcp-extension](https://github.com/GoogleChromeLabs/webmcp-extension/), an example of an agent in a Chrome extension
-- [Model Context Tool Inspector](https://chromewebstore.google.com/detail/model-context-tool-inspec/gbpdfapgefenggkahomfgkhfehlcenpd), for looking at the tools on a page
+- [Model Context Tool Inspector](https://chromewebstore.google.com/detail/model-context-tool-inspec/gbpdfapgefenggkahomfgkhfehlcenpd), for inspecting and testing the tools on a page

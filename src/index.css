@@ -299,3 +299,13 @@
   margin-top: 1rem;
   text-align: center;
 }
+
+/* An APA reference list: <div class="post-references"> */
+.post-body .post-references p {
+  margin-block: 0.75em;
+  padding-left: 2rem;
+  text-indent: -2rem;
+  font-size: 0.9em;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
