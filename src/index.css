@@ -35,3 +35,252 @@
     border-radius: 4px;
   }
 }
+
+/*
+ * Post body styles for Writing and UI lab entries. The Markdown is rendered
+ * with the typography plugin (`prose`), and these rules give it the site's
+ * look: black and white, one pink accent, Lexend Deca headings. They are not
+ * in a layer, so they win over the plugin's utility styles.
+ */
+.post-body {
+  --tw-prose-body: var(--color-darkgrey);
+  --tw-prose-headings: var(--color-black);
+  --tw-prose-bold: var(--color-black);
+  --tw-prose-bullets: var(--color-funpink);
+  --tw-prose-counters: var(--color-funpink);
+  --tw-prose-quote-borders: var(--color-funpink);
+  --tw-prose-th-borders: var(--color-black);
+  --tw-prose-td-borders: color-mix(
+    in srgb,
+    var(--color-black) 15%,
+    transparent
+  );
+  --tw-prose-pre-bg: var(--color-black);
+}
+
+.post-body h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.post-body h2::before {
+  content: '';
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 9999px;
+  background: var(--color-funpink);
+}
+
+.post-body a {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+.post-body a:hover {
+  color: var(--color-pinkdark);
+}
+
+.post-body :not(pre) > code {
+  border-radius: 0.25rem;
+  background: color-mix(in srgb, var(--color-funpink) 8%, transparent);
+  padding: 0.1em 0.35em;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.post-body pre {
+  border-radius: 0.5rem;
+  border: 1px solid var(--color-black);
+  font-size: 0.85em;
+  line-height: 1.6;
+}
+
+.post-body table {
+  display: block;
+  overflow-x: auto;
+  font-size: 0.9em;
+}
+
+.post-body thead th {
+  font-family: var(--font-heading);
+}
+
+.post-body tbody td:first-child {
+  font-weight: 600;
+  color: var(--color-funpink);
+  white-space: nowrap;
+}
+
+/* A boxed summary: <aside class="post-callout"> */
+.post-body .post-callout {
+  margin-block: 2em;
+  border: 1px solid var(--color-black);
+  border-left: 6px solid var(--color-funpink);
+  border-radius: 0.5rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.post-body .post-callout > :first-child {
+  margin-top: 0;
+}
+
+.post-body .post-callout > :last-child {
+  margin-bottom: 0;
+}
+
+.post-body .post-callout-title {
+  font-family: var(--font-heading);
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-funpink);
+}
+
+/* A step by step flow chart: <figure class="post-flow"><ol><li>... */
+.post-body .post-flow {
+  margin-block: 2.5em;
+}
+
+.post-body .post-flow ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  counter-reset: flow;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.post-body .post-flow li {
+  position: relative;
+  counter-increment: flow;
+  margin: 0;
+  padding: 1rem 1.25rem 1rem 4.25rem;
+  border: 1px solid var(--color-black);
+  border-radius: 0.5rem;
+  background: var(--color-white);
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  line-height: 1.5;
+}
+
+.post-body .post-flow li::before {
+  content: counter(flow);
+  position: absolute;
+  top: 1rem;
+  left: 1.25rem;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 9999px;
+  background: var(--color-black);
+  color: var(--color-white);
+  font-family: var(--font-heading);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+/* Arrow down to the next step. */
+.post-body .post-flow li:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: 2.25rem;
+  bottom: -2rem;
+  width: 2px;
+  height: 2rem;
+  background: var(--color-black);
+}
+
+.post-body .post-flow li:not(:last-child) > strong::after {
+  content: '';
+  position: absolute;
+  left: calc(2.25rem - 5px);
+  bottom: -2rem;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 7px solid var(--color-black);
+}
+
+.post-body .post-flow strong {
+  font-family: var(--font-heading);
+  font-size: 1.05em;
+}
+
+.post-body .post-flow li > span:last-child {
+  font-size: 0.9em;
+  color: var(--color-grey);
+}
+
+.post-body .post-flow-who {
+  font-size: 0.7em;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-funpink);
+}
+
+.post-body .post-flow li.post-flow-decision {
+  border-style: dashed;
+}
+
+.post-body .post-flow li.post-flow-decision::before {
+  background: var(--color-funpink);
+}
+
+.post-body .post-flow .post-flow-branches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.post-body .post-flow .post-flow-branch {
+  border: 1px solid var(--color-black);
+  border-radius: 9999px;
+  padding: 0.15rem 0.75rem;
+  font-size: 0.85em;
+  font-weight: 600;
+  color: var(--color-black);
+}
+
+.post-body .post-flow .post-flow-branch:first-child::before {
+  content: '\21BA\00a0';
+}
+
+.post-body .post-flow .post-flow-branch:last-child {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.post-body .post-flow .post-flow-branch:last-child::before {
+  content: '\2713\00a0';
+}
+
+.post-body .post-flow li.post-flow-risky {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+.post-body .post-flow li.post-flow-risky strong {
+  color: var(--color-white);
+}
+
+.post-body .post-flow li.post-flow-risky > span:last-child {
+  color: color-mix(in srgb, var(--color-white) 75%, transparent);
+}
+
+.post-body .post-flow li.post-flow-risky::before {
+  background: var(--color-funpink);
+}
+
+.post-body .post-flow figcaption {
+  margin-top: 1rem;
+  text-align: center;
+}
