@@ -83,7 +83,7 @@ await document.modelContext.registerTool({
 
 For React there is a hook called `useWebMCP`, which handles registration, cleanup, feature detection and formatting of the result ([GoogleChromeLabs, n.d.](https://github.com/GoogleChromeLabs/use-webmcp-tool)).
 
-During my studies I built [a small online store](/projects/scretcher) together with another student, where the cart was managed with Zustand. A cart tool for a similar store could be written like this:
+During my studies I built a small online store together with another student, where the cart was managed with Zustand. A cart tool for a similar store could be written like this:
 
 ```tsx
 useWebMCP({
@@ -107,6 +107,8 @@ useWebMCP({
 ```
 
 The agent then relies on the same cart, the same backend and the same database as every other customer. The only thing it bypasses is the interface.
+
+Since writing this, I have added tools like this one to that store. [Skretcher](/projects/scretcher) now registers five WebMCP tools in its production build: searching the catalogue, looking up a product, reading the cart, setting a quantity and removing an item. Checkout is still a manual step, and every change to the cart can be undone on the page. You can try it at [skretcher.netlify.app](https://skretcher.netlify.app/) in a browser with WebMCP enabled.
 
 ## How it could work in a plant shop
 
@@ -170,7 +172,7 @@ To find out, I would give an agent the same task with and without the tools, and
 - how many actions and tokens it required
 - how many requests reached the backend
 
-Agents do not always behave the same way twice, so a single test that passes or fails is not sufficient. The task has to be repeated many times and the results scored, which is usually referred to as evals.
+Agents do not always behave the same way twice, so a single test that passes or fails is not sufficient. The task has to be repeated many times and the results scored, which is usually referred to as evals. This is the next experiment I plan to run on Skretcher, measuring how fast and how precisely a language model completes the same shopping tasks with and without the tools.
 
 ## A moving target
 
@@ -210,5 +212,6 @@ Nekuda. (2026, October 18). _WindTunnel: A WebMCP benchmark_ (Version 1.4) [Data
 
 ## To explore further
 
+- [Skretcher](https://skretcher.netlify.app/), my demo shop with WebMCP tools ([source code](https://github.com/mamf92/scretcher))
 - [webmcp-extension](https://github.com/GoogleChromeLabs/webmcp-extension/), an example of an agent in a Chrome extension
 - [Model Context Tool Inspector](https://chromewebstore.google.com/detail/model-context-tool-inspec/gbpdfapgefenggkahomfgkhfehlcenpd), for inspecting and testing the tools on a page
