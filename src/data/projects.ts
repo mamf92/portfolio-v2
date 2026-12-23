@@ -112,28 +112,38 @@ export const projects: Project[] = [
   },
   {
     id: 'scretcher',
-    title: 'Scretcher Online Store',
+    title: 'Skretcher',
     summary:
-      'An e-commerce web page with a focus on product browsing and checkout.',
+      'A demo shop where people and browser assistants can use the same storefront, now with WebMCP tools.',
     description:
-      'An e-commerce web page where users can browse a selection of the latest product listings, sort, filter, add them to a cart, and complete a basic checkout process. Created with Next.js, Tailwind CSS, and other tools like React Hook Form, Zod, and Zustand',
-    techStack: ['Next.js', 'Tailwind CSS', 'React Hook Form', 'Zod', 'Zustand'],
+      'Skretcher started as a Noroff group project, an online store where you can browse, filter and check out. I have since continued it on my own with a responsive redesign, a revised checkout and an experiment with WebMCP. The production build registers five browser tools, so a compatible assistant can search the catalogue, look up products and change the cart on the open page, while checkout stays a manual step.',
+    techStack: [
+      'Next.js',
+      'React',
+      'TypeScript',
+      'Tailwind CSS',
+      'Zustand',
+      'Zod',
+      'WebMCP',
+    ],
     school: true,
     liveUrl: 'https://skretcher.netlify.app/',
     repoUrl: 'https://github.com/mamf92/scretcher',
-    imageUrl: '/assets/images/scretcher-preview.webp',
-    imageAlt: 'Scretcher website preview.',
+    imageUrl: '/assets/images/skretcher-preview.webp',
+    imageAlt:
+      'Skretcher storefront with perfume, sunglasses and headphones on the Everyday essentials banner.',
     features: [
-      'Browse product listings with sort and filter controls',
-      'Add to cart with quantity management',
-      'Multi-step checkout process',
-      'Schema-first form validation with React Hook Form and Zod',
-      'Cart state persisted across navigation with Zustand',
+      'Browse the catalogue and filter by price or rating',
+      'Cart and latest order kept in the browser with Zustand',
+      'Demo checkout with schema-first validation in Zod',
+      'Five WebMCP tools: search_products, get_product, get_cart, set_cart_quantity and remove_from_cart',
+      'Cart changes from an assistant can be reviewed and undone on the page',
+      'Smoke tests for every page type and a separate test that calls the WebMCP tools directly',
     ],
     context:
-      'Built to demonstrate a complete e-commerce flow with an emphasis on validation and client-side state management. Next.js handles routing and SSR; Zustand keeps cart state alive across page transitions without prop drilling. This was an optional collaborative project.',
+      'I wanted a real storefront to test the ideas from my post on agent-ready storefronts. The WebMCP tools sit on top of the same Zustand cart the interface uses, so an assistant changes exactly what a customer would. The tools never expose payment or order submission, and the switch that turns them on is read at build time.',
     reflection:
-      'This project was a collaboration with another student, which both made it more engaging and challenging. New features were added more quickly, but decisions and the creative process also move slower. It was a valuable learning experience highlighting the importance of contributing to a team effort. The project also solidified my understanding of controlled forms and schema-first validation.',
+      'The original store was a collaboration with another student, which taught me a lot about working as a team on controlled forms and validation. Picking it up again on my own let me try something new on a codebase I already knew. Next, I want to measure how fast and how precisely an LLM completes shopping tasks with and without the tools.',
   },
   {
     id: 'wexford-gallery',
