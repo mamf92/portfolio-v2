@@ -1,6 +1,7 @@
 import type { Destination, MissionContent } from '../types';
 import { useUi } from '../ui';
 import Confetti from './Confetti';
+import { RaceBib } from './Art';
 import Illustration from './Illustration';
 
 interface Props {
@@ -14,13 +15,10 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
   const r = content.reveal;
   const headline = r.headline.replace('{to}', dest.to);
   return (
-    <section
-      aria-labelledby="m30-reveal"
-      className="space-y-8 text-(--m-cream)"
-    >
+    <section aria-labelledby="m30-reveal" className="space-y-8">
       <Confetti />
       <header className="m30-fade-in text-center">
-        <p className="m30-kicker text-(--m-gold)">{r.kicker}</p>
+        <p className="text-lg font-bold text-(--m-gold)">{r.kicker}</p>
         <h1
           id="m30-reveal"
           className="m30-sparkle mt-3 text-[2.4rem] leading-[0.95] font-black text-balance sm:text-7xl"
@@ -30,16 +28,6 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
       </header>
 
       <BoardingPass content={content} dest={dest} />
-
-      <div className="m30-fade-in mx-auto max-w-prose space-y-3 text-center text-lg leading-relaxed">
-        {r.lines.map((line) => (
-          <p key={line}>{line}</p>
-        ))}
-        {r.crossfit && (
-          <p className="text-base text-(--m-cream)/70">{r.crossfit}</p>
-        )}
-        <p className="pt-2 text-2xl font-black">{r.signature}</p>
-      </div>
 
       <div className="m30-no-print flex flex-wrap justify-center gap-3">
         <button
@@ -65,6 +53,63 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
           {t.otherDestinations}
         </button>
       </div>
+
+      <div className="m30-no-print space-y-16 pt-10 sm:space-y-24 sm:pt-16">
+        <h2 className="m30-poster">
+          {r.poster.map((line) => (
+            <span key={line} className="m30-sparkle block">
+              {line}
+            </span>
+          ))}
+        </h2>
+
+        <ul className="mx-auto grid max-w-3xl gap-5 sm:grid-cols-2">
+          {r.gifts.map((gift) => (
+            <li key={gift.from} className="m30-gift">
+              <p className="text-lg font-bold">{gift.from}</p>
+              <p className="mt-1 text-3xl leading-[1.05] font-black tracking-tight sm:text-4xl">
+                {gift.what}
+              </p>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mx-auto grid max-w-4xl items-center gap-10 sm:grid-cols-2">
+          <RaceBib
+            top={`${dest.city} ${dest.race.distance}`}
+            number="29+1"
+            bottom={content.passenger}
+          />
+          <div className="text-center sm:text-left">
+            <h2 className="text-5xl leading-[0.95] font-black sm:text-6xl">
+              {r.together}
+            </h2>
+            <p className="mt-4 text-xl leading-snug font-medium">{r.plan}</p>
+            {r.crossfit && (
+              <p className="mt-3 text-lg leading-snug text-white/85">
+                {r.crossfit}
+              </p>
+            )}
+          </div>
+        </div>
+
+        <div className="m30-sunrise">
+          <div className="m30-sun">
+            <p
+              className={`max-w-[94vw] leading-[0.85] font-black tracking-tighter ${
+                r.wish.length > 10
+                  ? 'text-[clamp(3rem,16vw,8rem)]'
+                  : 'text-[clamp(4rem,21vw,11rem)]'
+              }`}
+            >
+              {r.wish}
+            </p>
+            <p className="mt-4 text-2xl font-black sm:text-4xl">
+              {r.signature}
+            </p>
+          </div>
+        </div>
+      </div>
     </section>
   );
 }
@@ -80,7 +125,7 @@ function BoardingPass({
   const v = content.voucher;
   const field = (label: string, value: string) => (
     <div>
-      <p className="m30-kicker text-[0.58rem] text-(--m-navy)/55">{label}</p>
+      <p className="m30-kicker text-[0.58rem] text-(--m-navy)/75">{label}</p>
       <p className="m30-mono text-sm font-bold sm:text-base">{value}</p>
     </div>
   );
@@ -89,9 +134,9 @@ function BoardingPass({
       className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-3xl text-(--m-navy) shadow-2xl"
       aria-label={t.boardingPass}
     >
-      <div className="m30-cut-bottom bg-(--m-paper)">
-        <div className="flex items-center justify-between bg-(--m-coral) px-5 py-3 text-white">
-          <span className="m30-kicker text-[0.65rem]">{v.title}</span>
+      <div className="m30-cut-bottom bg-(--m-white)">
+        <div className="flex items-center justify-between bg-(--m-orange) px-5 py-3">
+          <span className="m30-kicker text-[0.7rem] font-bold">{v.title}</span>
           <span className="m30-mono text-sm font-bold">{content.flightNo}</span>
         </div>
         <Illustration id={dest.illustration} className="aspect-[16/6] w-full" />
@@ -132,7 +177,7 @@ function BoardingPass({
             {field(t.seat, '29+1')}
           </div>
           <div>
-            <p className="m30-kicker text-[0.58rem] text-(--m-navy)/55">
+            <p className="m30-kicker text-[0.58rem] text-(--m-navy)/75">
               {t.gift}
             </p>
             <ul className="mt-1 space-y-1 text-sm">
@@ -144,7 +189,7 @@ function BoardingPass({
           </div>
         </div>
       </div>
-      <div className="m30-cut-top bg-(--m-paper)">
+      <div className="m30-cut-top bg-(--m-white)">
         <div
           className="mx-4 border-t-2 border-dashed border-(--m-navy)/25"
           aria-hidden="true"

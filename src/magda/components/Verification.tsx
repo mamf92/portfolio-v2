@@ -43,15 +43,15 @@ export default function Verification({
   return (
     <section aria-labelledby="m30-verification" className="space-y-5">
       <header>
-        <p className="m30-kicker text-(--m-coral-dark)">{t.stepOf(1)}</p>
+        <p className="font-bold">{t.stepOf(1)}</p>
         <h1
           id="m30-verification"
-          className="mt-1 text-3xl font-black sm:text-4xl"
+          className="mt-1 text-[2.4rem] leading-none font-black sm:text-6xl"
         >
           {v.title}
         </h1>
         {page === 0 && (
-          <p className="mt-2 max-w-prose text-(--m-navy)/80">{v.intro}</p>
+          <p className="mt-3 max-w-prose text-lg leading-snug">{v.intro}</p>
         )}
       </header>
 
@@ -59,12 +59,12 @@ export default function Verification({
         key={page}
         ref={pageRef}
         tabIndex={-1}
-        className="m30-fade-in max-w-2xl space-y-5 outline-none"
+        className="m30-fade-in max-w-2xl space-y-6 outline-none"
       >
         {previous && (
           <div className="flex items-center gap-5 px-1">
             {page === 1 && content.photo && (
-              <figure className="w-32 shrink-0 rotate-[-3deg] bg-white p-2 pb-3 shadow-lg">
+              <figure className="w-32 shrink-0 rotate-[-3deg] bg-white p-2 pb-3 text-(--m-navy) shadow-lg">
                 <img
                   src={content.photo}
                   alt={v.photoAlt}
@@ -76,10 +76,10 @@ export default function Verification({
               </figure>
             )}
             <div>
-              <p className="m30-mono text-lg font-bold text-(--m-coral-dark)">
+              <p className="m30-mono text-2xl font-black text-(--m-gold)">
                 ✓ {previous.solution}
               </p>
-              <p className="mt-1 text-(--m-navy)/80">{previous.success}</p>
+              <p className="mt-1 text-lg leading-snug">{previous.success}</p>
             </div>
           </div>
         )}
@@ -101,7 +101,7 @@ export default function Verification({
               </span>
             </div>
             <button type="button" className="m30-btn mt-2" onClick={onNext}>
-              {v.next} →
+              {v.next}
             </button>
           </div>
         )}
@@ -137,49 +137,51 @@ function QuestionCard({
   };
 
   return (
-    <div className="m30-card p-5 sm:p-6">
-      <p className="m30-kicker text-(--m-navy)/70">{label}</p>
-      <label
-        htmlFor={inputId}
-        className="mt-2 block text-xl leading-snug font-bold"
-      >
-        {question.prompt}
-      </label>
-      <form onSubmit={submit} className="mt-4">
-        <div className="flex gap-2">
-          <input
-            id={inputId}
-            className="m30-input"
-            value={value}
-            onChange={(e) => {
-              setValue(e.target.value);
-              setError(false);
-            }}
-            autoComplete="off"
-            autoCapitalize="characters"
-            spellCheck={false}
-            aria-invalid={error || undefined}
-            aria-describedby={error ? `${inputId}-err` : undefined}
-            placeholder={t.answerPlaceholder}
-          />
-          <button type="submit" className="m30-btn shrink-0 px-5">
-            {t.check}
-          </button>
-        </div>
-        <p
-          id={`${inputId}-err`}
-          role="status"
-          className="mt-2 min-h-5 text-sm font-semibold text-(--m-coral-dark)"
+    <div className="m30-card overflow-hidden">
+      <p className="bg-(--m-orange) px-5 py-3 font-bold sm:px-6">{label}</p>
+      <div className="p-5 sm:p-6">
+        <label
+          htmlFor={inputId}
+          className="block text-[1.65rem] leading-[1.12] font-black tracking-tight text-balance sm:text-3xl"
         >
-          {error ? t.wrongAnswer : ''}
-        </p>
-        <Hint
-          hints={question.hints}
-          used={hintsUsed}
-          onHint={onHint}
-          onReveal={onSolve}
-        />
-      </form>
+          {question.prompt}
+        </label>
+        <form onSubmit={submit} className="mt-4">
+          <div className="flex gap-2">
+            <input
+              id={inputId}
+              className="m30-input"
+              value={value}
+              onChange={(e) => {
+                setValue(e.target.value);
+                setError(false);
+              }}
+              autoComplete="off"
+              autoCapitalize="characters"
+              spellCheck={false}
+              aria-invalid={error || undefined}
+              aria-describedby={error ? `${inputId}-err` : undefined}
+              placeholder={t.answerPlaceholder}
+            />
+            <button type="submit" className="m30-btn shrink-0 px-5">
+              {t.check}
+            </button>
+          </div>
+          <p
+            id={`${inputId}-err`}
+            role="status"
+            className="mt-2 min-h-5 text-sm font-semibold text-(--m-coral-dark)"
+          >
+            {error ? t.wrongAnswer : ''}
+          </p>
+          <Hint
+            hints={question.hints}
+            used={hintsUsed}
+            onHint={onHint}
+            onReveal={onSolve}
+          />
+        </form>
+      </div>
     </div>
   );
 }

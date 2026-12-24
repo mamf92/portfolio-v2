@@ -18,9 +18,9 @@ export default function Hint({ hints, used, onHint, onReveal }: Props) {
       {hints.slice(0, used).map((hint, i) => (
         <p
           key={i}
-          className="m30-fade-in rounded-xl bg-(--m-gold)/25 px-3 py-2 text-sm"
+          className="m30-fade-in rounded-lg bg-(--m-tint) px-3 py-2.5 text-[0.95rem]"
         >
-          <span className="m30-kicker mr-2 text-(--m-coral-dark)">
+          <span className="mr-1.5 font-bold text-(--m-blue)">
             {t.hint} {i + 1}
           </span>
           {hint}
@@ -30,7 +30,7 @@ export default function Hint({ hints, used, onHint, onReveal }: Props) {
         <button
           type="button"
           onClick={onHint}
-          className="text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
+          className="min-h-11 font-bold text-(--m-blue) underline underline-offset-4"
         >
           {used === 0 ? t.firstHint : t.nextHint}
         </button>
@@ -39,7 +39,7 @@ export default function Hint({ hints, used, onHint, onReveal }: Props) {
           <button
             type="button"
             onClick={onReveal}
-            className="text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
+            className="min-h-11 font-bold text-(--m-blue) underline underline-offset-4"
           >
             {t.showAnswer}
           </button>

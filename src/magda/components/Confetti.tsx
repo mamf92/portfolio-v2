@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { usePrefersReducedMotion } from '../hooks';
 
-const COLORS = ['#e2bd72', '#ee6b52', '#f7f0e3', '#9cc9d9', '#fff4d6'];
+const COLORS = ['#ffc24b', '#ff7a45', '#ffffff', '#86c5ff', '#4f7bf0'];
 
 /** A short burst of confetti on a canvas. Skipped with reduced motion. */
 export default function Confetti() {
