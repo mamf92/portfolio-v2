@@ -1,23 +1,26 @@
 /* The /magda page: boutique travel magazine meets airport departure board. */
 
 .m30 {
-  --m-navy: #0f1d36;
-  --m-navy-2: #18294a;
-  --m-ink: #0b1528;
-  --m-cream: #f7f0e3;
-  --m-paper: #fffaf1;
-  --m-coral: #ee6b52;
-  --m-coral-dark: #c94c35;
-  --m-gold: #e2bd72;
-  --m-sea: #2f6f8f;
-  --m-line: rgb(15 29 54 / 0.14);
+  --m-navy: #0b1a3a;
+  --m-ink: #071228;
+  --m-white: #fff;
+  --m-blue: #1a49c4;
+  --m-sky: #86c5ff;
+  --m-tint: #dcebff;
+  --m-orange: #ff7a45;
+  --m-orange-light: #ff9468;
+  --m-coral-dark: #c2401a;
+  --m-gold: #ffc24b;
+  --m-line: rgb(11 26 58 / 0.3);
+  /* Flat page colour. Ticket holes are punched in this. */
+  --m-ground: var(--m-navy);
   --m-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
   --m-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 
   min-height: 100dvh;
   overflow-x: clip;
-  background: var(--m-cream);
-  color: var(--m-navy);
+  background: var(--m-ground);
+  color: #fff;
   font-family: var(--m-sans);
   -webkit-font-smoothing: antialiased;
 }
@@ -30,20 +33,38 @@
 }
 
 .m30 :focus-visible {
-  outline: 3px solid var(--m-coral);
-  outline-offset: 2px;
-  border-radius: 6px;
+  outline: 3px solid #fff;
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px var(--m-navy);
 }
 
-.m30-dark {
-  background: radial-gradient(
-      120% 80% at 50% 0%,
-      #22365e 0%,
-      var(--m-navy) 55%,
-      var(--m-ink) 100%
-    )
-    var(--m-ink);
-  color: var(--m-cream);
+/* One colour per step, from night to daylight and back for the reveal */
+.m30-verification,
+.m30-choice {
+  --m-ground: var(--m-blue);
+}
+.m30-luggage {
+  --m-ground: var(--m-orange);
+  color: var(--m-navy);
+}
+.m30-departures {
+  --m-ground: var(--m-sky);
+  color: var(--m-navy);
+}
+.m30-welcome,
+.m30-reveal {
+  background: radial-gradient(120% 60rem at 50% 0, #1d3a7c, var(--m-navy))
+    var(--m-navy);
+}
+.m30-lock {
+  background:
+    radial-gradient(
+      90% 34% at 50% 108%,
+      var(--m-gold),
+      var(--m-orange) 45%,
+      transparent
+    ),
+    linear-gradient(var(--m-navy) 35%, var(--m-blue));
 }
 
 .m30-mono {
@@ -58,20 +79,59 @@
   text-transform: uppercase;
 }
 
-/* Subtle plane-route line in the page background */
-.m30-route {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Cpath d='M-20 340 C 160 120, 420 420, 640 60' fill='none' stroke='%230f1d36' stroke-opacity='0.08' stroke-width='2' stroke-dasharray='2 10' stroke-linecap='round'/%3E%3C/svg%3E");
-  background-size: 900px auto;
-  background-repeat: no-repeat;
-  background-position: center 120px;
+/* Route stepper */
+.m30-stops {
+  position: relative;
+}
+.m30-stops::before {
+  content: '';
+  position: absolute;
+  inset: 21px 22px auto;
+  border-top: 3px dotted currentColor;
+}
+@media (min-width: 640px) {
+  .m30-stops::before {
+    inset-inline: 3.5rem;
+  }
+}
+.m30-stop {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 44px;
+}
+@media (min-width: 640px) {
+  .m30-stop {
+    width: 7rem;
+  }
+}
+.m30-stop-dot {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin: 8px;
+  border: 3px solid currentColor;
+  border-radius: 50%;
+  background: var(--m-ground);
+}
+.m30-stop-dot[data-state='current'] {
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  border: 0;
+  background: var(--m-stop, var(--m-orange));
+  color: var(--m-stop-ink, var(--m-navy));
+}
+.m30-luggage {
+  --m-stop: var(--m-navy);
+  --m-stop-ink: #fff;
 }
 
 .m30-card {
-  background: var(--m-paper);
-  border-radius: 20px;
-  box-shadow:
-    0 1px 0 rgb(15 29 54 / 0.05),
-    0 12px 32px -18px rgb(15 29 54 / 0.35);
+  background: #fff;
+  color: var(--m-navy);
+  border-radius: 14px;
 }
 
 .m30-btn {
@@ -81,17 +141,17 @@
   gap: 0.5rem;
   min-height: 48px;
   padding: 0 1.4rem;
-  border-radius: 999px;
-  font-weight: 700;
+  border-radius: 10px;
+  font-weight: 800;
   letter-spacing: 0.01em;
-  background: var(--m-coral);
-  color: #fff;
+  background: var(--m-orange);
+  color: var(--m-navy);
   transition:
     transform 150ms ease,
     background 150ms ease;
 }
 .m30-btn:hover {
-  background: var(--m-coral-dark);
+  background: var(--m-orange-light);
 }
 .m30-btn:active {
   transform: scale(0.98);
@@ -105,9 +165,6 @@
   box-shadow: inset 0 0 0 1.5px currentColor;
 }
 .m30-btn-ghost:hover {
-  background: rgb(15 29 54 / 0.06);
-}
-.m30-dark .m30-btn-ghost:hover {
   background: rgb(255 255 255 / 0.08);
 }
 
@@ -116,16 +173,16 @@
   min-width: 0;
   min-height: 48px;
   padding: 0 1rem;
-  border-radius: 12px;
-  border: 1.5px solid var(--m-line);
+  border-radius: 10px;
+  border: 2px solid var(--m-line);
   background: #fff;
   color: var(--m-navy);
   font-size: 16px; /* stops iOS zooming in */
 }
 .m30-input:focus {
-  border-color: var(--m-coral);
+  border-color: var(--m-blue);
   outline: none;
-  box-shadow: 0 0 0 3px rgb(238 107 82 / 0.25);
+  box-shadow: 0 0 0 3px rgb(26 73 196 / 0.25);
 }
 
 /* Departure board */
@@ -180,17 +237,13 @@
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--m-cream);
+  background: var(--m-ground);
 }
 .m30-perf::before {
   left: -12px;
 }
 .m30-perf::after {
   right: -12px;
-}
-.m30-dark .m30-perf::before,
-.m30-dark .m30-perf::after {
-  background: var(--m-navy);
 }
 
 /* Boarding pass halves with real cut-outs where they meet */
@@ -210,9 +263,9 @@
 .m30-stamp {
   display: inline-block;
   padding: 0.6rem 1rem;
-  border: 3px double var(--m-coral);
+  border: 3px double var(--m-coral-dark);
   border-radius: 12px;
-  color: var(--m-coral);
+  color: var(--m-coral-dark);
   font-family: var(--m-mono);
   font-weight: 800;
   text-transform: uppercase;
@@ -244,19 +297,19 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  background: #fff;
+  background: linear-gradient(#24365f 0 49%, #1a294c 51%);
   font-family: var(--m-mono);
   font-weight: 700;
   font-size: clamp(0.8rem, 3.6vw, 1.15rem);
-  color: var(--m-navy);
+  color: #fff;
   transition:
     background 160ms ease,
     color 160ms ease,
     transform 120ms ease;
 }
 .m30-cell[data-start='true'] {
-  background: var(--m-navy);
-  color: var(--m-cream);
+  background: #fff;
+  color: var(--m-navy);
   transform: scale(1.08);
 }
 .m30-cell[data-found='true'] {
@@ -267,14 +320,14 @@
   animation: m30-pulse 1s ease-in-out 3;
 }
 .m30-cell[data-code='true'] {
-  background: var(--m-navy);
-  color: var(--m-cream);
+  background: #fff;
+  color: var(--m-navy);
   animation: m30-pop 420ms ease both;
 }
 @keyframes m30-pulse {
   50% {
     transform: scale(1.18);
-    background: var(--m-coral);
+    background: var(--m-orange);
     color: #fff;
   }
 }
@@ -293,9 +346,8 @@
 /* Luggage tag */
 .m30-tag {
   position: relative;
-  background: var(--m-gold);
+  background: var(--m-orange);
   color: var(--m-navy);
-  border-radius: 14px 14px 14px 14px;
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
   padding: 0.55rem 0.8rem 0.55rem 1.7rem;
   animation: m30-rise 600ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
@@ -310,8 +362,7 @@
   height: 10px;
   margin-top: -5px;
   border-radius: 50%;
-  background: var(--m-cream);
-  box-shadow: inset 0 0 0 2px rgb(15 29 54 / 0.35);
+  background: #fff;
 }
 @keyframes m30-rise {
   from {
@@ -345,7 +396,7 @@
     var(--m-gold) 0%,
     #fff4d6 20%,
     var(--m-gold) 40%,
-    var(--m-coral) 70%,
+    var(--m-orange) 70%,
     var(--m-gold) 100%
   );
   background-size: 250% 100%;
@@ -358,6 +409,147 @@
   to {
     background-position: -250% 0;
   }
+}
+
+/* Check-in button shaped like a ticket */
+.m30-ticket-btn {
+  --x: calc(100% - 5.5rem);
+  display: flex;
+  align-items: stretch;
+  width: 100%;
+  max-width: 30rem;
+  min-height: 5rem;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--m-navy);
+  font-size: 1.35rem;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  mask:
+    radial-gradient(circle at var(--x) 0, transparent 9px, #000 9.5px),
+    radial-gradient(circle at var(--x) 100%, transparent 9px, #000 9.5px);
+  mask-composite: intersect;
+  transition: transform 150ms ease;
+}
+.m30-ticket-btn > span:first-child {
+  align-self: center;
+}
+.m30-ticket-btn:hover {
+  transform: translateY(-2px);
+}
+.m30-ticket-btn:focus-visible {
+  outline: 4px solid var(--m-blue);
+  outline-offset: -8px;
+  box-shadow: none;
+}
+.m30-ticket-stub {
+  display: grid;
+  place-items: center;
+  width: 5.5rem;
+  border-left: 2px dashed var(--m-navy);
+  border-radius: 0 12px 12px 0;
+  background: var(--m-orange);
+}
+
+/* Reveal: type poster, gift tags, race bib and sunrise */
+.m30-poster {
+  font-size: clamp(2.55rem, 13.2vw, 8.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  text-align: center;
+}
+.m30-poster > span {
+  /* Room for descenders, which the gradient text would otherwise cut */
+  padding-bottom: 0.2em;
+  margin-bottom: -0.2em;
+}
+.m30-gift {
+  --hole: radial-gradient(circle at 2rem 50%, transparent 0.55rem, #000 0.6rem);
+  padding: 1.75rem 1.5rem 1.75rem 4rem;
+  background: var(--m-orange);
+  color: var(--m-navy);
+  clip-path: polygon(
+    2rem 0,
+    100% 0,
+    100% 100%,
+    2rem 100%,
+    0 calc(100% - 2rem),
+    0 2rem
+  );
+  mask: var(--hole);
+}
+.m30-gift:nth-child(2) {
+  background: var(--m-sky);
+}
+.m30-bib {
+  position: relative;
+  width: min(100%, 22rem);
+  margin-inline: auto;
+  overflow: hidden;
+  border-radius: 6px;
+  background:
+    radial-gradient(circle at 14px 14px, var(--m-navy) 4px, transparent 4.5px),
+    radial-gradient(
+      circle at calc(100% - 14px) 14px,
+      var(--m-navy) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at 14px calc(100% - 14px),
+      var(--m-navy) 4px,
+      transparent 4.5px
+    ),
+    radial-gradient(
+      circle at calc(100% - 14px) calc(100% - 14px),
+      var(--m-navy) 4px,
+      transparent 4.5px
+    ),
+    #fff;
+  color: var(--m-navy);
+  text-align: center;
+  transform: rotate(-4deg);
+}
+.m30-bib-band {
+  margin-top: 28px;
+  padding: 0.5rem;
+  background: var(--m-blue);
+  color: #fff;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+.m30-bib-number {
+  padding-top: 0.75rem;
+  font-size: clamp(5rem, 25vw, 7.5rem);
+  font-weight: 900;
+  line-height: 0.95;
+  letter-spacing: -0.06em;
+}
+.m30-sunrise {
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  margin-bottom: -2.5rem;
+  overflow: hidden;
+  background: linear-gradient(
+    transparent,
+    var(--m-blue) 38%,
+    #c4567a 72%,
+    var(--m-orange)
+  );
+}
+.m30-sun {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: max(118vw, 44rem);
+  max-width: 76rem;
+  aspect-ratio: 2 / 1.05;
+  margin: 6rem 50% 0;
+  translate: -50%;
+  border-radius: 50% 50% 0 0 / 95% 95% 0 0;
+  background: linear-gradient(var(--m-gold), var(--m-orange));
+  color: var(--m-navy);
+  text-align: center;
 }
 
 .m30-pass {

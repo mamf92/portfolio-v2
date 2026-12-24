@@ -12,6 +12,7 @@ import {
 } from './state';
 import { UI, UiContext, type Lang } from './ui';
 import type { EncryptedPayload, MissionBundle } from './types';
+import { useGround } from './useGround';
 import './magda.css';
 
 type Status = 'locked' | 'checking' | 'open';
@@ -81,6 +82,9 @@ export default function MagdaPage() {
     []
   );
 
+  // Once open, the game paints its own ground for each step.
+  useGround(status === 'open' ? null : '#0b1a3a');
+
   // Page title and robots stay generic so nothing spoils the surprise.
   useEffect(() => {
     const previousTitle = document.title;
@@ -132,18 +136,18 @@ export default function MagdaPage() {
     <UiContext value={t}>
       <div
         lang={lang}
-        className="m30 m30-dark relative flex items-center justify-center px-5"
+        className="m30 m30-lock relative flex items-center justify-center px-5"
       >
         <div className="absolute top-4 right-4">
-          <LangButton onToggle={toggleLang} dark />
+          <LangButton onToggle={toggleLang} />
         </div>
         <main className="w-full max-w-sm py-16 text-center">
-          <p className="m30-kicker text-(--m-gold)">✈ {t.checkIn}</p>
-          <h1 className="mt-3 text-4xl font-black text-(--m-cream)">
+          <p className="font-bold text-(--m-gold)">{t.checkIn}</p>
+          <h1 className="mt-3 text-5xl leading-none font-black text-(--m-white)">
             {t.mission}
           </h1>
           {opening ? (
-            <p role="status" className="mt-10 text-(--m-cream)">
+            <p role="status" className="mt-10 text-(--m-white)">
               {t.codeChecking}
             </p>
           ) : (
@@ -159,7 +163,7 @@ export default function MagdaPage() {
               >
                 <label
                   htmlFor="m30-code"
-                  className="block text-sm font-semibold text-(--m-cream)"
+                  className="block text-sm font-semibold text-(--m-white)"
                 >
                   {t.codeLabel}
                 </label>
@@ -187,12 +191,12 @@ export default function MagdaPage() {
                 <p
                   id="m30-code-status"
                   role="status"
-                  className="min-h-5 text-center text-sm font-semibold text-(--m-coral)"
+                  className="min-h-5 text-center text-sm font-semibold text-(--m-gold)"
                 >
                   {error ? t.codeWrong : ''}
                 </p>
               </form>
-              <p className="mt-8 text-xs text-(--m-cream)/55">{t.codeHelp}</p>
+              <p className="mt-8 text-xs text-(--m-white)/80">{t.codeHelp}</p>
             </>
           )}
         </main>

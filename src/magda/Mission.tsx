@@ -16,7 +16,18 @@ import {
   type Step,
 } from './state';
 import type { MissionContent } from './types';
+import { useGround } from './useGround';
 import { useUi } from './ui';
+
+/** Page colour per step, matching the .m30-<step> classes in magda.css. */
+const GROUNDS: Record<Step, string> = {
+  welcome: '#0b1a3a',
+  verification: '#1a49c4',
+  luggage: '#ff7a45',
+  departures: '#86c5ff',
+  choice: '#1a49c4',
+  reveal: '#0b1a3a',
+};
 
 interface Props {
   content: MissionContent;
@@ -72,30 +83,29 @@ export default function Mission({ content, onLock, onToggleLang }: Props) {
     mainRef.current?.focus({ preventScroll: true });
   }, [state.view]);
 
+  useGround(GROUNDS[state.view]);
+
   const go = (step: Step) => dispatch({ type: 'view', step });
   const next = () => go(STEPS[stepIndex(state.view) + 1]);
-  const dark = state.view === 'welcome' || state.view === 'reveal';
   const dest = content.destinations.find((d) => d.code === state.chosen);
 
   return (
-    <div className={`m30 ${dark ? 'm30-dark' : 'm30-route'}`}>
+    <div className={`m30 m30-${state.view}`}>
       <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 pt-4 pb-10 sm:px-6">
         <div className="m30-no-print flex items-center justify-between gap-3 pb-4">
           <button
             type="button"
             onClick={() => go('welcome')}
-            className={`m30-mono text-xs font-bold ${dark ? 'text-(--m-gold)' : 'text-(--m-navy)'}`}
+            className="m30-mono min-h-11 text-xs font-bold"
           >
             {content.flightNo} · {content.passenger}
           </button>
           {confirmReset ? (
             <span className="flex items-center gap-2 text-xs">
-              <span className={dark ? 'text-(--m-cream)' : ''}>
-                {t.restartConfirm}
-              </span>
+              <span>{t.restartConfirm}</span>
               <button
                 type="button"
-                className="rounded-full bg-(--m-coral) px-3 py-1.5 font-bold text-white"
+                className="rounded-md bg-white px-3 py-2 font-bold text-(--m-navy)"
                 onClick={() => {
                   dispatch({ type: 'reset' });
                   setConfirmReset(false);
@@ -105,7 +115,7 @@ export default function Mission({ content, onLock, onToggleLang }: Props) {
               </button>
               <button
                 type="button"
-                className={`rounded-full px-3 py-1.5 font-bold ring-1 ${dark ? 'text-(--m-cream) ring-white/40' : 'ring-(--m-line)'}`}
+                className="rounded-md px-3 py-2 font-bold ring-1 ring-current"
                 onClick={() => setConfirmReset(false)}
               >
                 {t.no}
@@ -113,18 +123,18 @@ export default function Mission({ content, onLock, onToggleLang }: Props) {
             </span>
           ) : (
             <span className="flex items-center gap-3 text-xs">
-              <LangButton onToggle={onToggleLang} dark={dark} />
+              <LangButton onToggle={onToggleLang} />
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
-                className={`underline underline-offset-4 ${dark ? 'text-(--m-cream)/70' : 'text-(--m-navy)/60'}`}
+                className="min-h-11 underline underline-offset-4"
               >
                 {t.restart}
               </button>
               <button
                 type="button"
                 onClick={onLock}
-                className={`underline underline-offset-4 ${dark ? 'text-(--m-cream)/70' : 'text-(--m-navy)/60'}`}
+                className="min-h-11 underline underline-offset-4"
               >
                 {t.lock}
               </button>

@@ -1,5 +1,5 @@
+import { Check, Plane } from 'lucide-react';
 import { STEPS, stepIndex, type Step } from '../state';
-
 import { useUi } from '../ui';
 
 interface Props {
@@ -8,40 +8,41 @@ interface Props {
   onView: (step: Step) => void;
 }
 
+/** Progress as stops on a flight route. The plane is where you are now. */
 export default function Stepper({ view, reached, onView }: Props) {
   const t = useUi();
   const steps = STEPS.filter((s) => s !== 'welcome');
   return (
     <nav aria-label={t.stepsLabel}>
-      <ol className="flex items-center gap-1">
+      <ol className="m30-stops flex justify-between">
         {steps.map((step, i) => {
           const unlocked = stepIndex(step) <= stepIndex(reached);
           const current = step === view;
           const done = stepIndex(step) < stepIndex(reached);
           return (
-            <li key={step} className="flex min-w-0 flex-1 items-center gap-1">
+            <li key={step}>
               <button
                 type="button"
                 disabled={!unlocked}
                 onClick={() => onView(step)}
                 aria-current={current ? 'step' : undefined}
                 aria-label={`${i + 1}. ${t.steps[step]}${done ? t.stepDone : ''}`}
-                className={`flex h-9 w-full min-w-0 items-center justify-center rounded-full px-1 text-[0.7rem] font-bold tracking-wide uppercase transition ${
-                  current
-                    ? 'bg-(--m-coral) text-white'
-                    : done
-                      ? 'bg-(--m-navy) text-(--m-cream)'
-                      : unlocked
-                        ? 'bg-white text-(--m-navy) ring-1 ring-(--m-line)'
-                        : 'bg-transparent text-(--m-navy)/40 ring-1 ring-(--m-line)'
-                }`}
+                className="m30-stop"
               >
-                <span className="truncate">
-                  <span className="sm:hidden">{done ? '✓' : i + 1}</span>
-                  <span className="hidden sm:inline">
-                    {done ? '✓ ' : ''}
-                    {t.steps[step]}
-                  </span>
+                <span
+                  className="m30-stop-dot"
+                  data-state={
+                    current ? 'current' : unlocked ? 'open' : 'locked'
+                  }
+                >
+                  {current ? (
+                    <Plane className="size-5 rotate-45" />
+                  ) : (
+                    done && <Check className="size-4" strokeWidth={3.5} />
+                  )}
+                </span>
+                <span className="hidden text-sm font-bold sm:block">
+                  {t.steps[step]}
                 </span>
               </button>
             </li>

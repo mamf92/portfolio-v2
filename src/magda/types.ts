@@ -56,7 +56,12 @@ export interface MissionContent {
     kicker: string;
     title: string;
     status: string;
-    story: string[];
+    /** Big opening line. The age is set apart so it can shine. */
+    lead: string;
+    age: string;
+    brief: string;
+    /** What check-in takes, in the order of the game. */
+    tasks: string[];
     cta: string;
   };
   verification: {
@@ -92,7 +97,12 @@ export interface MissionContent {
   reveal: {
     kicker: string;
     headline: string;
-    lines: string[];
+    /** Three short lines set as a poster. */
+    poster: string[];
+    gifts: { from: string; what: string }[];
+    together: string;
+    plan: string;
+    wish: string;
     signature: string;
     crossfit?: string;
   };

@@ -5,15 +5,15 @@ import { useUi, type Ui } from '../ui';
 import { cellKey, cellsBetween, matchSelection } from '../wordsearch';
 
 const FOUND_COLORS = [
-  '#e2bd72',
-  '#f4a58f',
-  '#9cc9d9',
-  '#b9d79a',
-  '#e7b3cf',
-  '#f2d58a',
-  '#a9b8e8',
-  '#f0b98a',
-  '#a6dccb',
+  '#ffc24b',
+  '#ff8f61',
+  '#86c5ff',
+  '#7fe0b2',
+  '#ff9fce',
+  '#ffe57a',
+  '#b9a8ff',
+  '#ffb37a',
+  '#9cf0f0',
 ];
 
 interface Props {
@@ -144,11 +144,16 @@ export default function Luggage({
   return (
     <section aria-labelledby="m30-luggage" className="space-y-5">
       <header>
-        <p className="m30-kicker text-(--m-coral-dark)">{t.stepOf(2)}</p>
-        <h1 id="m30-luggage" className="mt-1 text-3xl font-black sm:text-4xl">
+        <p className="font-bold">{t.stepOf(2)}</p>
+        <h1
+          id="m30-luggage"
+          className="mt-1 text-[2.4rem] leading-none font-black sm:text-6xl"
+        >
           {l.title}
         </h1>
-        <p className="mt-2 max-w-prose text-(--m-navy)/80">{l.intro}</p>
+        <p className="mt-3 max-w-prose text-lg leading-snug font-medium">
+          {l.intro}
+        </p>
       </header>
 
       <ul className="grid grid-cols-3 gap-2" aria-label={t.codesLabel}>
@@ -157,12 +162,12 @@ export default function Luggage({
           return (
             <li
               key={w.word}
-              className={`rounded-xl px-2 py-2.5 text-center transition ${
+              className={`rounded-lg px-1 py-2.5 text-center transition ${
                 done
-                  ? 'bg-(--m-navy) text-(--m-cream)'
+                  ? 'bg-(--m-navy) text-white'
                   : namesFound
-                    ? 'm30-fade-in bg-(--m-gold) text-(--m-navy)'
-                    : 'text-(--m-navy)/70 ring-1 ring-(--m-navy)/25'
+                    ? 'm30-fade-in bg-white text-(--m-navy)'
+                    : 'ring-2 ring-(--m-navy) ring-inset'
               }`}
             >
               {namesFound ? (
@@ -193,9 +198,9 @@ export default function Luggage({
         })}
       </ul>
 
-      <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
-        <div className="m30-card p-2.5 sm:p-4">
-          <p className="mb-2 px-1 text-xs text-(--m-navy)/70">{t.gridHelp}</p>
+      <div className="m30-board -mx-2 grid gap-5 p-2.5 text-white sm:mx-0 sm:p-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
+        <div>
+          <p className="mb-3 px-1 text-sm text-white/85">{t.gridHelp}</p>
           <div
             role="grid"
             aria-label={t.gridLabel}
@@ -261,7 +266,7 @@ export default function Luggage({
             <button
               type="button"
               onClick={hint}
-              className="mt-1 min-h-10 px-1 text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
+              className="mt-1 min-h-11 px-1 font-bold text-(--m-gold) underline underline-offset-4"
             >
               {hintsUsed ? t.nextHint : t.firstHint}
             </button>
@@ -269,8 +274,8 @@ export default function Luggage({
         </div>
 
         <aside className="space-y-4">
-          <div className="m30-card p-4">
-            <h2 className="m30-kicker text-(--m-navy)/70">
+          <div className="border-t border-white/15 px-1 pt-4 pb-2 lg:border-0 lg:pt-0">
+            <h2 className="font-bold">
               {t.toFind} ({l.words.filter((w) => found.includes(w.word)).length}
               /{l.words.length})
             </h2>
@@ -291,11 +296,11 @@ export default function Luggage({
                           : 'transparent',
                         boxShadow: done
                           ? 'none'
-                          : 'inset 0 0 0 1.5px var(--m-line)',
+                          : 'inset 0 0 0 1.5px rgb(255 255 255 / 0.5)',
                       }}
                     />
                     <span
-                      className={`m30-mono font-bold ${done ? 'text-(--m-navy)/45 line-through' : ''}`}
+                      className={`m30-mono font-bold ${done ? 'text-white/60 line-through' : ''}`}
                     >
                       {w.word}
                     </span>
@@ -310,7 +315,7 @@ export default function Luggage({
 
       {allFound && (
         <div className="m30-card m30-fade-in space-y-5 p-5 text-center">
-          <p className="font-semibold">{l.doneText}</p>
+          <p className="text-2xl leading-tight font-black">{l.doneText}</p>
           <ul
             className="flex flex-wrap justify-center gap-2"
             aria-label={t.codesLabel}
@@ -321,7 +326,7 @@ export default function Luggage({
                 className="m30-tag"
                 style={{ '--i': i } as React.CSSProperties}
               >
-                <span className="m30-kicker block text-[0.55rem] opacity-70">
+                <span className="m30-mono block text-[0.65rem] font-bold">
                   {content.passenger}
                 </span>
                 <span className="m30-mono text-2xl font-black">{code}</span>
@@ -329,7 +334,7 @@ export default function Luggage({
             ))}
           </ul>
           <button type="button" className="m30-btn" onClick={onNext}>
-            {l.next} →
+            {l.next}
           </button>
         </div>
       )}
