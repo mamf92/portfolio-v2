@@ -5,6 +5,8 @@
  * finished step to look at it is allowed and keeps progress.
  */
 
+import type { Lang } from './ui';
+
 export const STEPS = [
   'welcome',
   'verification',
@@ -159,11 +161,13 @@ export function createReducer(goals: Goals) {
 }
 
 const STORAGE_KEY = 'misja30';
-const STORAGE_VERSION = 1;
+// Raise this when the puzzles change, so old progress is dropped.
+const STORAGE_VERSION = 2;
 
 interface Stored {
   version: number;
   passphrase?: string;
+  lang?: Lang;
   state?: GameState;
 }
 
@@ -172,7 +176,8 @@ function readStored(): Stored | null {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (!raw) return null;
     const parsed = JSON.parse(raw) as Stored;
-    return parsed.version === STORAGE_VERSION ? parsed : null;
+    if (parsed.version === STORAGE_VERSION) return parsed;
+    return { version: STORAGE_VERSION, passphrase: parsed.passphrase };
   } catch {
     return null;
   }
@@ -200,6 +205,8 @@ export function loadState(): GameState {
 }
 
 export const saveState = (state: GameState) => writeStored({ state });
+export const loadLang = (): Lang => readStored()?.lang ?? 'pl';
+export const saveLang = (lang: Lang) => writeStored({ lang });
 export const loadPassphrase = () => readStored()?.passphrase ?? null;
 export const savePassphrase = (passphrase: string) =>
   writeStored({ passphrase });

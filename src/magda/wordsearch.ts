@@ -34,21 +34,6 @@ export function matchSelection(
   );
 }
 
-/** Letters of the extraction row that no hidden word uses. */
-export function extractLetters(
-  rows: string[],
-  words: HiddenWord[],
-  row: number
-): string {
-  const used = new Set<string>();
-  for (const w of words) {
-    for (const cell of cellsBetween(w.start, w.end) ?? []) {
-      used.add(cellKey(cell));
-    }
-  }
-  return [...rows[row]].filter((_, c) => !used.has(cellKey([row, c]))).join('');
-}
-
 /** Counts how often a word can be read in the grid, in all 8 directions. */
 export function countOccurrences(rows: string[], word: string): number {
   const dirs = [
@@ -77,12 +62,7 @@ export function countOccurrences(rows: string[], word: string): number {
 }
 
 /** Problems with a grid, empty when it is valid. */
-export function validateGrid(
-  rows: string[],
-  words: HiddenWord[],
-  row: number,
-  expected: string
-): string[] {
+export function validateGrid(rows: string[], words: HiddenWord[]): string[] {
   const problems: string[] = [];
   if (rows.some((r) => r.length !== rows.length)) {
     problems.push('grid is not square');
@@ -93,10 +73,6 @@ export function validateGrid(
     if (read !== w.word) problems.push(`${w.word} reads as ${read}`);
     const count = countOccurrences(rows, w.word);
     if (count !== 1) problems.push(`${w.word} appears ${count} times`);
-  }
-  const letters = extractLetters(rows, words, row);
-  if (letters !== expected) {
-    problems.push(`extraction row gives ${letters}, not ${expected}`);
   }
   return problems;
 }

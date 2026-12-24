@@ -26,4 +26,14 @@ test.describe('birthday mission page', () => {
     await expect(page.getByText('Ten kod nie pasuje')).toBeVisible();
     expect(page.url()).not.toContain('#k=');
   });
+
+  test('the language button switches the lock screen to English', async ({
+    page,
+  }) => {
+    await page.goto('/magda');
+    await page.getByRole('button', { name: 'Switch to English' }).click();
+    await expect(page.getByLabel('Check-in code')).toBeVisible();
+    await page.reload();
+    await expect(page.getByLabel('Check-in code')).toBeVisible();
+  });
 });

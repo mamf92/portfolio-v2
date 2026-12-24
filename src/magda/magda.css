@@ -253,14 +253,10 @@
 .m30-cell[data-hint='true'] {
   animation: m30-pulse 1s ease-in-out 3;
 }
-.m30-cell[data-row-lit='true'] {
-  box-shadow: inset 0 0 0 2px var(--m-coral);
-}
-.m30-cell[data-extract='true'] {
-  background: var(--m-coral);
-  color: #fff;
+.m30-cell[data-code='true'] {
+  background: var(--m-navy);
+  color: var(--m-cream);
   animation: m30-pop 420ms ease both;
-  animation-delay: calc(var(--i, 0) * 90ms);
 }
 @keyframes m30-pulse {
   50% {

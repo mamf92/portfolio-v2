@@ -1,13 +1,19 @@
 import { describe, expect, it } from 'vitest';
 import { decryptJson, encryptJson } from './crypto';
 import { editDistance, isMatch, normalizeAnswer } from './match';
-import { createReducer, initialState, type GameState } from './state';
+import {
+  createReducer,
+  initialState,
+  loadLang,
+  loadPassphrase,
+  loadState,
+  type GameState,
+} from './state';
 import payload from './mission.enc.json';
 import type { HiddenWord } from './types';
 import {
   cellsBetween,
   countOccurrences,
-  extractLetters,
   matchSelection,
   validateGrid,
 } from './wordsearch';
@@ -29,8 +35,7 @@ describe('answer matching', () => {
 });
 
 describe('word search', () => {
-  // A tiny 4x4 grid: CAT across the top, DOG down the left, middle row
-  // keeps X and Y once both words are found.
+  // A tiny 4x4 grid: CAT across the top, COG down the left.
   const rows = ['CATQ', 'OXYZ', 'GKLM', 'WRST'];
   const words: HiddenWord[] = [
     { word: 'CAT', label: '', start: [0, 0], end: [0, 2] },
@@ -51,11 +56,11 @@ describe('word search', () => {
     expect(matchSelection([0, 0], [1, 1], words)).toBeUndefined();
   });
 
-  it('extracts the unused letters of a row', () => {
-    expect(extractLetters(rows, words, 1)).toBe('XYZ');
+  it('validates that every word is there exactly once', () => {
     expect(countOccurrences(rows, 'CAT')).toBe(1);
-    expect(validateGrid(rows, words, 1, 'XYZ')).toEqual([]);
-    expect(validateGrid(rows, words, 1, 'XY')[0]).toMatch(/extraction/);
+    expect(validateGrid(rows, words)).toEqual([]);
+    expect(validateGrid(['CATC', ...rows.slice(1)], words)).toEqual([]);
+    expect(validateGrid(['CXTQ', ...rows.slice(1)], words)[0]).toMatch(/CAT/);
   });
 });
 
@@ -117,5 +122,22 @@ describe('encryption', () => {
       ['data', 'iterations', 'iv', 'kdf', 'salt', 'v'].sort()
     );
     expect(payload.iterations).toBeGreaterThanOrEqual(600_000);
+  });
+});
+
+describe('saved progress', () => {
+  it('drops progress from older puzzles but keeps the code', () => {
+    localStorage.setItem(
+      'misja30',
+      JSON.stringify({
+        version: 1,
+        passphrase: 'abc',
+        state: { ...initialState, reached: 'reveal', view: 'reveal' },
+      })
+    );
+    expect(loadState()).toEqual(initialState);
+    expect(loadPassphrase()).toBe('abc');
+    expect(loadLang()).toBe('pl');
+    localStorage.clear();
   });
 });

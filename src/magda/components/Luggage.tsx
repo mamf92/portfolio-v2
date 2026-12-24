@@ -1,6 +1,8 @@
+import { Lock } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
 import { normalizeAnswer } from '../match';
 import type { Cell, MissionContent } from '../types';
+import { useUi, type Ui } from '../ui';
 import { cellKey, cellsBetween, matchSelection } from '../wordsearch';
 
 const FOUND_COLORS = [
@@ -32,15 +34,33 @@ export default function Luggage({
   onHint,
   onNext,
 }: Props) {
+  const t = useUi();
   const l = content.luggage;
   const size = l.rows.length;
   const [start, setStart] = useState<Cell | null>(null);
   const [focus, setFocus] = useState<Cell>([0, 0]);
   const [hintCell, setHintCell] = useState<Cell | null>(null);
-  const [message, setMessage] = useState('');
+  // Kept as a function so it follows the language button.
+  const [message, setMessage] = useState<(ui: Ui) => string>(() => () => '');
+  const say = (text: (ui: Ui) => string) => setMessage(() => text);
   const [typed, setTyped] = useState('');
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
-  const allFound = l.words.every((w) => found.includes(w.word));
+  const namesFound = l.words.every((w) => found.includes(w.word));
+  const allFound =
+    namesFound && l.codeWords.every((w) => found.includes(w.word));
+  // The codes only count once the names have opened the lock.
+  const active = namesFound ? l.codeWords : l.words;
+
+  const codeCells = useMemo(
+    () =>
+      new Set(
+        l.codeWords
+          .filter((w) => found.includes(w.word))
+          .flatMap((w) => cellsBetween(w.start, w.end) ?? [])
+          .map(cellKey)
+      ),
+    [l.codeWords, found]
+  );
 
   const foundColor = useMemo(() => {
     const map = new Map<string, string>();
@@ -53,49 +73,42 @@ export default function Luggage({
     return map;
   }, [l.words, found]);
 
-  const extractIndex = useMemo(() => {
-    const map = new Map<string, number>();
-    let i = 0;
-    for (let c = 0; c < size; c++) {
-      const key = cellKey([l.extractionRow, c]);
-      if (!foundColor.has(key)) map.set(key, i++);
-    }
-    return map;
-  }, [foundColor, l.extractionRow, size]);
-
   const find = (word: string) => {
     onFind(word);
     setHintCell(null);
-    const left = l.words.filter((w) => !found.includes(w.word)).length - 1;
-    setMessage(
-      left > 0
-        ? `Znalezione: ${word}. Zostało ${left}.`
-        : `Znalezione: ${word}. Wszystkie słowa odnalezione!`
-    );
+    const left = active.filter((w) => !found.includes(w.word)).length - 1;
+    if (left > 0) say((ui) => ui.found(word, left));
+    else if (namesFound) say((ui) => ui.allFound);
+    else {
+      const codes = l.codeWords.map((w) => w.word).join(', ');
+      say((ui) => ui.unlocked(codes));
+    }
   };
 
   const pick = (cell: Cell) => {
     if (allFound) return;
     if (!start) {
       setStart(cell);
-      setMessage(
-        `Początek: ${l.rows[cell[0]][cell[1]]}. Teraz wskaż ostatnią literę.`
-      );
+      const letter = l.rows[cell[0]][cell[1]];
+      say((ui) => ui.selectionStart(letter));
       return;
     }
     if (start[0] === cell[0] && start[1] === cell[1]) {
       setStart(null);
-      setMessage('Zaznaczenie anulowane.');
+      say((ui) => ui.selectionCancelled);
       return;
     }
-    const hit = matchSelection(start, cell, l.words);
+    const hit = matchSelection(start, cell, [
+      ...l.words,
+      ...(namesFound ? l.codeWords : []),
+    ]);
     setStart(null);
     if (hit && !found.includes(hit.word)) {
       find(hit.word);
     } else if (hit) {
-      setMessage(`${hit.word} masz już znalezione.`);
+      say((ui) => ui.alreadyFound(hit.word));
     } else {
-      setMessage('To nie jest żadne z ukrytych słów. Spróbuj inaczej.');
+      say((ui) => ui.notAWord);
     }
   };
 
@@ -125,46 +138,85 @@ export default function Luggage({
   const submitTyped = (e: React.FormEvent) => {
     e.preventDefault();
     const guess = normalizeAnswer(typed).replace(/ /g, '').toUpperCase();
-    const hit = l.words.find((w) => w.word === guess);
+    const hit = [...l.words, ...(namesFound ? l.codeWords : [])].find(
+      (w) => w.word === guess
+    );
     if (hit && !found.includes(hit.word)) {
       find(hit.word);
       setTyped('');
     } else if (hit) {
-      setMessage(`${hit.word} masz już znalezione.`);
+      say((ui) => ui.alreadyFound(hit.word));
     } else {
-      setMessage('Tego słowa nie ma na liście.');
+      say((ui) => ui.notInList);
     }
   };
 
   const hint = () => {
-    const next = l.words.find((w) => !found.includes(w.word));
+    const next = active.find((w) => !found.includes(w.word));
     if (!next) return;
     onHint();
     setHintCell(next.start);
-    setMessage(
-      `Podpowiedź: ${next.word} zaczyna się w rzędzie ${next.start[0] + 1}, kolumnie ${next.start[1] + 1}.`
-    );
+    say((ui) => ui.wordHint(next.word, next.start[0] + 1, next.start[1] + 1));
   };
 
   return (
     <section aria-labelledby="m30-luggage" className="space-y-5">
       <header>
-        <p className="m30-kicker text-(--m-coral-dark)">Krok 2 z 4</p>
+        <p className="m30-kicker text-(--m-coral-dark)">{t.stepOf(2)}</p>
         <h1 id="m30-luggage" className="mt-1 text-3xl font-black sm:text-4xl">
           {l.title}
         </h1>
         <p className="mt-2 max-w-prose text-(--m-navy)/80">{l.intro}</p>
       </header>
 
+      <ul className="grid grid-cols-3 gap-2" aria-label={t.codesLabel}>
+        {l.codeWords.map((w, i) => {
+          const done = found.includes(w.word);
+          return (
+            <li
+              key={w.word}
+              className={`rounded-xl px-2 py-2.5 text-center transition ${
+                done
+                  ? 'bg-(--m-navy) text-(--m-cream)'
+                  : namesFound
+                    ? 'm30-fade-in bg-(--m-gold) text-(--m-navy)'
+                    : 'text-(--m-navy)/70 ring-1 ring-(--m-navy)/25'
+              }`}
+            >
+              {namesFound ? (
+                <>
+                  <span className="block text-xs">
+                    {done ? '✓ ' : ''}
+                    {t.codeSlot(i + 1)}
+                  </span>
+                  <span className="m30-mono text-xl font-black">{w.word}</span>
+                </>
+              ) : (
+                <>
+                  <span className="sr-only">{t.lockedCode(i + 1)}</span>
+                  <span aria-hidden="true" className="block text-xs">
+                    {t.codeSlot(i + 1)}
+                  </span>
+                  <span
+                    aria-hidden="true"
+                    className="m30-mono flex items-center justify-center gap-1.5 text-xl font-black"
+                  >
+                    <Lock className="size-4" />
+                    XXX
+                  </span>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_16rem]">
         <div className="m30-card p-2.5 sm:p-4">
-          <p className="mb-2 px-1 text-xs text-(--m-navy)/70">
-            Dotknij pierwszej, a potem ostatniej litery słowa. Słowa biegną
-            poziomo, pionowo albo po skosie.
-          </p>
+          <p className="mb-2 px-1 text-xs text-(--m-navy)/70">{t.gridHelp}</p>
           <div
             role="grid"
-            aria-label="Wykreślanka"
+            aria-label={t.gridLabel}
             aria-rowcount={size}
             aria-colcount={size}
             className="m30-grid mx-auto max-w-[34rem]"
@@ -177,8 +229,6 @@ export default function Luggage({
                   const color = foundColor.get(key);
                   const isStart = start?.[0] === r && start?.[1] === c;
                   const isFocus = focus[0] === r && focus[1] === c;
-                  const ex = allFound ? extractIndex.get(key) : undefined;
-                  const onRow = allFound && r === l.extractionRow;
                   return (
                     <div role="gridcell" key={key} className="contents">
                       <button
@@ -196,17 +246,13 @@ export default function Luggage({
                             ? true
                             : undefined
                         }
-                        data-row-lit={onRow || undefined}
-                        data-extract={
-                          ex !== undefined && onRow ? true : undefined
-                        }
+                        data-code={codeCells.has(key) || undefined}
                         style={
                           {
                             '--found': color,
-                            '--i': ex,
                           } as React.CSSProperties
                         }
-                        aria-label={`${letter}, rząd ${r + 1}, kolumna ${c + 1}${color ? ', znalezione' : ''}${isStart ? ', początek zaznaczenia' : ''}`}
+                        aria-label={`${t.cell(letter, r + 1, c + 1)}${color || codeCells.has(key) ? t.cellFound : ''}${isStart ? t.cellStart : ''}`}
                         aria-pressed={isStart}
                         onClick={() => {
                           setFocus([r, c]);
@@ -227,14 +273,15 @@ export default function Luggage({
             aria-live="polite"
             className="mt-3 min-h-5 px-1 text-sm font-semibold"
           >
-            {message}
+            {message(t)}
           </p>
         </div>
 
         <aside className="space-y-4">
           <div className="m30-card p-4">
             <h2 className="m30-kicker text-(--m-navy)/70">
-              Do znalezienia ({found.length}/{l.words.length})
+              {t.toFind} ({l.words.filter((w) => found.includes(w.word)).length}
+              /{l.words.length})
             </h2>
             <ul className="mt-3 grid grid-cols-1 gap-x-3 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-1">
               {l.words.map((w, i) => {
@@ -263,7 +310,7 @@ export default function Luggage({
                     </span>
                     <span className="truncate text-xs text-(--m-navy)/60">
                       {w.label}
-                      {done && <span className="sr-only">, znalezione</span>}
+                      {done && <span className="sr-only">{t.cellFound}</span>}
                     </span>
                   </li>
                 );
@@ -277,7 +324,7 @@ export default function Luggage({
                 htmlFor="m30-typed"
                 className="block text-sm font-semibold"
               >
-                Wolisz wpisać? Wpisz znalezione słowo
+                {t.typeInstead}
               </label>
               <div className="flex gap-2">
                 <input
@@ -298,9 +345,7 @@ export default function Luggage({
                 onClick={hint}
                 className="pt-1 text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
               >
-                {hintsUsed
-                  ? 'Jeszcze jedna podpowiedź'
-                  : 'Potrzebujesz podpowiedzi?'}
+                {hintsUsed ? t.nextHint : t.firstHint}
               </button>
             </form>
           )}
@@ -309,12 +354,12 @@ export default function Luggage({
 
       {allFound && (
         <div className="m30-card m30-fade-in space-y-5 p-5 text-center">
-          <p className="font-semibold">{l.extractionText}</p>
+          <p className="font-semibold">{l.doneText}</p>
           <ul
             className="flex flex-wrap justify-center gap-2"
-            aria-label="Przywieszki bagażowe"
+            aria-label={t.codesLabel}
           >
-            {l.codes.map((code, i) => (
+            {l.codeWords.map(({ word: code }, i) => (
               <li
                 key={code}
                 className="m30-tag"

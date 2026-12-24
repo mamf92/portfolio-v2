@@ -2,8 +2,16 @@ import { useCallback, useEffect, useState } from 'react';
 import payload from './mission.enc.json';
 import { decryptJson } from './crypto';
 import Mission from './Mission';
-import { forgetPassphrase, loadPassphrase, savePassphrase } from './state';
-import type { EncryptedPayload, MissionContent } from './types';
+import LangButton from './components/LangButton';
+import {
+  forgetPassphrase,
+  loadLang,
+  loadPassphrase,
+  saveLang,
+  savePassphrase,
+} from './state';
+import { UI, UiContext, type Lang } from './ui';
+import type { EncryptedPayload, MissionBundle } from './types';
 import './magda.css';
 
 type Status = 'locked' | 'checking' | 'open';
@@ -24,9 +32,9 @@ function takeHashPassphrase(): string | null {
  * The birthday mission page. Everything personal is encrypted; this shell
  * asks for the check-in code, decrypts it in the browser and starts the game.
  */
-async function attempt(passphrase: string): Promise<MissionContent | null> {
+async function attempt(passphrase: string): Promise<MissionBundle | null> {
   try {
-    return await decryptJson<MissionContent>(
+    return await decryptJson<MissionBundle>(
       payload as EncryptedPayload,
       passphrase
     );
@@ -40,18 +48,28 @@ export default function MagdaPage() {
     const fromHash = takeHashPassphrase();
     return { fromHash, passphrase: fromHash ?? loadPassphrase() };
   });
-  const [content, setContent] = useState<MissionContent | null>(null);
+  const [bundle, setBundle] = useState<MissionBundle | null>(null);
   const [status, setStatus] = useState<Status>(
     initial.passphrase ? 'checking' : 'locked'
   );
+  // Opening from the QR code or a saved code: no form to flash past.
+  const [opening, setOpening] = useState(Boolean(initial.passphrase));
   const [code, setCode] = useState('');
   const [error, setError] = useState(false);
 
+  const [lang, setLang] = useState<Lang>(loadLang);
+  const t = UI[lang];
+  const toggleLang = () => {
+    const next = lang === 'pl' ? 'en' : 'pl';
+    saveLang(next);
+    setLang(next);
+  };
+
   const finish = useCallback(
-    (passphrase: string, data: MissionContent | null) => {
+    (passphrase: string, data: MissionBundle | null) => {
       if (data) {
         savePassphrase(passphrase);
-        setContent(data);
+        setBundle(data);
         setStatus('open');
         setError(false);
       } else {
@@ -80,6 +98,7 @@ export default function MagdaPage() {
     const { passphrase, fromHash } = initial;
     if (!passphrase) return;
     void attempt(passphrase).then((data) => {
+      setOpening(false);
       if (data) finish(passphrase, data);
       else {
         // A stale saved code is dropped quietly; a wrong QR code shows why.
@@ -90,73 +109,94 @@ export default function MagdaPage() {
     });
   }, [initial, finish]);
 
-  if (status === 'open' && content) {
+  if (status === 'open' && bundle) {
     return (
-      <Mission
-        content={content}
-        onLock={() => {
-          forgetPassphrase();
-          setContent(null);
-          setCode('');
-          setStatus('locked');
-        }}
-      />
+      <UiContext value={t}>
+        <div lang={lang}>
+          <Mission
+            content={{ ...bundle[lang], photo: bundle.photo }}
+            onToggleLang={toggleLang}
+            onLock={() => {
+              forgetPassphrase();
+              setBundle(null);
+              setCode('');
+              setStatus('locked');
+            }}
+          />
+        </div>
+      </UiContext>
     );
   }
 
   return (
-    <div className="m30 m30-dark flex items-center justify-center px-5">
-      <main className="w-full max-w-sm py-16 text-center">
-        <p className="m30-kicker text-(--m-gold)">✈ Odprawa</p>
-        <h1 className="mt-3 text-5xl font-black text-(--m-cream)">Misja 30</h1>
-        <form
-          className="mt-10 space-y-3 text-left"
-          onSubmit={async (e) => {
-            e.preventDefault();
-            if (!code.trim()) return;
-            setStatus('checking');
-            finish(code, await attempt(code));
-          }}
-        >
-          <label
-            htmlFor="m30-code"
-            className="block text-sm font-semibold text-(--m-cream)"
-          >
-            Kod odprawy
-          </label>
-          <input
-            id="m30-code"
-            className="m30-input m30-mono"
-            value={code}
-            onChange={(e) => {
-              setCode(e.target.value);
-              setError(false);
-            }}
-            autoComplete="off"
-            autoCapitalize="none"
-            spellCheck={false}
-            aria-invalid={error || undefined}
-            aria-describedby="m30-code-status"
-          />
-          <button
-            type="submit"
-            className="m30-btn w-full"
-            disabled={status === 'checking'}
-          >
-            {status === 'checking' ? 'Sprawdzam bilet…' : 'Rozpocznij odprawę'}
-          </button>
-          <p
-            id="m30-code-status"
-            role="status"
-            className="min-h-5 text-center text-sm font-semibold text-(--m-coral)"
-          >
-            {error ? 'Ten kod nie pasuje. Spróbuj jeszcze raz.' : ''}
-          </p>
-        </form>
-        <p className="mt-8 text-xs text-(--m-cream)/55">
-          Kod znajdziesz na swoim zaproszeniu.
-        </p>
-      </main>
-    </div>
+    <UiContext value={t}>
+      <div
+        lang={lang}
+        className="m30 m30-dark relative flex items-center justify-center px-5"
+      >
+        <div className="absolute top-4 right-4">
+          <LangButton onToggle={toggleLang} dark />
+        </div>
+        <main className="w-full max-w-sm py-16 text-center">
+          <p className="m30-kicker text-(--m-gold)">✈ {t.checkIn}</p>
+          <h1 className="mt-3 text-5xl font-black text-(--m-cream)">
+            {t.mission}
+          </h1>
+          {opening ? (
+            <p role="status" className="mt-10 text-(--m-cream)">
+              {t.codeChecking}
+            </p>
+          ) : (
+            <>
+              <form
+                className="mt-10 space-y-3 text-left"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  if (!code.trim()) return;
+                  setStatus('checking');
+                  finish(code, await attempt(code));
+                }}
+              >
+                <label
+                  htmlFor="m30-code"
+                  className="block text-sm font-semibold text-(--m-cream)"
+                >
+                  {t.codeLabel}
+                </label>
+                <input
+                  id="m30-code"
+                  className="m30-input m30-mono"
+                  value={code}
+                  onChange={(e) => {
+                    setCode(e.target.value);
+                    setError(false);
+                  }}
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  spellCheck={false}
+                  aria-invalid={error || undefined}
+                  aria-describedby="m30-code-status"
+                />
+                <button
+                  type="submit"
+                  className="m30-btn w-full"
+                  disabled={status === 'checking'}
+                >
+                  {status === 'checking' ? t.codeChecking : t.codeSubmit}
+                </button>
+                <p
+                  id="m30-code-status"
+                  role="status"
+                  className="min-h-5 text-center text-sm font-semibold text-(--m-coral)"
+                >
+                  {error ? t.codeWrong : ''}
+                </p>
+              </form>
+              <p className="mt-8 text-xs text-(--m-cream)/55">{t.codeHelp}</p>
+            </>
+          )}
+        </main>
+      </div>
+    </UiContext>
   );
 }

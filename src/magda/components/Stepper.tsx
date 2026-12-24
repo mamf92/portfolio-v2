@@ -1,13 +1,6 @@
 import { STEPS, stepIndex, type Step } from '../state';
 
-const LABELS: Record<Step, string> = {
-  welcome: 'Start',
-  verification: 'Tożsamość',
-  luggage: 'Bagaż',
-  departures: 'Odloty',
-  choice: 'Wybór',
-  reveal: 'Bilet',
-};
+import { useUi } from '../ui';
 
 interface Props {
   view: Step;
@@ -16,9 +9,10 @@ interface Props {
 }
 
 export default function Stepper({ view, reached, onView }: Props) {
+  const t = useUi();
   const steps = STEPS.filter((s) => s !== 'welcome');
   return (
-    <nav aria-label="Etapy odprawy">
+    <nav aria-label={t.stepsLabel}>
       <ol className="flex items-center gap-1">
         {steps.map((step, i) => {
           const unlocked = stepIndex(step) <= stepIndex(reached);
@@ -31,7 +25,7 @@ export default function Stepper({ view, reached, onView }: Props) {
                 disabled={!unlocked}
                 onClick={() => onView(step)}
                 aria-current={current ? 'step' : undefined}
-                aria-label={`${i + 1}. ${LABELS[step]}${done ? ', ukończone' : ''}`}
+                aria-label={`${i + 1}. ${t.steps[step]}${done ? t.stepDone : ''}`}
                 className={`flex h-9 w-full min-w-0 items-center justify-center rounded-full px-1 text-[0.7rem] font-bold tracking-wide uppercase transition ${
                   current
                     ? 'bg-(--m-coral) text-white'
@@ -46,7 +40,7 @@ export default function Stepper({ view, reached, onView }: Props) {
                   <span className="sm:hidden">{done ? '✓' : i + 1}</span>
                   <span className="hidden sm:inline">
                     {done ? '✓ ' : ''}
-                    {LABELS[step]}
+                    {t.steps[step]}
                   </span>
                 </span>
               </button>
