@@ -1,42 +1,19 @@
-import { fireEvent, render, screen, act } from '@testing-library/react';
-import { afterEach, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { expect, it } from 'vitest';
 import Illustration from './Illustration';
 
-afterEach(() => {
-  vi.useRealTimers();
-  vi.unstubAllGlobals();
-});
-
-function mount(reducedMotion = false) {
-  vi.useFakeTimers();
-  vi.stubGlobal('matchMedia', () => ({ matches: reducedMotion }));
-  render(<Illustration id="gaudi" city="Example" className="w-full" />);
-  const button = screen.getByRole('button', { name: /Example/ });
-  fireEvent.load(button.querySelectorAll('img')[1]);
-  return button;
-}
-
-it('previews the photo once and returns to the illustration', () => {
-  const button = mount();
-  act(() => vi.advanceTimersByTime(1500));
-  expect(button).toHaveAttribute('aria-pressed', 'true');
-  act(() => vi.advanceTimersByTime(1500));
-  expect(button).toHaveAttribute('aria-pressed', 'false');
-});
-
-it('leaves the visitor in control after a tap during the preview', () => {
-  const button = mount();
-  act(() => vi.advanceTimersByTime(1500));
-  fireEvent.click(button);
-  fireEvent.click(button);
-  act(() => vi.runAllTimers());
-  expect(button).toHaveAttribute('aria-pressed', 'true');
-});
-
-it('skips the automatic flip with reduced motion but still allows taps', () => {
-  const button = mount(true);
-  act(() => vi.advanceTimersByTime(1500));
-  expect(button).toHaveAttribute('aria-pressed', 'false');
-  fireEvent.click(button);
-  expect(button).toHaveAttribute('aria-pressed', 'true');
-});
+it.each(['gaudi', 'adriatic', 'rivers'] as const)(
+  'shows the photo first and flips %s only on request',
+  (id) => {
+    render(<Illustration id={id} city="Example" className="w-full" />);
+    const button = screen.getByRole('button', { name: 'Ilustracja · Example' });
+    expect(button).toHaveAttribute('data-flipped', 'false');
+    if (id !== 'gaudi') expect(screen.getByText(/CC BY-SA/)).toBeVisible();
+    fireEvent.click(button);
+    expect(button).toHaveAccessibleName('Zdjęcie · Example');
+    expect(button).toHaveAttribute('data-flipped', 'true');
+    expect(screen.queryByText(/CC BY-SA/)).toBeNull();
+    fireEvent.click(button);
+    expect(button).toHaveAttribute('data-flipped', 'false');
+  }
+);

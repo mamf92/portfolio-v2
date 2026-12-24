@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { RotateCw } from 'lucide-react';
 import type { IllustrationId } from '../types';
 import { useUi } from '../ui';
@@ -41,24 +41,7 @@ export default function Illustration({ id, className, city }: Props) {
   const { front, back, credit } = cards[id];
   const t = useUi();
   const [flipped, setFlipped] = useState(false);
-  const [ready, setReady] = useState(false);
-  const [touched, setTouched] = useState(false);
-
-  useEffect(() => {
-    if (
-      !ready ||
-      touched ||
-      id !== 'gaudi' ||
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    )
-      return;
-    const show = window.setTimeout(() => setFlipped(true), 850);
-    const hide = window.setTimeout(() => setFlipped(false), 2600);
-    return () => {
-      window.clearTimeout(show);
-      window.clearTimeout(hide);
-    };
-  }, [ready, touched, id]);
+  const action = flipped ? t.showPhoto : t.showArt;
 
   if (!city)
     return (
@@ -74,24 +57,21 @@ export default function Illustration({ id, className, city }: Props) {
       <button
         type="button"
         className="m30-flip"
-        aria-label={t.ticketPhoto(city)}
-        aria-pressed={flipped}
-        onClick={() => {
-          setTouched(true);
-          setFlipped((value) => !value);
-        }}
+        data-flipped={flipped}
+        aria-label={`${action} · ${city}`}
+        onClick={() => setFlipped((value) => !value)}
       >
         <span className="m30-faces">
+          <img src={back} alt="" />
           <img src={front} alt="" />
-          <img src={back} alt="" onLoad={() => setReady(true)} />
         </span>
-        <RotateCw
-          aria-hidden="true"
-          className="absolute right-3 bottom-3 size-8 rounded-full bg-(--m-navy)/85 p-1.5 text-white"
-        />
+        <span className="m30-flip-action">
+          <RotateCw aria-hidden="true" size={15} />
+          {action}
+        </span>
       </button>
-      {flipped && credit && (
-        <span className="absolute bottom-3 left-3 rounded bg-(--m-navy)/90 px-2 py-1 text-[11px] text-white">
+      {!flipped && credit && (
+        <span className="m30-credit">
           <a
             href={`https://commons.wikimedia.org/wiki/File:${credit.file}`}
             target="_blank"

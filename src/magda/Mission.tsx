@@ -19,16 +19,6 @@ import type { MissionContent } from './types';
 import { useGround } from './useGround';
 import { useUi } from './ui';
 
-/** Page colour per step, matching the .m30-<step> classes in magda.css. */
-const GROUNDS: Record<Step, string> = {
-  welcome: '#0b1a3a',
-  verification: '#1a49c4',
-  luggage: '#ff7a45',
-  departures: '#86c5ff',
-  choice: '#1a49c4',
-  reveal: '#0b1a3a',
-};
-
 interface Props {
   content: MissionContent;
   onLock: () => void;
@@ -83,7 +73,7 @@ export default function Mission({ content, onLock, onToggleLang }: Props) {
     mainRef.current?.focus({ preventScroll: true });
   }, [state.view]);
 
-  useGround(GROUNDS[state.view]);
+  useGround(state.view);
 
   const go = (step: Step) => dispatch({ type: 'view', step });
   const next = () => go(STEPS[stepIndex(state.view) + 1]);
@@ -91,12 +81,12 @@ export default function Mission({ content, onLock, onToggleLang }: Props) {
 
   return (
     <div className={`m30 m30-${state.view}`}>
-      <div className="mx-auto flex min-h-dvh max-w-5xl flex-col px-4 pt-4 pb-10 sm:px-6">
-        <div className="m30-no-print flex items-center justify-between gap-3 pb-4">
+      <div className="m30-shell mx-auto flex min-h-dvh flex-col px-4 pt-3 pb-10 sm:px-6">
+        <div className="m30-top m30-no-print flex flex-wrap items-center justify-between gap-2 pb-3">
           <button
             type="button"
             onClick={() => go('welcome')}
-            className="m30-mono min-h-11 text-xs font-bold"
+            className="m30-mono min-h-11 text-xs font-bold uppercase"
           >
             {content.flightNo} · {content.passenger}
           </button>

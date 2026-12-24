@@ -11,7 +11,7 @@ interface Props {
 /** Progress as stops on a flight route. The plane is where you are now. */
 export default function Stepper({ view, reached, onView }: Props) {
   const t = useUi();
-  const steps = STEPS.filter((s) => s !== 'welcome');
+  const steps = STEPS.filter((s) => s !== 'welcome' && s !== 'reveal');
   return (
     <nav aria-label={t.stepsLabel}>
       <ol className="m30-stops flex justify-between">
@@ -41,9 +41,7 @@ export default function Stepper({ view, reached, onView }: Props) {
                     done && <Check className="size-4" strokeWidth={3.5} />
                   )}
                 </span>
-                <span className="hidden text-sm font-bold sm:block">
-                  {t.steps[step]}
-                </span>
+                <span className="m30-stop-label">{t.steps[step]}</span>
               </button>
             </li>
           );

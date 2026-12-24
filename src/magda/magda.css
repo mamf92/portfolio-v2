@@ -1,193 +1,337 @@
-/* The /magda page: boutique travel magazine meets airport departure board. */
-
+/* First Light. The same ground also colours the browser chrome via useGround. */
 .m30 {
-  --m-navy: #0b1a3a;
-  --m-ink: #071228;
+  --m-navy: #102c38;
+  --m-paper: #f7f5ef;
   --m-white: #fff;
-  --m-blue: #1a49c4;
-  --m-sky: #86c5ff;
-  --m-tint: #dcebff;
-  --m-orange: #ff7a45;
-  --m-orange-light: #ff9468;
-  --m-coral-dark: #c2401a;
-  --m-gold: #ffc24b;
-  --m-line: rgb(11 26 58 / 0.3);
-  /* Flat page colour. Ticket holes are punched in this. */
-  --m-ground: var(--m-navy);
-  --m-sans: 'Helvetica Neue', Helvetica, Arial, system-ui, sans-serif;
-  --m-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-
+  --m-blue: #145664;
+  --m-sky: #dbe9e9;
+  --m-tint: #e7f1f1;
+  --m-orange: #d9432e;
+  --m-coral-dark: #b63524;
+  --m-gold: #ffcf80;
+  --m-line: rgb(16 44 56 / 0.24);
+  --m-ground: var(--m-paper);
+  --m-serif: 'Fraunces Variable', Georgia, serif;
+  --m-mono: 'IBM Plex Mono', monospace;
   min-height: 100dvh;
   overflow-x: clip;
   background: var(--m-ground);
-  color: #fff;
-  font-family: var(--m-sans);
+  color: var(--m-navy);
+  font-family: 'DM Sans Variable', Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
-
 .m30 h1,
 .m30 h2,
-.m30 h3 {
-  font-family: var(--m-sans);
-  letter-spacing: -0.02em;
+.m30-question,
+.m30-city,
+.m30-wish {
+  font-family: var(--m-serif);
+  font-weight: 650;
+  letter-spacing: -0.045em;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 }
-
+.m30 h1 {
+  font-size: clamp(2rem, 9.5vw, 4rem);
+  line-height: 1.04;
+}
+.m30 button:enabled {
+  cursor: pointer;
+}
 .m30 :focus-visible {
-  outline: 3px solid #fff;
+  outline: 3px solid white;
   outline-offset: 0;
   box-shadow: 0 0 0 6px var(--m-navy);
 }
-
-/* One colour per step, from night to daylight and back for the reveal */
-.m30-verification,
-.m30-choice {
-  --m-ground: var(--m-blue);
+.m30-shell {
+  width: 100%;
+  max-width: 66rem;
+}
+.m30-verification .m30-shell,
+.m30-welcome .m30-shell {
+  max-width: 45rem;
+}
+.m30-top {
+  margin-bottom: 1.2rem;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
 }
 .m30-luggage {
-  --m-ground: var(--m-orange);
-  color: var(--m-navy);
-}
-.m30-departures {
   --m-ground: var(--m-sky);
-  color: var(--m-navy);
+}
+.m30-reveal {
+  --m-ground: #913327;
+  color: white;
+  background: linear-gradient(
+    #913327,
+    #b04132 12rem,
+    #e59559 31rem,
+    var(--m-navy) 54rem
+  );
 }
 .m30-welcome,
-.m30-reveal {
-  background: radial-gradient(120% 60rem at 50% 0, #1d3a7c, var(--m-navy))
-    var(--m-navy);
+.m30-lock {
+  --m-ground: #032329;
+  color: var(--m-paper);
 }
 .m30-lock {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  position: relative;
+  padding: 5rem 1.4rem 2rem;
+  isolation: isolate;
+}
+.m30-lock::before,
+.m30-cover::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
   background:
-    radial-gradient(
-      90% 34% at 50% 108%,
-      var(--m-gold),
-      var(--m-orange) 45%,
-      transparent
+    linear-gradient(
+      var(--m-ground),
+      transparent 14% 43%,
+      rgb(3 35 41 / 0.77) 65%,
+      var(--m-ground) 94%
     ),
-    linear-gradient(var(--m-navy) 35%, var(--m-blue));
+    url('./window.webp') center 53% / cover no-repeat;
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black 10% 90%,
+    transparent
+  );
+}
+.m30-lock::before {
+  max-width: 44rem;
+  margin: auto;
+  bottom: min(16dvh, 10rem);
+  height: min(78dvh, 42rem);
+  background-position: center 55%;
+}
+.m30-checkin {
+  width: min(100%, 24rem);
+  padding-top: clamp(9rem, 33dvh, 20rem);
+}
+.m30-checkin h1,
+.m30-cover h1 {
+  font-size: clamp(2.6rem, 12vw, 4.6rem);
+}
+.m30-checkin .m30-kicker {
+  width: fit-content;
+  padding: 0.25rem 0.55rem;
+  background: var(--m-ground);
+  border-left: 3px solid var(--m-gold);
+}
+.m30-checkin h1 {
+  text-shadow: 0 2px 18px #032329;
+}
+.m30-checkin .m30-btn {
+  background: var(--m-paper);
+  color: var(--m-navy);
+}
+.m30-checkin .m30-btn:hover {
+  background: var(--m-gold);
+}
+.m30-card:has(button[aria-pressed='true']) {
+  outline: 3px solid var(--m-coral-dark);
+}
+.m30-card > button:focus-visible {
+  outline: 3px solid var(--m-coral-dark);
+  outline-offset: -4px;
+}
+.m30 .m30-headline {
+  font-size: clamp(1.7rem, 8.7vw, 4.2rem);
+}
+.m30-headline em {
+  color: #ffe0a2;
 }
 
-.m30-mono {
-  font-family: var(--m-mono);
-  letter-spacing: 0.08em;
+.m30-intro {
+  display: grid;
+  gap: 1.4rem;
 }
-
+.m30-cover {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: end;
+  min-height: clamp(18rem, 46dvh, 28rem);
+  padding-bottom: 1rem;
+}
+.m30-cover::before {
+  inset: -1rem -1rem 0;
+  background-image:
+    linear-gradient(transparent 28%, rgb(3 35 41 / 0.65) 65%, var(--m-ground)),
+    url('./window.webp');
+  background-position: center 56%;
+}
+.m30-itinerary li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid #ffffff36;
+  font-weight: 600;
+}
+.m30-itinerary svg {
+  color: var(--m-gold);
+  flex-shrink: 0;
+}
+.m30-mono,
 .m30-kicker {
   font-family: var(--m-mono);
+  font-weight: 600;
+  letter-spacing: 0.045em;
+}
+.m30-kicker {
   font-size: 0.72rem;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.13em;
   text-transform: uppercase;
 }
-
-/* Route stepper */
+.m30-step-count {
+  margin-bottom: 0.5rem;
+  font: 600 0.75rem var(--m-mono);
+  letter-spacing: 0.1em;
+  color: var(--m-coral-dark);
+  text-transform: uppercase;
+}
 .m30-stops {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
   position: relative;
 }
 .m30-stops::before {
   content: '';
   position: absolute;
-  inset: 21px 22px auto;
-  border-top: 3px dotted currentColor;
-}
-@media (min-width: 640px) {
-  .m30-stops::before {
-    inset-inline: 3.5rem;
-  }
+  inset: 21px 12.5% auto;
+  border-top: 1px solid var(--m-line);
 }
 .m30-stop {
   position: relative;
   display: grid;
   justify-items: center;
-  min-width: 44px;
-}
-@media (min-width: 640px) {
-  .m30-stop {
-    width: 7rem;
-  }
+  width: 100%;
+  gap: 0.25rem;
 }
 .m30-stop-dot {
   display: grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
-  margin: 8px;
-  border: 3px solid currentColor;
+  width: 22px;
+  height: 22px;
+  margin: 11px;
+  border: 1.5px solid currentColor;
   border-radius: 50%;
   background: var(--m-ground);
 }
 .m30-stop-dot[data-state='current'] {
-  width: 44px;
-  height: 44px;
-  margin: 0;
+  width: 40px;
+  height: 40px;
+  margin: 2px;
+  background: var(--m-coral-dark);
+  color: white;
   border: 0;
-  background: var(--m-stop, var(--m-orange));
-  color: var(--m-stop-ink, var(--m-navy));
 }
-.m30-luggage {
-  --m-stop: var(--m-navy);
-  --m-stop-ink: #fff;
+.m30-stop-label {
+  font-size: clamp(0.65rem, 2.9vw, 0.86rem);
+  font-weight: 700;
 }
-
 .m30-card {
-  background: #fff;
+  background: #fffefa;
   color: var(--m-navy);
-  border-radius: 14px;
+  border-radius: 12px;
+  box-shadow:
+    0 0 0 1px #102c3824,
+    0 6px 20px #102c3809;
 }
-
 .m30-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 48px;
-  padding: 0 1.4rem;
-  border-radius: 10px;
-  font-weight: 800;
-  letter-spacing: 0.01em;
-  background: var(--m-orange);
-  color: var(--m-navy);
+  min-height: 50px;
+  padding: 0.65rem 1.3rem;
+  border-radius: 8px;
+  font-weight: 750;
+  background: var(--m-coral-dark);
+  color: white;
   transition:
-    transform 150ms ease,
-    background 150ms ease;
+    background 0.15s,
+    transform 0.15s;
 }
 .m30-btn:hover {
-  background: var(--m-orange-light);
+  background: #94291a;
 }
 .m30-btn:active {
   transform: scale(0.98);
 }
 .m30-btn:disabled {
-  opacity: 0.5;
+  opacity: 0.65;
 }
 .m30-btn-ghost {
-  background: transparent;
-  color: inherit;
-  box-shadow: inset 0 0 0 1.5px currentColor;
+  background: var(--m-navy);
+  color: white;
+  box-shadow: inset 0 0 0 1px #ffffff80;
 }
 .m30-btn-ghost:hover {
-  background: rgb(255 255 255 / 0.08);
+  background: #214853;
 }
-
 .m30-input {
   width: 100%;
   min-width: 0;
-  min-height: 48px;
-  padding: 0 1rem;
-  border-radius: 10px;
-  border: 2px solid var(--m-line);
-  background: #fff;
+  min-height: 50px;
+  padding: 0 0.9rem;
+  border-radius: 7px;
+  border: 1px solid #748587;
+  background: white;
   color: var(--m-navy);
-  font-size: 16px; /* stops iOS zooming in */
+  font-size: 16px;
 }
 .m30-input:focus {
   border-color: var(--m-blue);
-  outline: none;
-  box-shadow: 0 0 0 3px rgb(26 73 196 / 0.25);
+  outline: 2px solid var(--m-blue);
+  outline-offset: 1px;
 }
-
+.m30-input[aria-invalid='true'] {
+  border: 2px solid var(--m-coral-dark);
+}
+.m30-luggage-slot {
+  border-radius: 5px;
+  box-shadow: 0 2px 4px #102c381f;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 10px 100%, 0 50%);
+}
+.m30-flip-action,
+.m30-credit {
+  position: absolute;
+  background: #092733ed;
+  color: white;
+  border-radius: 5px;
+  font-weight: 600;
+}
+.m30-flip-action {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  bottom: 0.65rem;
+  right: 0.65rem;
+  padding: 0.45rem 0.6rem;
+  font-size: 0.8rem;
+}
+.m30-credit {
+  top: 0.75rem;
+  right: 0.75rem;
+  padding: 0.25rem 0.4rem;
+  font-size: 0.65rem;
+  max-width: 52%;
+  text-align: right;
+}
+.m30-credit a {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
 /* Departure board */
 .m30-board {
-  background: #0a1222;
+  background: #081e28;
   border-radius: 16px;
   box-shadow:
     inset 0 0 0 1px rgb(255 255 255 / 0.06),
@@ -200,7 +344,7 @@
   height: 1.5em;
   margin-right: 2px;
   border-radius: 3px;
-  background: linear-gradient(#1b2640 0 49%, #0d1628 51% 100%);
+  background: linear-gradient(#1b3d48 0 49%, #122f3a 51% 100%);
   color: #f5e6bf;
   font-family: var(--m-mono);
   font-weight: 700;
@@ -215,15 +359,6 @@
   height: 1px;
   background: rgb(0 0 0 / 0.6);
 }
-.m30-blink {
-  animation: m30-blink 1.8s ease-in-out infinite;
-}
-@keyframes m30-blink {
-  50% {
-    opacity: 0.35;
-  }
-}
-
 /* Ticket perforation */
 .m30-perf {
   position: relative;
@@ -297,7 +432,7 @@
   display: grid;
   place-items: center;
   border-radius: 6px;
-  background: linear-gradient(#24365f 0 49%, #1a294c 51%);
+  background: linear-gradient(#244954 0 49%, #173945 51%);
   font-family: var(--m-mono);
   font-weight: 700;
   font-size: clamp(0.8rem, 3.6vw, 1.15rem);
@@ -346,7 +481,7 @@
 /* Luggage tag */
 .m30-tag {
   position: relative;
-  background: var(--m-orange);
+  background: var(--m-gold);
   color: var(--m-navy);
   clip-path: polygon(14% 0, 100% 0, 100% 100%, 14% 100%, 0 50%);
   padding: 0.55rem 0.8rem 0.55rem 1.7rem;
@@ -389,36 +524,14 @@
   }
 }
 
-/* Sparkle text for the final reveal */
-.m30-sparkle {
-  background: linear-gradient(
-    100deg,
-    var(--m-gold) 0%,
-    #fff4d6 20%,
-    var(--m-gold) 40%,
-    var(--m-orange) 70%,
-    var(--m-gold) 100%
-  );
-  background-size: 250% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: m30-shimmer 3.5s linear infinite;
-}
-@keyframes m30-shimmer {
-  to {
-    background-position: -250% 0;
-  }
-}
-
 /* Check-in button shaped like a ticket */
 .m30-ticket-btn {
   --x: calc(100% - 5.5rem);
   display: flex;
   align-items: stretch;
   width: 100%;
-  max-width: 30rem;
-  min-height: 5rem;
+  margin-inline: auto;
+  min-height: 4rem;
   border-radius: 12px;
   background: #fff;
   color: var(--m-navy);
@@ -448,25 +561,21 @@
   width: 5.5rem;
   border-left: 2px dashed var(--m-navy);
   border-radius: 0 12px 12px 0;
-  background: var(--m-orange);
+  background: var(--m-gold);
 }
 
 /* Reveal: type poster, gift tags, race bib and sunrise */
 .m30-poster {
-  font-size: clamp(2.55rem, 13.2vw, 8.5rem);
+  font-size: clamp(2.2rem, 10.5vw, 7rem);
+  color: var(--m-gold);
   font-weight: 900;
   line-height: 0.95;
   text-align: center;
 }
-.m30-poster > span {
-  /* Room for descenders, which the gradient text would otherwise cut */
-  padding-bottom: 0.2em;
-  margin-bottom: -0.2em;
-}
 .m30-gift {
   --hole: radial-gradient(circle at 2rem 50%, transparent 0.55rem, #000 0.6rem);
   padding: 1.75rem 1.5rem 1.75rem 4rem;
-  background: var(--m-orange);
+  background: var(--m-gold);
   color: var(--m-navy);
   clip-path: polygon(
     2rem 0,
@@ -531,8 +640,8 @@
   overflow: hidden;
   background: linear-gradient(
     transparent,
-    var(--m-blue) 38%,
-    #c4567a 72%,
+    #345864 32%,
+    #c55d45 72%,
     var(--m-orange)
   );
 }
@@ -547,13 +656,13 @@
   margin: 6rem 50% 0;
   translate: -50%;
   border-radius: 50% 50% 0 0 / 95% 95% 0 0;
-  background: linear-gradient(var(--m-gold), var(--m-orange));
+  background: linear-gradient(#ffe8b0, #f8a35f);
   color: var(--m-navy);
   text-align: center;
 }
 
 .m30-pass {
-  animation: m30-pass 900ms cubic-bezier(0.2, 1, 0.3, 1) both;
+  animation: m30-pass 600ms cubic-bezier(0.2, 1, 0.3, 1) both;
 }
 @keyframes m30-pass {
   from {
@@ -566,15 +675,6 @@
   }
 }
 
-.m30-twinkle {
-  animation: m30-twinkle 2.4s ease-in-out infinite;
-}
-@keyframes m30-twinkle {
-  50% {
-    opacity: 0.25;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .m30 *,
   .m30 *::before,
@@ -583,9 +683,6 @@
     animation-iteration-count: 1 !important;
     animation-delay: 0ms !important;
     transition-duration: 1ms !important;
-  }
-  .m30-blink {
-    animation: none !important;
   }
 }
 
@@ -603,6 +700,8 @@
   }
   .m30-voucher {
     position: absolute;
+    animation: none;
+    transform: none;
     inset: 0 0 auto 0;
     color: #000 !important;
     background: #fff !important;
@@ -615,8 +714,12 @@
     box-shadow: none !important;
     border-color: #000 !important;
   }
-  .m30-voucher svg {
-    display: none;
+
+  .m30-reveal,
+  .m30-reveal .m30-shell {
+    background: white;
+    min-height: 0;
+    padding: 0;
   }
   .m30-no-print {
     display: none !important;
@@ -654,7 +757,7 @@
   -webkit-backface-visibility: hidden;
   backface-visibility: hidden;
 }
-.m30-flip[aria-pressed='true'] .m30-faces,
+.m30-flip[data-flipped='true'] .m30-faces,
 .m30-faces img:last-child {
   transform: rotateY(180deg);
 }
