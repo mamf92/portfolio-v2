@@ -393,7 +393,7 @@
   @page {
     margin: 12mm;
   }
-  body:has(.m30-voucher) * {
+  :where(body:has(.m30-voucher)) * {
     visibility: hidden;
   }
   .m30-voucher,
