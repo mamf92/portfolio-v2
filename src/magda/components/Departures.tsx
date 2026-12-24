@@ -127,6 +127,7 @@ function DepartureCard({
         <div className="m30-fade-in flex flex-1 flex-col">
           <Illustration
             id={dest.illustration}
+            city={dest.city}
             className="aspect-[16/10] w-full"
           />
           <div className="space-y-1 p-5">
