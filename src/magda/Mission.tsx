@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import LangButton from './components/LangButton';
 import Choice from './components/Choice';
 import Departures from './components/Departures';
 import Luggage from './components/Luggage';
@@ -15,18 +16,23 @@ import {
   type Step,
 } from './state';
 import type { MissionContent } from './types';
+import { useUi } from './ui';
 
 interface Props {
   content: MissionContent;
   onLock: () => void;
+  onToggleLang: () => void;
 }
 
-export default function Mission({ content, onLock }: Props) {
+export default function Mission({ content, onLock, onToggleLang }: Props) {
+  const t = useUi();
   const reducer = useMemo(
     () =>
       createReducer({
         questions: content.verification.questions.map((q) => q.id),
-        words: content.luggage.words.map((w) => w.word),
+        words: [...content.luggage.words, ...content.luggage.codeWords].map(
+          (w) => w.word
+        ),
         codes: content.destinations.map((d) => d.code),
       }),
     [content]
@@ -85,7 +91,7 @@ export default function Mission({ content, onLock }: Props) {
           {confirmReset ? (
             <span className="flex items-center gap-2 text-xs">
               <span className={dark ? 'text-(--m-cream)' : ''}>
-                Zacząć od nowa?
+                {t.restartConfirm}
               </span>
               <button
                 type="button"
@@ -95,31 +101,32 @@ export default function Mission({ content, onLock }: Props) {
                   setConfirmReset(false);
                 }}
               >
-                Tak
+                {t.yes}
               </button>
               <button
                 type="button"
                 className={`rounded-full px-3 py-1.5 font-bold ring-1 ${dark ? 'text-(--m-cream) ring-white/40' : 'ring-(--m-line)'}`}
                 onClick={() => setConfirmReset(false)}
               >
-                Nie
+                {t.no}
               </button>
             </span>
           ) : (
             <span className="flex items-center gap-3 text-xs">
+              <LangButton onToggle={onToggleLang} dark={dark} />
               <button
                 type="button"
                 onClick={() => setConfirmReset(true)}
                 className={`underline underline-offset-4 ${dark ? 'text-(--m-cream)/70' : 'text-(--m-navy)/60'}`}
               >
-                Zacznij od nowa
+                {t.restart}
               </button>
               <button
                 type="button"
                 onClick={onLock}
                 className={`underline underline-offset-4 ${dark ? 'text-(--m-cream)/70' : 'text-(--m-navy)/60'}`}
               >
-                Zablokuj
+                {t.lock}
               </button>
             </span>
           )}

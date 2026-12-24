@@ -33,6 +33,8 @@ export interface Destination {
   to: string;
   clue: string;
   cityAnswers: string[];
+  /** Personal question shown above the month picker. */
+  monthClue: string;
   /** 1 to 12. */
   month: number;
   hints: string[];
@@ -72,10 +74,11 @@ export interface MissionContent {
     title: string;
     intro: string;
     rows: string[];
-    extractionRow: number;
+    /** Found first. They open the lock on codeWords. */
     words: HiddenWord[];
-    codes: string[];
-    extractionText: string;
+    /** The airport codes, one per destination and in the same order. */
+    codeWords: HiddenWord[];
+    doneText: string;
     next: string;
   };
   departures: { title: string; intro: string; next: string };
@@ -101,7 +104,14 @@ export interface MissionContent {
     from: string;
     issued: string;
   };
-  /** Optional photo as a data: URL, added by the encrypt script. */
+  /** Photo as a data: URL, shared by both languages. */
+  photo?: string;
+}
+
+/** What the encrypted payload holds. */
+export interface MissionBundle {
+  pl: MissionContent;
+  en: MissionContent;
   photo?: string;
 }
 

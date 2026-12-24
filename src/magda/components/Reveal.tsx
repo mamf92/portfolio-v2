@@ -1,4 +1,5 @@
 import type { Destination, MissionContent } from '../types';
+import { useUi } from '../ui';
 import Confetti from './Confetti';
 import Illustration from './Illustration';
 
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function Reveal({ content, dest, onChangeMind }: Props) {
+  const t = useUi();
   const r = content.reveal;
   const headline = r.headline.replace('{to}', dest.to);
   return (
@@ -45,7 +47,7 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
           className="m30-btn"
           onClick={() => window.print()}
         >
-          Drukuj voucher
+          {t.print}
         </button>
         <a
           className="m30-btn m30-btn-ghost"
@@ -53,14 +55,14 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
           target="_blank"
           rel="noreferrer"
         >
-          Strona biegu ↗
+          {t.racePage} ↗
         </a>
         <button
           type="button"
           className="m30-btn m30-btn-ghost"
           onClick={onChangeMind}
         >
-          Zobacz inne kierunki
+          {t.otherDestinations}
         </button>
       </div>
     </section>
@@ -74,6 +76,7 @@ function BoardingPass({
   content: MissionContent;
   dest: Destination;
 }) {
+  const t = useUi();
   const v = content.voucher;
   const field = (label: string, value: string) => (
     <div>
@@ -84,7 +87,7 @@ function BoardingPass({
   return (
     <article
       className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-3xl bg-(--m-paper) text-(--m-navy) shadow-2xl"
-      aria-label="Karta pokładowa"
+      aria-label={t.boardingPass}
     >
       <div className="flex items-center justify-between bg-(--m-coral) px-5 py-3 text-white">
         <span className="m30-kicker text-[0.65rem]">{v.title}</span>
@@ -122,14 +125,14 @@ function BoardingPass({
           </div>
         </div>
         <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {field('Pasażer', content.passenger)}
-          {field('Data biegu', dest.dateLabel)}
-          {field('Bieg', dest.race.distance)}
-          {field('Miejsce', '30A')}
+          {field(t.passenger, content.passenger)}
+          {field(t.raceDate, dest.dateLabel)}
+          {field(t.race, dest.race.distance)}
+          {field(t.seat, '30A')}
         </div>
         <div>
           <p className="m30-kicker text-[0.58rem] text-(--m-navy)/55">
-            W prezencie
+            {t.gift}
           </p>
           <ul className="mt-1 space-y-1 text-sm">
             {v.inclusions.map((item) => (

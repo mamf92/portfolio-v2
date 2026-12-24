@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { MissionContent } from '../types';
+import { useUi } from '../ui';
 import Illustration from './Illustration';
 
 interface Props {
@@ -9,6 +10,7 @@ interface Props {
 }
 
 export default function Choice({ content, chosen, onChoose }: Props) {
+  const t = useUi();
   const c = content.choice;
   const [pending, setPending] = useState<string | null>(null);
   const pendingDest = content.destinations.find((d) => d.code === pending);
@@ -17,7 +19,7 @@ export default function Choice({ content, chosen, onChoose }: Props) {
     <section aria-labelledby="m30-choice" className="space-y-5">
       <header>
         <p className="m30-kicker text-(--m-coral-dark)">
-          Krok 4 z 4 · {c.title}
+          {t.stepOf(4)} · {c.title}
         </p>
         <h1
           id="m30-choice"

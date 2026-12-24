@@ -1,23 +1,9 @@
 import { useId, useState } from 'react';
 import { isMatch } from '../match';
 import type { Destination, MissionContent } from '../types';
+import { useUi } from '../ui';
 import Hint from './Hint';
 import Illustration from './Illustration';
-
-const MONTHS = [
-  'styczeń',
-  'luty',
-  'marzec',
-  'kwiecień',
-  'maj',
-  'czerwiec',
-  'lipiec',
-  'sierpień',
-  'wrzesień',
-  'październik',
-  'listopad',
-  'grudzień',
-];
 
 interface Props {
   content: MissionContent;
@@ -38,6 +24,7 @@ export default function Departures({
   onHint,
   onNext,
 }: Props) {
+  const t = useUi();
   const d = content.departures;
   const allDone = content.destinations.every(
     (dest) => progress[dest.code]?.city && progress[dest.code]?.month
@@ -45,7 +32,7 @@ export default function Departures({
   return (
     <section aria-labelledby="m30-departures" className="space-y-5">
       <header>
-        <p className="m30-kicker text-(--m-coral-dark)">Krok 3 z 4</p>
+        <p className="m30-kicker text-(--m-coral-dark)">{t.stepOf(3)}</p>
         <h1
           id="m30-departures"
           className="mt-1 text-3xl font-black sm:text-4xl"
@@ -80,6 +67,8 @@ export default function Departures({
   );
 }
 
+type Feedback = 'onlyCity' | 'onlyMonth' | 'neither' | null;
+
 interface CardProps {
   dest: Destination;
   city: boolean;
@@ -99,9 +88,10 @@ function DepartureCard({
   onMonth,
   onHint,
 }: CardProps) {
+  const t = useUi();
   const [cityGuess, setCityGuess] = useState('');
   const [monthGuess, setMonthGuess] = useState('');
-  const [feedback, setFeedback] = useState('');
+  const [feedback, setFeedback] = useState<Feedback>(null);
   const id = useId();
   const solved = city && month;
 
@@ -111,10 +101,10 @@ function DepartureCard({
     const monthOk = month || Number(monthGuess) === dest.month;
     if (cityOk && !city) onCity();
     if (monthOk && !month) onMonth();
-    if (cityOk && monthOk) setFeedback('');
-    else if (cityOk) setFeedback('Miasto się zgadza! Miesiąc jeszcze nie.');
-    else if (monthOk) setFeedback('Miesiąc się zgadza! Miasto jeszcze nie.');
-    else setFeedback('Jeszcze nie. Spróbuj ponownie albo weź podpowiedź.');
+    if (cityOk && monthOk) setFeedback(null);
+    else if (cityOk) setFeedback('onlyCity');
+    else if (monthOk) setFeedback('onlyMonth');
+    else setFeedback('neither');
   };
 
   const reveal = () => {
@@ -125,7 +115,7 @@ function DepartureCard({
   return (
     <article className="m30-card flex h-full flex-col overflow-hidden">
       <div className="relative bg-(--m-navy) px-5 pt-5 pb-6 text-(--m-cream)">
-        <p className="m30-kicker opacity-70">Przywieszka</p>
+        <p className="m30-kicker opacity-70">{t.tag}</p>
         <p className="m30-mono text-5xl font-black tracking-[0.12em]">
           {dest.code}
         </p>
@@ -155,7 +145,7 @@ function DepartureCard({
               rel="noreferrer"
               className="inline-block pt-2 text-sm font-semibold underline underline-offset-4"
             >
-              Oficjalna strona biegu ↗
+              {t.officialPage} ↗
             </a>
           </div>
         </div>
@@ -163,7 +153,7 @@ function DepartureCard({
         <form onSubmit={submit} className="flex-1 space-y-3 p-5">
           <div>
             <label htmlFor={`${id}-city`} className="text-sm font-semibold">
-              Miasto{' '}
+              {t.city}{' '}
               {city && (
                 <span className="text-(--m-coral-dark)">✓ {dest.city}</span>
               )}
@@ -176,43 +166,52 @@ function DepartureCard({
                 onChange={(e) => setCityGuess(e.target.value)}
                 autoComplete="off"
                 spellCheck={false}
-                placeholder="np. Paryż"
+                placeholder={t.cityPlaceholder}
               />
             )}
           </div>
           <div>
             <label htmlFor={`${id}-month`} className="text-sm font-semibold">
-              Miesiąc biegu{' '}
+              {t.month}{' '}
               {month && (
                 <span className="text-(--m-coral-dark)">
-                  ✓ {MONTHS[dest.month - 1]}
+                  ✓ {t.months[dest.month - 1]}
                 </span>
               )}
             </label>
             {!month && (
-              <select
-                id={`${id}-month`}
-                className="m30-input mt-1"
-                value={monthGuess}
-                onChange={(e) => setMonthGuess(e.target.value)}
-              >
-                <option value="">Wybierz miesiąc</option>
-                {MONTHS.map((m, i) => (
-                  <option key={m} value={i + 1}>
-                    {m}
-                  </option>
-                ))}
-              </select>
+              <>
+                <p
+                  id={`${id}-clue`}
+                  className="mt-1 text-sm text-(--m-navy)/80"
+                >
+                  {dest.monthClue}
+                </p>
+                <select
+                  id={`${id}-month`}
+                  aria-describedby={`${id}-clue`}
+                  className="m30-input mt-1"
+                  value={monthGuess}
+                  onChange={(e) => setMonthGuess(e.target.value)}
+                >
+                  <option value="">{t.pickMonth}</option>
+                  {t.months.map((m, i) => (
+                    <option key={m} value={i + 1}>
+                      {m}
+                    </option>
+                  ))}
+                </select>
+              </>
             )}
           </div>
           <button type="submit" className="m30-btn w-full">
-            Sprawdź
+            {t.check}
           </button>
           <p
             role="status"
             className="min-h-5 text-sm font-semibold text-(--m-coral-dark)"
           >
-            {feedback}
+            {feedback && t[feedback]}
           </p>
           <Hint
             hints={dest.hints}
