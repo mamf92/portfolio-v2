@@ -1,4 +1,4 @@
-/* Misja 30: boutique travel magazine meets airport departure board. */
+/* The /magda page: boutique travel magazine meets airport departure board. */
 
 .m30 {
   --m-navy: #0f1d36;
@@ -191,6 +191,19 @@
 .m30-dark .m30-perf::before,
 .m30-dark .m30-perf::after {
   background: var(--m-navy);
+}
+
+/* Boarding pass halves with real cut-outs where they meet */
+.m30-cut-bottom,
+.m30-cut-top {
+  --y: 100%;
+  mask:
+    radial-gradient(circle at 0 var(--y), transparent 12px, #000 12.5px),
+    radial-gradient(circle at 100% var(--y), transparent 12px, #000 12.5px);
+  mask-composite: intersect;
+}
+.m30-cut-top {
+  --y: 0%;
 }
 
 /* Passport stamp */

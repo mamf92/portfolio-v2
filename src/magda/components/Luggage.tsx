@@ -1,6 +1,5 @@
 import { Lock } from 'lucide-react';
 import { useMemo, useRef, useState } from 'react';
-import { normalizeAnswer } from '../match';
 import type { Cell, MissionContent } from '../types';
 import { useUi, type Ui } from '../ui';
 import { cellKey, cellsBetween, matchSelection } from '../wordsearch';
@@ -43,7 +42,6 @@ export default function Luggage({
   // Kept as a function so it follows the language button.
   const [message, setMessage] = useState<(ui: Ui) => string>(() => () => '');
   const say = (text: (ui: Ui) => string) => setMessage(() => text);
-  const [typed, setTyped] = useState('');
   const cellRefs = useRef(new Map<string, HTMLButtonElement>());
   const namesFound = l.words.every((w) => found.includes(w.word));
   const allFound =
@@ -132,22 +130,6 @@ export default function Luggage({
     if (moves[e.key]) {
       e.preventDefault();
       moveFocus(moves[e.key]);
-    }
-  };
-
-  const submitTyped = (e: React.FormEvent) => {
-    e.preventDefault();
-    const guess = normalizeAnswer(typed).replace(/ /g, '').toUpperCase();
-    const hit = [...l.words, ...(namesFound ? l.codeWords : [])].find(
-      (w) => w.word === guess
-    );
-    if (hit && !found.includes(hit.word)) {
-      find(hit.word);
-      setTyped('');
-    } else if (hit) {
-      say((ui) => ui.alreadyFound(hit.word));
-    } else {
-      say((ui) => ui.notInList);
     }
   };
 
@@ -275,6 +257,15 @@ export default function Luggage({
           >
             {message(t)}
           </p>
+          {!allFound && (
+            <button
+              type="button"
+              onClick={hint}
+              className="mt-1 min-h-10 px-1 text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
+            >
+              {hintsUsed ? t.nextHint : t.firstHint}
+            </button>
+          )}
         </div>
 
         <aside className="space-y-4">
@@ -283,7 +274,7 @@ export default function Luggage({
               {t.toFind} ({l.words.filter((w) => found.includes(w.word)).length}
               /{l.words.length})
             </h2>
-            <ul className="mt-3 grid grid-cols-1 gap-x-3 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-1">
+            <ul className="mt-3 grid grid-cols-2 gap-x-3 gap-y-1.5 sm:grid-cols-3 lg:grid-cols-1">
               {l.words.map((w, i) => {
                 const done = found.includes(w.word);
                 return (
@@ -308,47 +299,12 @@ export default function Luggage({
                     >
                       {w.word}
                     </span>
-                    <span className="truncate text-xs text-(--m-navy)/60">
-                      {w.label}
-                      {done && <span className="sr-only">{t.cellFound}</span>}
-                    </span>
+                    {done && <span className="sr-only">{t.cellFound}</span>}
                   </li>
                 );
               })}
             </ul>
           </div>
-
-          {!allFound && (
-            <form onSubmit={submitTyped} className="m30-card space-y-2 p-4">
-              <label
-                htmlFor="m30-typed"
-                className="block text-sm font-semibold"
-              >
-                {t.typeInstead}
-              </label>
-              <div className="flex gap-2">
-                <input
-                  id="m30-typed"
-                  className="m30-input"
-                  value={typed}
-                  onChange={(e) => setTyped(e.target.value)}
-                  autoComplete="off"
-                  autoCapitalize="characters"
-                  spellCheck={false}
-                />
-                <button type="submit" className="m30-btn shrink-0 px-4">
-                  OK
-                </button>
-              </div>
-              <button
-                type="button"
-                onClick={hint}
-                className="pt-1 text-sm font-semibold text-(--m-coral-dark) underline underline-offset-4"
-              >
-                {hintsUsed ? t.nextHint : t.firstHint}
-              </button>
-            </form>
-          )}
         </aside>
       </div>
 

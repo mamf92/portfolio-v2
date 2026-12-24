@@ -84,7 +84,7 @@ export default function MagdaPage() {
   // Page title and robots stay generic so nothing spoils the surprise.
   useEffect(() => {
     const previousTitle = document.title;
-    document.title = 'Misja 30';
+    document.title = 'Misja 29 + 1';
     const robots = document.querySelector('meta[name="robots"]');
     const previousRobots = robots?.getAttribute('content');
     robots?.setAttribute('content', 'noindex, nofollow');
@@ -139,7 +139,7 @@ export default function MagdaPage() {
         </div>
         <main className="w-full max-w-sm py-16 text-center">
           <p className="m30-kicker text-(--m-gold)">✈ {t.checkIn}</p>
-          <h1 className="mt-3 text-5xl font-black text-(--m-cream)">
+          <h1 className="mt-3 text-4xl font-black text-(--m-cream)">
             {t.mission}
           </h1>
           {opening ? (

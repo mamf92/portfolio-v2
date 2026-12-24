@@ -38,8 +38,8 @@ describe('word search', () => {
   // A tiny 4x4 grid: CAT across the top, COG down the left.
   const rows = ['CATQ', 'OXYZ', 'GKLM', 'WRST'];
   const words: HiddenWord[] = [
-    { word: 'CAT', label: '', start: [0, 0], end: [0, 2] },
-    { word: 'COG', label: '', start: [0, 0], end: [2, 0] },
+    { word: 'CAT', start: [0, 0], end: [0, 2] },
+    { word: 'COG', start: [0, 0], end: [2, 0] },
   ];
 
   it('reads straight lines and rejects crooked ones', () => {

@@ -19,7 +19,6 @@ export interface VerificationQuestion {
 
 export interface HiddenWord {
   word: string;
-  label: string;
   start: Cell;
   end: Cell;
 }
