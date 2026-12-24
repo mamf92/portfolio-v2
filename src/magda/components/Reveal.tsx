@@ -150,18 +150,21 @@ function BoardingPass({
             </div>
             <svg
               viewBox="0 0 120 30"
-              className="mb-4 h-6 flex-1"
+              className="mb-4 h-9 min-w-0 flex-1"
               aria-hidden="true"
             >
               <path
-                d="M4 24 Q60 -6 116 24"
+                d="M4 26 Q25 15 46 13 M74 13 Q95 15 116 26"
                 fill="none"
                 stroke="currentColor"
                 strokeWidth="1.5"
                 strokeDasharray="2 5"
                 strokeLinecap="round"
               />
-              <path d="M58 6 l8 3 -8 3 2 -3z" fill="currentColor" />
+              <path
+                d="M71 12c0-1-1.6-2-4-2h-4L56 1h-2.5l4 9-5 .6-2.5-3H48l1.5 4.4-1.5 4.4h2l2.5-3 5 .6-4 9H56l7-9h4c2.4 0 4-1 4-2Z"
+                fill="currentColor"
+              />
             </svg>
             <div className="text-right">
               <p className="m30-mono text-4xl font-black text-(--m-coral-dark) sm:text-5xl">
