@@ -32,10 +32,7 @@ export default function Choice({ content, chosen, onChoose }: Props) {
           const selected = (pending ?? chosen) === d.code;
           return (
             <li key={d.code}>
-              <button
-                type="button"
-                onClick={() => setPending(d.code)}
-                aria-pressed={selected}
+              <div
                 className={`m30-card group flex h-full w-full flex-col overflow-hidden text-left transition ${
                   selected
                     ? 'ring-4 ring-(--m-orange)'
@@ -45,14 +42,20 @@ export default function Choice({ content, chosen, onChoose }: Props) {
                 <div className="relative w-full">
                   <Illustration
                     id={d.illustration}
+                    city={d.city}
                     className="aspect-[4/3] w-full"
                   />
-                  <span className="m30-mono absolute top-3 left-3 rounded-md bg-(--m-navy)/85 px-2 py-1 text-sm font-bold text-(--m-white)">
+                  <span className="m30-mono pointer-events-none absolute top-3 left-3 rounded-md bg-(--m-navy)/85 px-2 py-1 text-sm font-bold text-(--m-white)">
                     {content.origin.code} → {d.code}
                   </span>
                 </div>
                 <div className="m30-perf w-full" aria-hidden="true" />
-                <div className="flex flex-1 items-end justify-between gap-3 p-5">
+                <button
+                  type="button"
+                  onClick={() => setPending(d.code)}
+                  aria-pressed={selected}
+                  className="flex flex-1 items-end justify-between gap-3 p-5 text-left"
+                >
                   <div>
                     <p className="text-4xl leading-none font-black tracking-tight">
                       {d.city}
@@ -69,8 +72,8 @@ export default function Choice({ content, chosen, onChoose }: Props) {
                   <p className="m30-mono shrink-0 text-right text-sm font-bold">
                     {d.dateLabel}
                   </p>
-                </div>
-              </button>
+                </button>
+              </div>
             </li>
           );
         })}

@@ -75,6 +75,8 @@ const pl = {
   codesLabel: 'Kody lotnisk',
   // Departures
   tag: 'Przywieszka',
+  ticketPhoto: (city: string) => 'Zdjęcie: ' + city,
+  cropped: 'kadr',
   city: 'Miasto',
   cityPlaceholder: 'np. Paryż',
   month: 'Miesiąc biegu',
@@ -173,6 +175,8 @@ const en: Ui = {
   codeSlot: (n) => `Destination ${n}`,
   codesLabel: 'Airport codes',
   tag: 'Luggage tag',
+  ticketPhoto: (city: string) => 'Photo: ' + city,
+  cropped: 'cropped',
   city: 'City',
   cityPlaceholder: 'e.g. Paris',
   month: 'Race month',
