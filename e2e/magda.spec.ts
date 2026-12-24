@@ -5,8 +5,10 @@ import { expect, test } from '@playwright/test';
 test.describe('birthday mission page', () => {
   test('shows a neutral lock screen', async ({ page }) => {
     await page.goto('/magda');
-    await expect(page.getByRole('heading', { name: 'Misja 30' })).toBeVisible();
-    await expect(page).toHaveTitle('Misja 30');
+    await expect(
+      page.getByRole('heading', { name: 'Misja 29 + 1' })
+    ).toBeVisible();
+    await expect(page).toHaveTitle('Misja 29 + 1');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute(
       'content',
       'noindex, nofollow'

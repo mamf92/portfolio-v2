@@ -86,71 +86,78 @@ function BoardingPass({
   );
   return (
     <article
-      className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-3xl bg-(--m-paper) text-(--m-navy) shadow-2xl"
+      className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-3xl text-(--m-navy) shadow-2xl"
       aria-label={t.boardingPass}
     >
-      <div className="flex items-center justify-between bg-(--m-coral) px-5 py-3 text-white">
-        <span className="m30-kicker text-[0.65rem]">{v.title}</span>
-        <span className="m30-mono text-sm font-bold">{content.flightNo}</span>
-      </div>
-      <Illustration id={dest.illustration} className="aspect-[16/6] w-full" />
-      <div className="space-y-5 p-5 sm:p-6">
-        <div className="flex items-end justify-between gap-2">
+      <div className="m30-cut-bottom bg-(--m-paper)">
+        <div className="flex items-center justify-between bg-(--m-coral) px-5 py-3 text-white">
+          <span className="m30-kicker text-[0.65rem]">{v.title}</span>
+          <span className="m30-mono text-sm font-bold">{content.flightNo}</span>
+        </div>
+        <Illustration id={dest.illustration} className="aspect-[16/6] w-full" />
+        <div className="space-y-5 p-5 sm:p-6">
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <p className="m30-mono text-4xl font-black sm:text-5xl">
+                {content.origin.code}
+              </p>
+              <p className="text-xs">{content.origin.city}</p>
+            </div>
+            <svg
+              viewBox="0 0 120 30"
+              className="mb-4 h-6 flex-1"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 24 Q60 -6 116 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.5"
+                strokeDasharray="2 5"
+                strokeLinecap="round"
+              />
+              <path d="M58 6 l8 3 -8 3 2 -3z" fill="currentColor" />
+            </svg>
+            <div className="text-right">
+              <p className="m30-mono text-4xl font-black text-(--m-coral-dark) sm:text-5xl">
+                {dest.code}
+              </p>
+              <p className="text-xs">{dest.city}</p>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
+            {field(t.passenger, content.passenger)}
+            {field(t.raceDate, dest.dateLabel)}
+            {field(t.race, dest.race.distance)}
+            {field(t.seat, '29+1')}
+          </div>
           <div>
-            <p className="m30-mono text-4xl font-black sm:text-5xl">
-              {content.origin.code}
+            <p className="m30-kicker text-[0.58rem] text-(--m-navy)/55">
+              {t.gift}
             </p>
-            <p className="text-xs">{content.origin.city}</p>
+            <ul className="mt-1 space-y-1 text-sm">
+              {v.inclusions.map((item) => (
+                <li key={item}>✓ {item}</li>
+              ))}
+              <li className="text-(--m-navy)/70">{dest.race.name}</li>
+            </ul>
           </div>
-          <svg
-            viewBox="0 0 120 30"
-            className="mb-4 h-6 flex-1"
-            aria-hidden="true"
-          >
-            <path
-              d="M4 24 Q60 -6 116 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeDasharray="2 5"
-              strokeLinecap="round"
-            />
-            <path d="M58 6 l8 3 -8 3 2 -3z" fill="currentColor" />
-          </svg>
-          <div className="text-right">
-            <p className="m30-mono text-4xl font-black text-(--m-coral-dark) sm:text-5xl">
-              {dest.code}
-            </p>
-            <p className="text-xs">{dest.city}</p>
-          </div>
-        </div>
-        <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-          {field(t.passenger, content.passenger)}
-          {field(t.raceDate, dest.dateLabel)}
-          {field(t.race, dest.race.distance)}
-          {field(t.seat, '30A')}
-        </div>
-        <div>
-          <p className="m30-kicker text-[0.58rem] text-(--m-navy)/55">
-            {t.gift}
-          </p>
-          <ul className="mt-1 space-y-1 text-sm">
-            {v.inclusions.map((item) => (
-              <li key={item}>✓ {item}</li>
-            ))}
-            <li className="text-(--m-navy)/70">{dest.race.name}</li>
-          </ul>
         </div>
       </div>
-      <div className="m30-perf mx-5" aria-hidden="true" />
-      <div className="flex items-center justify-between gap-4 p-5 sm:px-6">
-        <div className="space-y-1 text-xs text-(--m-navy)/75">
-          <p>{v.note}</p>
-          <p className="font-semibold">
-            {v.from} · {v.issued}
-          </p>
+      <div className="m30-cut-top bg-(--m-paper)">
+        <div
+          className="mx-4 border-t-2 border-dashed border-(--m-navy)/25"
+          aria-hidden="true"
+        />
+        <div className="flex items-center justify-between gap-4 p-5 sm:px-6">
+          <div className="space-y-1 text-xs text-(--m-navy)/75">
+            <p>{v.note}</p>
+            <p className="font-semibold">
+              {v.from} · {v.issued}
+            </p>
+          </div>
+          <Barcode text={`${content.flightNo}${dest.code}${dest.date}`} />
         </div>
-        <Barcode text={`${content.flightNo}${dest.code}${dest.date}`} />
       </div>
     </article>
   );
