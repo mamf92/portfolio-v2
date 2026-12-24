@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import type { Destination, MissionContent } from '../types';
 import { useUi } from '../ui';
 import Confetti from './Confetti';
@@ -13,17 +14,23 @@ interface Props {
 export default function Reveal({ content, dest, onChangeMind }: Props) {
   const t = useUi();
   const r = content.reveal;
-  const headline = r.headline.replace('{to}', dest.to);
+  const [lead, ending] = r.headline.split('{to}');
   return (
     <section aria-labelledby="m30-reveal" className="space-y-8">
       <Confetti />
-      <header className="m30-fade-in text-center">
+      <header className="m30-fade-in m30-no-print text-center">
         <p className="text-lg font-bold text-(--m-gold)">{r.kicker}</p>
         <h1
           id="m30-reveal"
-          className="m30-sparkle mt-3 text-[2.4rem] leading-[0.95] font-black text-balance sm:text-7xl"
+          className="m30-headline mt-3 text-[2.4rem] leading-[0.95] font-black text-balance sm:text-7xl"
         >
-          {headline}
+          {lead}
+          {ending !== undefined && (
+            <em>
+              {dest.to}
+              {ending}
+            </em>
+          )}
         </h1>
       </header>
 
@@ -43,7 +50,8 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
           target="_blank"
           rel="noreferrer"
         >
-          {t.racePage} ↗
+          {t.racePage}{' '}
+          <ArrowUpRight size={16} className="inline" aria-hidden="true" />
         </a>
         <button
           type="button"
@@ -57,7 +65,7 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
       <div className="m30-no-print space-y-16 pt-10 sm:space-y-24 sm:pt-16">
         <h2 className="m30-poster">
           {r.poster.map((line) => (
-            <span key={line} className="m30-sparkle block">
+            <span key={line} className="block">
               {line}
             </span>
           ))}
@@ -96,7 +104,7 @@ export default function Reveal({ content, dest, onChangeMind }: Props) {
         <div className="m30-sunrise">
           <div className="m30-sun">
             <p
-              className={`max-w-[94vw] leading-[0.85] font-black tracking-tighter ${
+              className={`m30-wish max-w-[94vw] leading-[0.85] font-black tracking-tighter ${
                 r.wish.length > 10
                   ? 'text-[clamp(3rem,16vw,8rem)]'
                   : 'text-[clamp(4rem,21vw,11rem)]'
@@ -125,17 +133,17 @@ function BoardingPass({
   const v = content.voucher;
   const field = (label: string, value: string) => (
     <div>
-      <p className="m30-kicker text-[0.58rem] text-(--m-navy)/75">{label}</p>
+      <p className="m30-kicker text-[0.7rem] text-(--m-navy)/75">{label}</p>
       <p className="m30-mono text-sm font-bold sm:text-base">{value}</p>
     </div>
   );
   return (
     <article
-      className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-3xl text-(--m-navy) shadow-2xl"
+      className="m30-voucher m30-pass mx-auto max-w-xl overflow-hidden rounded-xl text-(--m-navy) shadow-2xl"
       aria-label={t.boardingPass}
     >
       <div className="m30-cut-bottom bg-(--m-white)">
-        <div className="flex items-center justify-between bg-(--m-orange) px-5 py-3">
+        <div className="flex items-center justify-between bg-(--m-paper) px-5 py-3">
           <span className="m30-kicker text-[0.7rem] font-bold">{v.title}</span>
           <span className="m30-mono text-sm font-bold">{content.flightNo}</span>
         </div>
@@ -180,7 +188,7 @@ function BoardingPass({
             {field(t.seat, '29+1')}
           </div>
           <div>
-            <p className="m30-kicker text-[0.58rem] text-(--m-navy)/75">
+            <p className="m30-kicker text-[0.7rem] text-(--m-navy)/75">
               {t.gift}
             </p>
             <ul className="mt-1 space-y-1 text-sm">

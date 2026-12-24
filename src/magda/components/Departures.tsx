@@ -1,3 +1,4 @@
+import { ArrowUpRight } from 'lucide-react';
 import { useId, useState } from 'react';
 import { isMatch } from '../match';
 import type { Destination, MissionContent } from '../types';
@@ -32,7 +33,7 @@ export default function Departures({
   return (
     <section aria-labelledby="m30-departures" className="space-y-5">
       <header>
-        <p className="font-bold">{t.stepOf(3)}</p>
+        <p className="m30-step-count">{t.stepOf(3)}</p>
         <h1
           id="m30-departures"
           className="mt-1 text-[2.4rem] leading-none font-black sm:text-6xl"
@@ -115,8 +116,8 @@ function DepartureCard({
   return (
     <article className="m30-card flex h-full flex-col overflow-hidden">
       <div className="relative bg-(--m-navy) px-5 pt-4 pb-6 text-white">
-        <p className="text-sm font-bold opacity-80">{t.tag}</p>
-        <p className="m30-mono text-6xl font-black tracking-[0.06em] text-(--m-orange)">
+        <p className="m30-kicker font-bold opacity-80">{t.tag}</p>
+        <p className="m30-mono text-6xl font-black tracking-[0.06em] text-(--m-gold)">
           {dest.code}
         </p>
         <p className="mt-3 text-lg leading-snug font-medium">{dest.clue}</p>
@@ -144,7 +145,8 @@ function DepartureCard({
               rel="noreferrer"
               className="inline-block pt-2 text-sm font-semibold underline underline-offset-4"
             >
-              {t.officialPage} ↗
+              {t.officialPage}{' '}
+              <ArrowUpRight size={16} className="inline" aria-hidden="true" />
             </a>
           </div>
         </div>

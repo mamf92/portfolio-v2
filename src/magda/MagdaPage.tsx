@@ -1,3 +1,4 @@
+import { ArrowRight } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import payload from './mission.enc.json';
 import { decryptJson } from './crypto';
@@ -13,6 +14,9 @@ import {
 import { UI, UiContext, type Lang } from './ui';
 import type { EncryptedPayload, MissionBundle } from './types';
 import { useGround } from './useGround';
+import '@fontsource-variable/fraunces';
+import '@fontsource-variable/dm-sans';
+import '@fontsource/ibm-plex-mono/600.css';
 import './magda.css';
 
 type Status = 'locked' | 'checking' | 'open';
@@ -83,7 +87,7 @@ export default function MagdaPage() {
   );
 
   // Once open, the game paints its own ground for each step.
-  useGround(status === 'open' ? null : '#0b1a3a');
+  useGround(status === 'open' ? null : 'lock');
 
   // Page title and robots stay generic so nothing spoils the surprise.
   useEffect(() => {
@@ -134,18 +138,13 @@ export default function MagdaPage() {
 
   return (
     <UiContext value={t}>
-      <div
-        lang={lang}
-        className="m30 m30-lock relative flex items-center justify-center px-5"
-      >
-        <div className="absolute top-4 right-4">
+      <div lang={lang} className="m30 m30-lock">
+        <div className="absolute top-5 right-5 z-10">
           <LangButton onToggle={toggleLang} />
         </div>
-        <main className="w-full max-w-sm py-16 text-center">
-          <p className="font-bold text-(--m-gold)">{t.checkIn}</p>
-          <h1 className="mt-3 text-5xl leading-none font-black text-(--m-white)">
-            {t.mission}
-          </h1>
+        <main className="m30-checkin">
+          <p className="m30-kicker font-bold text-(--m-gold)">{t.checkIn}</p>
+          <h1 className="mt-2 text-(--m-white)">{t.mission}</h1>
           {opening ? (
             <p role="status" className="mt-10 text-(--m-white)">
               {t.codeChecking}
@@ -153,7 +152,7 @@ export default function MagdaPage() {
           ) : (
             <>
               <form
-                className="mt-10 space-y-3 text-left"
+                className="mt-6 space-y-3 text-left"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   if (!code.trim()) return;
@@ -186,7 +185,8 @@ export default function MagdaPage() {
                   className="m30-btn w-full"
                   disabled={status === 'checking'}
                 >
-                  {status === 'checking' ? t.codeChecking : t.codeSubmit}
+                  {status === 'checking' ? t.codeChecking : t.codeSubmit}{' '}
+                  <ArrowRight size={19} aria-hidden="true" />
                 </button>
                 <p
                   id="m30-code-status"
@@ -196,7 +196,7 @@ export default function MagdaPage() {
                   {error ? t.codeWrong : ''}
                 </p>
               </form>
-              <p className="mt-8 text-xs text-(--m-white)/80">{t.codeHelp}</p>
+              <p className="text-sm text-(--m-white)/85">{t.codeHelp}</p>
             </>
           )}
         </main>

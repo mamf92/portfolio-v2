@@ -144,7 +144,7 @@ export default function Luggage({
   return (
     <section aria-labelledby="m30-luggage" className="space-y-5">
       <header>
-        <p className="font-bold">{t.stepOf(2)}</p>
+        <p className="m30-step-count">{t.stepOf(2)}</p>
         <h1
           id="m30-luggage"
           className="mt-1 text-[2.4rem] leading-none font-black sm:text-6xl"
@@ -162,12 +162,12 @@ export default function Luggage({
           return (
             <li
               key={w.word}
-              className={`rounded-lg px-1 py-2.5 text-center transition ${
+              className={`m30-luggage-slot px-1 py-2.5 text-center transition ${
                 done
                   ? 'bg-(--m-navy) text-white'
                   : namesFound
                     ? 'm30-fade-in bg-white text-(--m-navy)'
-                    : 'ring-2 ring-(--m-navy) ring-inset'
+                    : 'bg-(--m-paper) text-(--m-navy)'
               }`}
             >
               {namesFound ? (

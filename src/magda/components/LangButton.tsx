@@ -11,7 +11,7 @@ export default function LangButton({ onToggle }: Props) {
       type="button"
       onClick={onToggle}
       aria-label={t.langSwitchLabel}
-      className="m30-mono rounded-md px-2.5 py-2 text-xs font-bold ring-1 ring-current"
+      className="m30-mono min-h-11 min-w-11 rounded-full px-2 py-2 text-xs font-bold ring-1 ring-current"
     >
       {t.langSwitch}
     </button>

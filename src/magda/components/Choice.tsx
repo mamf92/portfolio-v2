@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { ArrowRight } from 'lucide-react';
+import { useRef, useState } from 'react';
 import type { MissionContent } from '../types';
 import { useUi } from '../ui';
 import Illustration from './Illustration';
@@ -13,12 +14,13 @@ export default function Choice({ content, chosen, onChoose }: Props) {
   const t = useUi();
   const c = content.choice;
   const [pending, setPending] = useState<string | null>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
   const pendingDest = content.destinations.find((d) => d.code === pending);
 
   return (
     <section aria-labelledby="m30-choice" className="space-y-5">
       <header>
-        <p className="font-bold">{t.stepOf(4)}</p>
+        <p className="m30-step-count">{t.stepOf(4)}</p>
         <h1
           id="m30-choice"
           className="mt-1 text-[2.4rem] leading-none font-black text-balance sm:text-6xl"
@@ -32,18 +34,12 @@ export default function Choice({ content, chosen, onChoose }: Props) {
           const selected = (pending ?? chosen) === d.code;
           return (
             <li key={d.code}>
-              <div
-                className={`m30-card group flex h-full w-full flex-col overflow-hidden text-left transition ${
-                  selected
-                    ? 'ring-4 ring-(--m-orange)'
-                    : 'hover:-translate-y-0.5'
-                }`}
-              >
+              <div className="m30-card flex h-full w-full flex-col overflow-hidden text-left">
                 <div className="relative w-full">
                   <Illustration
                     id={d.illustration}
                     city={d.city}
-                    className="aspect-[4/3] w-full"
+                    className="aspect-[2/1] w-full lg:aspect-[4/3]"
                   />
                   <span className="m30-mono pointer-events-none absolute top-3 left-3 rounded-md bg-(--m-navy)/85 px-2 py-1 text-sm font-bold text-(--m-white)">
                     {content.origin.code} → {d.code}
@@ -52,12 +48,15 @@ export default function Choice({ content, chosen, onChoose }: Props) {
                 <div className="m30-perf w-full" aria-hidden="true" />
                 <button
                   type="button"
-                  onClick={() => setPending(d.code)}
+                  onClick={(event) => {
+                    trigger.current = event.currentTarget;
+                    setPending(d.code);
+                  }}
                   aria-pressed={selected}
-                  className="flex flex-1 items-end justify-between gap-3 p-5 text-left"
+                  className="flex flex-1 flex-col items-stretch gap-3 p-4 text-left"
                 >
                   <div>
-                    <p className="text-4xl leading-none font-black tracking-tight">
+                    <p className="m30-city text-3xl leading-none font-black tracking-tight">
                       {d.city}
                     </p>
                     <p className="mt-2 font-medium">
@@ -69,9 +68,12 @@ export default function Choice({ content, chosen, onChoose }: Props) {
                       </p>
                     )}
                   </div>
-                  <p className="m30-mono shrink-0 text-right text-sm font-bold">
-                    {d.dateLabel}
-                  </p>
+                  <span className="mt-auto flex flex-wrap items-center justify-between gap-2 border-t border-(--m-line) pt-3">
+                    <span className="m30-mono text-sm">{d.dateLabel}</span>
+                    <span className="flex items-center gap-2 font-bold text-(--m-coral-dark)">
+                      {t.chooseCity} <ArrowRight size={18} aria-hidden="true" />
+                    </span>
+                  </span>
                 </button>
               </div>
             </li>
@@ -96,6 +98,7 @@ export default function Choice({ content, chosen, onChoose }: Props) {
             <button
               type="button"
               className="m30-btn"
+              autoFocus
               onClick={() => onChoose(pendingDest.code)}
             >
               {c.yes}
@@ -103,7 +106,10 @@ export default function Choice({ content, chosen, onChoose }: Props) {
             <button
               type="button"
               className="m30-btn m30-btn-ghost"
-              onClick={() => setPending(null)}
+              onClick={() => {
+                setPending(null);
+                trigger.current?.focus();
+              }}
             >
               {c.no}
             </button>

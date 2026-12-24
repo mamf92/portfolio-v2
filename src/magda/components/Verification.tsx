@@ -43,7 +43,7 @@ export default function Verification({
   return (
     <section aria-labelledby="m30-verification" className="space-y-5">
       <header>
-        <p className="font-bold">{t.stepOf(1)}</p>
+        <p className="m30-step-count">{t.stepOf(1)}</p>
         <h1
           id="m30-verification"
           className="mt-1 text-[2.4rem] leading-none font-black sm:text-6xl"
@@ -76,7 +76,7 @@ export default function Verification({
               </figure>
             )}
             <div>
-              <p className="m30-mono text-2xl font-black text-(--m-gold)">
+              <p className="m30-mono text-2xl font-black text-(--m-blue)">
                 ✓ {previous.solution}
               </p>
               <p className="mt-1 text-lg leading-snug">{previous.success}</p>
@@ -138,16 +138,18 @@ function QuestionCard({
 
   return (
     <div className="m30-card overflow-hidden">
-      <p className="bg-(--m-orange) px-5 py-3 font-bold sm:px-6">{label}</p>
+      <p className="m30-kicker border-b border-(--m-line) px-5 py-4 font-bold text-(--m-coral-dark) sm:px-6">
+        {label}
+      </p>
       <div className="p-5 sm:p-6">
         <label
           htmlFor={inputId}
-          className="block text-[1.65rem] leading-[1.12] font-black tracking-tight text-balance sm:text-3xl"
+          className="m30-question block text-[1.65rem] leading-[1.12] font-black tracking-tight text-balance sm:text-3xl"
         >
           {question.prompt}
         </label>
         <form onSubmit={submit} className="mt-4">
-          <div className="flex gap-2">
+          <div className="flex flex-col gap-3 sm:flex-row">
             <input
               id={inputId}
               className="m30-input"

@@ -1,7 +1,6 @@
-import { Plane } from 'lucide-react';
+import { Plane, BookUser, Luggage, PlaneTakeoff } from 'lucide-react';
 import type { MissionContent } from '../types';
 import { useUi } from '../ui';
-import { BoardArt, LuggageArt, PassportArt } from './Art';
 import Flaps from './Flaps';
 
 interface Props {
@@ -10,12 +9,7 @@ interface Props {
   onStart: () => void;
 }
 
-// Each task wears the colour of the page it leads to.
-const TASKS = [
-  { Art: PassportArt, className: 'bg-(--m-blue) text-white' },
-  { Art: LuggageArt, className: 'bg-(--m-orange) text-(--m-navy)' },
-  { Art: BoardArt, className: 'bg-(--m-sky) text-(--m-navy)' },
-];
+const taskIcons = [BookUser, Luggage, PlaneTakeoff];
 
 export default function Welcome({ content, started, onStart }: Props) {
   const t = useUi();
@@ -25,9 +19,9 @@ export default function Welcome({ content, started, onStart }: Props) {
     gate: `${29 + i}`,
   }));
   return (
-    <section aria-labelledby="m30-welcome" className="space-y-8">
-      <header>
-        <p className="font-bold text-(--m-gold)">{w.kicker}</p>
+    <section aria-labelledby="m30-welcome" className="m30-intro">
+      <header className="m30-cover">
+        <p className="m30-kicker font-bold text-(--m-gold)">{w.kicker}</p>
         <h1
           id="m30-welcome"
           className="mt-1 text-[2.6rem] leading-[0.95] font-black sm:text-7xl"
@@ -36,12 +30,22 @@ export default function Welcome({ content, started, onStart }: Props) {
         </h1>
       </header>
 
+      <div className="m30-letter">
+        <h2 className="max-w-3xl text-[1.65rem] leading-[1.02] font-black text-balance sm:text-4xl">
+          {w.lead}{' '}
+          <span className="whitespace-nowrap text-(--m-gold)">{w.age}</span>
+        </h2>
+        <p className="mt-2 max-w-xl text-base leading-snug font-medium sm:text-xl">
+          {w.brief}
+        </p>
+      </div>
+
       <div className="m30-board overflow-hidden p-3 sm:p-5">
         <div className="flex items-center justify-between px-1 pb-3 text-(--m-gold)">
           <span className="m30-kicker">{t.departuresBoard}</span>
           <span className="m30-kicker opacity-80">{content.origin.code}</span>
         </div>
-        <div className="m30-mono grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 text-[0.62rem] sm:text-sm">
+        <div className="m30-mono grid grid-cols-[auto_1fr_auto] items-center gap-x-3 gap-y-2.5 text-xs sm:text-sm">
           <span className="text-white/60">{t.time}</span>
           <span className="text-white/60">{t.destination}</span>
           <span className="text-white/60">{t.gate}</span>
@@ -60,48 +64,29 @@ export default function Welcome({ content, started, onStart }: Props) {
         </div>
         <div className="mt-4 grid gap-2 border-t border-white/10 px-1 pt-4 sm:grid-cols-2">
           <div>
-            <p className="m30-kicker text-[0.6rem] text-white/60">
-              {t.passenger}
-            </p>
+            <p className="m30-kicker text-xs text-white/60">{t.passenger}</p>
             <Flaps text={content.passenger} className="text-base sm:text-xl" />
           </div>
           <div>
-            <p className="m30-kicker text-[0.6rem] text-white/60">{t.status}</p>
-            <p className="m30-mono m30-blink font-bold text-(--m-orange) uppercase">
+            <p className="m30-kicker text-xs text-white/60">{t.status}</p>
+            <p className="m30-mono font-bold text-(--m-gold) uppercase">
               {started ? t.inProgress : w.status}
             </p>
           </div>
         </div>
       </div>
 
-      <div className="pt-4 sm:pt-8">
-        <h2 className="max-w-3xl text-[2.1rem] leading-[1.02] font-black text-balance sm:text-6xl">
-          {w.lead}{' '}
-          <span className="m30-sparkle whitespace-nowrap">{w.age}</span>
-        </h2>
-        <p className="mt-4 max-w-xl text-lg leading-snug font-medium sm:text-xl">
-          {w.brief}
-        </p>
-      </div>
-
-      {/* Edge to edge on phones, a row of three on wider screens */}
-      <ol className="-mx-4 grid sm:mx-0 sm:grid-cols-3 sm:overflow-hidden sm:rounded-xl">
+      <ol className="m30-itinerary">
         {w.tasks.map((task, i) => {
-          const { Art, className } = TASKS[i % TASKS.length];
+          const Icon = taskIcons[i % taskIcons.length];
           return (
-            <li
-              key={task}
-              className={`flex min-h-32 items-center justify-between gap-2 overflow-hidden pl-4 sm:min-h-64 sm:flex-col sm:items-stretch sm:p-0 ${className}`}
-            >
-              <span className="max-w-[11.5rem] py-4 text-[1.45rem] leading-[1.08] font-black tracking-tight sm:max-w-none sm:p-5 sm:pb-0 sm:text-2xl">
-                {task}
-              </span>
-              <Art className="h-32 w-36 shrink-0 self-end sm:h-40 sm:w-48" />
+            <li key={task}>
+              <Icon aria-hidden="true" size={20} />
+              {task}
             </li>
           );
         })}
       </ol>
-
       <button type="button" className="m30-ticket-btn" onClick={onStart}>
         <span className="flex-1 px-5 text-left">
           {started ? t.resume : w.cta}
