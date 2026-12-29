@@ -114,9 +114,9 @@ export const projects: Project[] = [
     id: 'scretcher',
     title: 'Skretcher',
     summary:
-      'A demo shop where people and browser assistants can use the same storefront, now with WebMCP tools.',
+      'A demo shop where people and browser assistants use the same storefront, with WebMCP tools and a live demo that times an assistant shopping with and without them.',
     description:
-      'Skretcher started as a Noroff group project, an online store where you can browse, filter and check out. I have since continued it on my own with a responsive redesign, a revised checkout and an experiment with WebMCP. The production build registers five browser tools, so a compatible assistant can search the catalogue, look up products and change the cart on the open page, while checkout stays a manual step.',
+      'Skretcher started as a Noroff group project, an online store where you can browse, filter and check out. I have since continued it on my own with a responsive redesign, a revised checkout and an experiment with WebMCP. The live site registers five browser tools, so an assistant can search the catalogue, look up products and change the cart on the open page, while checkout stays a manual step. Thanks to a Chrome origin trial, supported Chrome versions get the tools without a flag. A demo on the site lets you give an assistant the same task twice, first by clicking and then with the tools, and compares the times.',
     techStack: [
       'Next.js',
       'React',
@@ -138,12 +138,13 @@ export const projects: Project[] = [
       'Demo checkout with schema-first validation in Zod',
       'Five WebMCP tools: search_products, get_product, get_cart, set_cart_quantity and remove_from_cart',
       'Cart changes from an assistant can be reviewed and undone on the page',
+      'A demo that times the same shopping task with and without the tools, checks the final cart and shows which route the assistant actually took',
       'Smoke tests for every page type and a separate test that calls the WebMCP tools directly',
     ],
     context:
       'I wanted a real storefront to test the ideas from my post on agent-ready storefronts. The WebMCP tools sit on top of the same Zustand cart the interface uses, so an assistant changes exactly what a customer would. The tools never expose payment or order submission, and the switch that turns them on is read at build time.',
     reflection:
-      'The original store was a collaboration with another student, which taught me a lot about working as a team on controlled forms and validation. Picking it up again on my own let me try something new on a codebase I already knew. Next, I want to measure how fast and how precisely an LLM completes shopping tasks with and without the tools.',
+      'The original store was a collaboration with another student, which taught me a lot about working as a team on controlled forms and validation. Picking it up again on my own let me try something new on a codebase I already knew. In my own test runs, the assistants that called the tools finished in 11 to 21 seconds, while the ones that clicked through the page took 35 to 49 seconds, and all of them ended up with the right cart. What mattered was not whether the tools were offered, but whether the assistant chose to use them. Next, I want to add tools for checkout and for filling in the customer details, which raises a bigger question: where should the assistant live? It could show products and options in its own chat, the shop could own the assistant as a chat at the bottom of the page with the checkout as a set of options to pick from, or the assistant could live anywhere while the cart on the page shows each change, so you can check it, give feedback or edit it yourself.',
   },
   {
     id: 'wexford-gallery',
