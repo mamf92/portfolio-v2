@@ -108,7 +108,7 @@ useWebMCP({
 
 The agent then relies on the same cart, the same backend and the same database as every other customer. The only thing it bypasses is the interface.
 
-Since writing this, I have added tools like this one to that store. [Skretcher](/projects/scretcher) now registers five WebMCP tools in its production build: searching the catalogue, looking up a product, reading the cart, setting a quantity and removing an item. Checkout is still a manual step, and every change to the cart can be undone on the page. You can try it at [skretcher.netlify.app](https://skretcher.netlify.app/) in a browser with WebMCP enabled.
+Since writing this, I have added tools like this one to that store. [Skretcher](/projects/scretcher) now registers five WebMCP tools in its production build: searching the catalogue, looking up a product, reading the cart, setting a quantity and removing an item. Checkout is still a manual step, and every change to the cart can be undone on the page. You can try it at [skretcher.netlify.app](https://skretcher.netlify.app/), where supported Chrome versions get the tools through an origin trial. The [demo](https://skretcher.netlify.app/?demo=1) gives an assistant the same task twice, first without and then with the tools, and compares the times.
 
 ## How it could work in a plant shop
 

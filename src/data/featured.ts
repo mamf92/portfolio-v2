@@ -1,7 +1,7 @@
 export const about = {
   heading: 'Hi, I’m Martin Fischer',
   /** A short "what I am up to" line under the intro. Keep it fresh. */
-  now: 'Getting ready for e-commerce at Plantasjen, and writing my first weekly UX post.',
+  now: 'Getting ready for e-commerce at Plantasjen, and timing AI assistants in my WebMCP demo shop.',
   description:
     'I’m a frontend developer at DNB, and in January I start as a fullstack developer at Plantasjen, working on their e-commerce. I came to code from the classroom, so I care a lot about clear interfaces that work for everyone.',
 };
